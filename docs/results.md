@@ -35,10 +35,10 @@ The proofs have been checked internally and, where they are algorithms, executed
 | Comp. 12.1 | 34 rank-5 blocks with no self-dual matroid below them; relations B1–B11 | search | representatives in `named.json`, `check/verify_rank5.py` |
 | Comp. 12.2 | F1–F4 are the only rank-5 blocks without M(K4) and J minors that have a universally invalid pairing | proof-checked; positive control by enumeration | `check/verify_unsat.py`, `e06_rank5_failures.py` |
 | Comp. 13.4 | Largest rerouting systems of the named blocks | exhaustive (deletion procedure) | `tests/test_rerouting.py` |
-| Comp. 14.3 | Every gluing of at most four copies of one of B1–B4, or five of one of B5–B11, has a proper colouring | exhaustive; the two-node part by two programs | `e03_critical.py`, `native/explicit.cpp` |
+| Comp. 14.3 | Every gluing of at most four copies of one of B1–B4, or five of one of B5–B11, has a proper colouring | exhaustive; the two-node part by two programs | `e03_critical.py`, `e03_explicit.py` |
 | Problem D | All principal extensions of X10, B10 and B11 by one element have the property | certificates found for all 142 | `e07_principal_extensions.py` |
 | Comp. 10.5 | Integer systems with small entries | exhaustive | `e09_integer_systems.py` |
-@@E04ROW@@
+| Comp. 7.1 | X10 is the only rank-5 sparse paving matroid on ten elements without M(K4) minor that is not SBRO | proof of unsatisfiability verified by `lrat-check` (several gigabytes, not stored) | `e04_x10_uniqueness.py` |
 
 ## Criteria that do not settle B1 to B9
 

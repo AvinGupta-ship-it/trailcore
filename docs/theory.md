@@ -165,6 +165,8 @@ Let $X_{10}$ be the rank-5 sparse paving matroid of [BS23, Remark 9]: the ground
 
 *Proof.* The certificate `X10_core.json` lists an identically self-dual matroid with 168 bases, all of them valid splits of $X_{10}$. The standalone verifier `check/verify_core.py` checks matroid axioms, self-duality, containment, that each of the 945 pairings of the ground set has a dependent transversal, and that each of the proper block minors is reducible. Theorem 4 gives the Kőnig property and Lemma 0.5 gives the negative statement. The last sentence is Theorem 6. $\square$
 
+**Computation 7.1.** $X_{10}$ is, up to isomorphism, the only rank-5 sparse paving matroid on ten elements that has no $M(K_4)$ minor and is not strongly base reorderable. The existence of a second one is a propositional formula, which is unsatisfiable (`experiments/e04_x10_uniqueness.py`; the proof has several gigabytes, was verified by the external checker `lrat-check` and is not stored).
+
 By Corollary 4.2(b), the covering equality of [BS23, Theorem 5] therefore holds for a class of matroids strictly larger than the strongly base reorderable ones, and $X_{10}$ is a smallest matroid showing this.
 
 ---
@@ -368,7 +370,7 @@ For a relation on ten ports let two nodes be joined by $t$ links; there are $\bi
 3. For B1 to B4, three nodes joined by $(4,4,2)$ or $(4,3,3)$ links are reducible. For B5 to B8 and B10, three nodes joined by $(3,3,2)$ links are reducible, and the exceptional self-links of B1 and B10 are covered in the same way.
 4. Consequently every gluing with at most four copies of one of B1 to B4, and with at most five copies of one of B5 to B11, has a proper colouring.
 
-Step 4 follows from 1 to 3 by listing the multiplicity patterns of closed gluings with $k$ nodes. The runs are in `experiments/e03_critical.py`; step 2 was repeated without use of symmetry by an independent program (`experiments/native/explicit.cpp`).
+Step 4 follows from 1 to 3 by listing the multiplicity patterns of closed gluings with $k$ nodes. The runs are in `experiments/e03_critical.py`; step 2 was repeated without use of symmetry by an independent program (`experiments/e03_explicit.py`).
 
 So if one of B1 to B9 lacks the Kőnig property, a typed graph that shows it has at least five (for B5 to B9 at least six) vertices whose star involves the whole block.
 

@@ -168,6 +168,54 @@ def fifth_failure(length=40, exclude=True):
     return clauses
 
 
+def second_x10(length=40, exclude=True):
+    """A rank-5 sparse paving matroid on ten elements other than X10 without M(K4) minor that is not strongly base reorderable.
+
+    Variables: V(x) for the 252 five-element sets ("x is a circuit-hyperplane").  Two circuit-hyperplanes share at most three
+    elements.  A minor M(K4) arises from two contracted elements and four circuit-hyperplanes containing them that induce four
+    triples pairwise sharing one element, so no such four occur.  All proper block minors have a universally valid pairing by
+    the classification in rank four (a sparse paving matroid has no minor J, because J is not paving), so every pairing of the
+    ground set has a transversal that is a circuit-hyperplane.  The symmetries used are the 2175 permutations that move at most
+    four elements.  The order prefers circuit-hyperplanes early.  X10 is excluded; with exclude=False it is a solution.
+    """
+    n = 10
+    sets = [mask(c) for c in combinations(range(n), 5)]
+    var = {x: i + 1 for i, x in enumerate(sets)}
+    clauses = [[-var[x], -var[y]] for x, y in combinations(sets, 2) if (x & y).bit_count() == 4]
+    clauses += [[var[t] for t in transversals(p)] for p in pairings(tuple(range(n)))]
+    for z in combinations(range(n), 2):
+        rest = [e for e in range(n) if e not in z]
+        for six in combinations(rest, 6):
+            triples = [mask(t) for t in combinations(six, 3)]
+            for four in combinations(triples, 4):
+                if all((x & y).bit_count() == 1 for x, y in combinations(four, 2)):
+                    clauses.append([-var[mask(z) | t] for t in four])
+    group = set()
+    for k in (2, 3, 4):
+        for moved in combinations(range(n), k):
+            for image in permutations(moved):
+                if all(a != b for a, b in zip(moved, image)):
+                    p = list(range(n))
+                    for a, b in zip(moved, image):
+                        p[a] = b
+                    group.add(tuple(p))
+    group = sorted(group)
+    top = len(sets)
+    negated = {x: -v for x, v in var.items()}  # least vector of "x is a basis" = circuit-hyperplanes first
+    if exclude:
+        bases = named("X10")
+        circuits = [x for x in sets if x not in bases]
+        images = {frozenset(move(x, p) for x in circuits) for p in permutations(range(n))}
+        for image in sorted(map(sorted, images)):
+            family = set(image)
+            if is_lex_least({x for x in sets if x not in family}, sets, group, length):
+                clauses.append([-var[x] for x in image])
+    for p in group:
+        more, top = lex_clauses(sets, negated, p, length, top)
+        clauses += more
+    return clauses
+
+
 def core_conditions(splits, r):
     """Conditions (H) and (S), the latter for two exchanges, for a subfamily C of the given complement-closed family of r-sets.
 

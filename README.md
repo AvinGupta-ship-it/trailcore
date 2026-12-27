@@ -48,7 +48,7 @@ pip install .            # the package; depends on python-sat
 pip install '.[dev]'     # tests, type checks and linting
 ```
 
-Some experiments compile C++17 programs with `g++`. The classification experiments read the package `matroid-database` (GPL-3.0-or-later), which is not included.
+Some experiments compile C++17 programs with `g++`. New proofs of unsatisfiability, and the uniqueness of X10, need CaDiCaL and `lrat-check`; checking the stored proofs needs neither. The classification experiments read the package `matroid-database` (GPL-3.0-or-later), which is not included.
 
 ## Verification
 

@@ -1,0 +1,94 @@
+{
+ "rows": [
+  {
+   "irreducible": 308,
+   "labelled_configurations": 1058400,
+   "links": 4,
+   "relation": "B1"
+  },
+  {
+   "irreducible": 0,
+   "labelled_configurations": 7620480,
+   "links": 5,
+   "relation": "B1"
+  },
+  {
+   "irreducible": 16,
+   "labelled_configurations": 1058400,
+   "links": 4,
+   "relation": "B2"
+  },
+  {
+   "irreducible": 0,
+   "labelled_configurations": 7620480,
+   "links": 5,
+   "relation": "B2"
+  },
+  {
+   "irreducible": 152,
+   "labelled_configurations": 1058400,
+   "links": 4,
+   "relation": "B3"
+  },
+  {
+   "irreducible": 0,
+   "labelled_configurations": 7620480,
+   "links": 5,
+   "relation": "B3"
+  },
+  {
+   "irreducible": 18,
+   "labelled_configurations": 1058400,
+   "links": 4,
+   "relation": "B4"
+  },
+  {
+   "irreducible": 0,
+   "labelled_configurations": 7620480,
+   "links": 5,
+   "relation": "B4"
+  },
+  {
+   "irreducible": 0,
+   "labelled_configurations": 1058400,
+   "links": 4,
+   "relation": "B5"
+  },
+  {
+   "irreducible": 0,
+   "labelled_configurations": 1058400,
+   "links": 4,
+   "relation": "B6"
+  },
+  {
+   "irreducible": 0,
+   "labelled_configurations": 1058400,
+   "links": 4,
+   "relation": "B7"
+  },
+  {
+   "irreducible": 0,
+   "labelled_configurations": 1058400,
+   "links": 4,
+   "relation": "B8"
+  },
+  {
+   "irreducible": 0,
+   "labelled_configurations": 86400,
+   "links": 3,
+   "relation": "B9"
+  },
+  {
+   "irreducible": 0,
+   "labelled_configurations": 1058400,
+   "links": 4,
+   "relation": "B10"
+  },
+  {
+   "irreducible": 0,
+   "labelled_configurations": 86400,
+   "links": 3,
+   "relation": "B11"
+  }
+ ]
+}

@@ -1,65 +1,63 @@
-"""E04.  Is X10 the only rank-5 sparse paving matroid on ten elements without M(K4) minor that is not strongly base reorderable?
+"""E04.  X10 is the only rank-5 sparse paving matroid on ten elements without M(K4) minor that is not strongly base reorderable.
 
-Variables: the circuit-hyperplanes, 5-subsets that pairwise share at most three elements.  The matroid is a block (rank 5, ten
-elements); if it is not strongly base reorderable but all its proper block minors are, every pairing of the ground set has a
-transversal T such that T or its complement is a circuit-hyperplane.  A minor M(K4) arises from two contracted elements and four
-circuit-hyperplanes containing them.  All 10!/48 = 75600 labelled copies of X10 are excluded, and {0,1,2,3,4} is assumed to be a
-circuit-hyperplane.  Unsatisfiability proves uniqueness.
+usage: python e04_x10_uniqueness.py PATH_TO_CADICAL PATH_TO_LRAT_CHECK
+
+The formula is second_x10 of check/formulas.py.  First a solution is computed without excluding X10 and found to be isomorphic
+to X10.  Then CaDiCaL (2.0 or later) writes an LRAT proof that no further solution exists, and lrat-check, from the drat-trim
+distribution, verifies it.  The proof has several gigabytes and is deleted afterwards.
 """
 
 from __future__ import annotations
 
-import argparse
+import subprocess
+import sys
 import time
-from itertools import combinations, permutations
+from itertools import combinations
+from pathlib import Path
 
-from common import save
-from pysat.solvers import Solver
+from common import WORK, save
+from pysat.solvers import Cadical153
 
-from trailcore import named
-from trailcore.bits import mask, members, pairings, transversals
+from trailcore import Matroid, named
+from trailcore.bits import mask
 
-N = 10
-SETS = [mask(c) for c in combinations(range(N), 5)]
-VAR = {x: i + 1 for i, x in enumerate(SETS)}
-
-
-def formula() -> list[list[int]]:
-    clauses = [[-VAR[a], -VAR[b]] for a, b in combinations(SETS, 2) if (a & b).bit_count() == 4]
-    clauses += [[VAR[t] for t in transversals(p)] for p in pairings(N)]
-    for z in combinations(range(N), 2):
-        rest = [e for e in range(N) if e not in z]
-        for six in combinations(rest, 6):
-            triples = [frozenset(t) for t in combinations(six, 3)]
-            for four in combinations(triples, 4):
-                if all(len(a & b) == 1 for a, b in combinations(four, 2)):
-                    clauses.append([-VAR[mask(z) | mask(t)] for t in four])
-    clauses.append([VAR[0b11111]])
-    return clauses
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "check"))
+from formulas import second_x10
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--solver", default="cadical153")
-    args = parser.parse_args()
+    solver, checker = sys.argv[1:3]
+    sets = [mask(c) for c in combinations(range(10), 5)]
+    with Cadical153(bootstrap_with=second_x10(exclude=False)) as search:
+        assert search.solve()
+        true = {v for v in search.get_model() if v > 0}
+    assert Matroid(10, [x for i, x in enumerate(sets, 1) if i not in true]).is_isomorphic(named("X10"))
+    clauses = second_x10()
+    WORK.mkdir(exist_ok=True)
+    formula, proof = WORK / "second_x10.cnf", WORK / "second_x10.lrat"
+    with formula.open("w", encoding="ascii") as out:
+        out.write(f"p cnf {max(abs(v) for c in clauses for v in c)} {len(clauses)}\n")
+        out.writelines(" ".join(map(str, c)) + " 0\n" for c in clauses)
     start = time.time()
-    clauses = formula()
-    x10 = named("X10")
-    hyper = [members(x) for x in SETS if x not in x10.bases]
-    copies = {frozenset(sum(1 << p[e] for e in h) for h in hyper) for p in permutations(range(N))}
-    assert len(copies) == 75600
-    print("clauses", len(clauses), "copies of X10", len(copies), f"{time.time() - start:.0f} s", flush=True)
-    with Solver(name=args.solver, bootstrap_with=clauses) as solver:
-        assert solver.solve()  # X10 itself
-        for copy in copies:
-            solver.add_clause([-VAR[x] for x in copy])
-        answer = solver.solve()
-        found = [members(x) for x in SETS if VAR[x] in {v for v in solver.get_model() if v > 0}] if answer else None
+    command = [solver, "-q", "--lrat", "--no-binary", formula, proof]
+    result = subprocess.run(command, capture_output=True, text=True, check=False)
     seconds = round(time.time() - start)
-    print("another matroid exists:", answer, f"{seconds} s", flush=True)
+    assert result.returncode == 20, "the solver did not report unsatisfiability"
+    size = proof.stat().st_size
+    report = subprocess.run([checker, formula, proof], capture_output=True, text=True, check=False).stdout
+    assert "VERIFIED" in report and "FAILED" not in report
+    proof.unlink()
+    formula.unlink()
+    print("no second matroid; proof of", size, "bytes verified;", seconds, "s of search")
     save(
         "x10_uniqueness",
-        {"another_matroid_exists": answer, "circuit_hyperplanes": found, "seconds": seconds, "solver": args.solver},
+        {
+            "second_matroid_exists": False,
+            "clauses": len(clauses),
+            "proof_bytes": size,
+            "verified_by": "lrat-check",
+            "search_seconds": seconds,
+        },
     )
 
 

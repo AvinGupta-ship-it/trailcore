@@ -28,6 +28,7 @@ experiments: quick
 	cd experiments && $(PYTHON) checks_theory.py orderability critical weights
 	cd experiments && $(PYTHON) e01_e02_classification.py
 	cd experiments && $(PYTHON) e03_critical.py
+	cd experiments && $(PYTHON) e03_explicit.py
 	cd experiments && $(PYTHON) e07_principal_extensions.py
 
 paper:
