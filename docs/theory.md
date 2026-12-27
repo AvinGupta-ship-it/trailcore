@@ -276,11 +276,11 @@ Part (a) strengthens Theorem 2, which assumed $K_2$. Part (c) contains the neces
 
 ## 11. Complexity
 
-**Theorem 11.** Fix a connected matroid $M$ with a minor isomorphic to $M(K_4)$ or $J$. It is NP-complete to decide whether an $M$-typed graph with $\mathrm{cov}(G)\le2$ has $\chi_M(G)\le2$.
+**Theorem 11.** Fix a matroid $M$ with a minor isomorphic to $M(K_4)$ or $J$. It is NP-complete to decide whether an $M$-typed graph with $\mathrm{cov}(G)\le2$ has $\chi_M(G)\le2$.
 
 *Proof.* Let $N$ be the minor. Every $N$-typed instance converts to an $M$-typed instance (proof of Proposition 3.4), and by Lemma 3.3 it suffices to treat gluings of copies of $\mathcal R_N$. If two ports of $M(K_4)$ corresponding to opposite edges $a,c$ of a 4-cycle are linked, the four remaining ports have exactly two joint colourings, $b=d\neq x=y$. For $J$, two suitable links leave four free ports with exactly two joint colourings (`experiments/checks_theory.py gadgets`). So there are nodes with four free ports carrying one bit, two ports with each sign, and trees of such nodes give any number of copies of a bit with either sign. Hence the Boolean constraint satisfaction problem with the single relation $\mathcal R_N$ and unrestricted repetition of variables reduces to gluings. The relation consists of balanced vectors and is closed under complement, so it contains no constant vector and is not closed under conjunction or disjunction; it is not affine and not bijunctive (checked by computer for both matroids). By Schaefer's theorem the problem is NP-complete. $\square$
 
-**Corollary 11.1.** For a connected matroid in one of the classes of Theorem 6, the two-colour problem is trivial (every instance is a yes-instance) if the matroid is SBRO and NP-complete otherwise.
+**Corollary 11.1.** For a matroid in one of the classes of Theorem 6, the two-colour problem is trivial (every instance is a yes-instance) if the matroid is SBRO and NP-complete otherwise.
 
 **Theorem 16.** Let $D$ be finite, down-closed, convex, contain the unit vectors and not be the set of integer points of a polymatroid, and let $n\ge3$. It is NP-complete to decide whether a graph with types in $T$, all of whose stars are sums of $n$ members of $D$, has a proper $n$-colouring.
 
@@ -288,7 +288,7 @@ Part (a) strengthens Theorem 2, which assumed $K_2$. Part (c) contains the neces
 
 **Theorem 12.** Fix weights $a>b$ violating condition (3) of Theorem 10 and $n\ge2$. It is NP-complete to decide whether $\chi'_w(G)\le n$ for bipartite multigraphs with weights in $\{a,b\}$ and $\mathrm{bp}(G)\le n$.
 
-*Proof.* Trees of transducers carry a colour in $[n]$ to arbitrarily many free $b$-edges on either side; two transducers of different kinds may be joined through free edges of either weight. Note $k\ge2$. For $n\ge3$ reduce from $n$-colourability of a graph $\Gamma$: one tree for each vertex, and for each edge $xy$ of $\Gamma$ a vertex with $k$ free $b$-edges from the tree of $x$ and one from that of $y$, which forces different colours. For $n=2$, a vertex with $2k$ edges of weight $b$ has exactly $k$ of each colour. With $k$ edges from each of two trees it forces $y\ne y'$. With four edges from trees $x_1,\dots,x_4$ and $k-2$ from each of $y,y'$ it forces exactly two of the $x_i$ to have colour 1. This is satisfiability for the relation "exactly two of four", which is NP-complete by Schaefer's theorem. $\square$
+*Proof.* Trees of transducers carry a colour in $[n]$ to arbitrarily many free $b$-edges on either side: two transducers of different kinds may be joined through free edges of either weight, and in a path joined alternately through $a$-edges and $b$-edges every transducer keeps at least $\alpha-1\ge1$ free $b$-edges. Note $k\ge2$. For $n\ge3$ reduce from $n$-colourability of a graph $\Gamma$: one tree for each vertex, and for each edge $xy$ of $\Gamma$ a vertex with $k$ free $b$-edges from the tree of $x$ and one from that of $y$, which forces different colours. For $n=2$, a vertex with $2k$ edges of weight $b$ has exactly $k$ of each colour. With $k$ edges from each of two trees it forces $y\ne y'$. With four edges from trees $x_1,\dots,x_4$ and $k-2$ from each of $y,y'$ it forces exactly two of the $x_i$ to have colour 1. This is satisfiability for the relation "exactly two of four", which is NP-complete by Schaefer's theorem. $\square$
 
 ---
 
@@ -298,6 +298,8 @@ Part (a) strengthens Theorem 2, which assumed $K_2$. Part (c) contains the neces
 
 - Four of them, F1 to F4, have a universally invalid pairing and are therefore excluded minors for the Kőnig property.
 - The other thirty realise 11 relations of valid splits, B1 to B11. For B5 to B11 a base-orderable representative is recorded. None of the 11 relations contains a trail core (complete SAT searches, two solvers, $X_{10}$ as positive control).
+
+**Computation 12.2 (complete list of single-vertex failures in rank 5).** Up to isomorphism F1, F2, F3 and F4 are the only rank-5 blocks without $M(K_4)$ and $J$ minors that have a universally invalid pairing. The pairing may be fixed; the existence of a fifth matroid is a propositional formula, which is unsatisfiable (`experiments/e06_rank5_failures.py`, solver-trusted). None of the four is base-orderable, and neither are $M(K_4)$ and $J$. So no base-orderable matroid of rank at most 5 has a block minor with a universally invalid pairing.
 
 All stated properties of the 15 recorded representatives are verified by `check/verify_rank5.py`. The next section shows that B10 and B11 have the Kőnig property. For B1 to B9 the question is open.
 
@@ -384,7 +386,7 @@ So if one of B1 to B9 lacks the Kőnig property, a typed graph that shows it has
 
 **Problem C.** Determine the excluded minors for the Kőnig property in rank 5. Is the number of excluded minors finite?
 
-**Problem D.** Is the Kőnig property closed under principal extension, so that the class is complete in the sense of [BS23]? @@E07@@
+**Problem D.** Is the Kőnig property closed under principal extension, so that the class is complete in the sense of [BS23]? All principal extensions by one element of $X_{10}$ (33 up to symmetry), B10 (94) and B11 (15) have the property by Corollary 13.3 (`experiments/e07_principal_extensions.py`).
 
 **Problem E.** Is Theorem 15 true for all finite down-closed $D$ containing the unit vectors, without convexity: does $K_n$ for some $n\ge2$ imply that $D$ is the set of integer points of an integral polymatroid? The remaining case is a set $D$ with $|T|\ge3$ whose convex hull is a polymatroid, with all lattice points on the edges in $D$, and with a hole. The answer is positive for three types with entries at most two (Computation 10.5).
 

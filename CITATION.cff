@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "trailcore: exchange structure, certificates and colouring algorithms for matroidal edge colouring"
+type: software
+authors:
+  - family-names: Gupta
+    given-names: Avin
+version: 0.1.0
+license: MIT
+keywords:
+  - matroid
+  - edge colouring
+  - base orderability
+  - bin packing

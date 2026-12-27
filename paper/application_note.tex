@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,amsmath,amsthm,booktabs,tikz,enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[proposition]{Example}
+\DeclareMathOperator{\cov}{cov}
+\title{Routing with class constraints in leaf--spine fabrics:\\ an exact condition for full rearrangeability}
+\author{Avin Gupta}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Purpose.} This note applies two theorems on edge colouring \cite{matroids,systems} to the standard combinatorial model of a leaf--spine network. It states exactly when $n$ spines suffice for every admissible static demand, and what the statement does not cover.
+
+\section*{Model}
+A three-stage Clos network has $r$ input switches and $r$ output switches with $n$ external links each, and $m$ middle switches, each joined by one link to every input and every output switch. In a leaf--spine fabric the leaves play the role of input and output switches and the spines that of middle switches. A \emph{demand} is a list of requests. A request goes from an input to an output switch and has a class $t$ from a finite set $T$. The requests that share a link must have a class-count vector in a fixed finite down-closed set $D\subset\mathbb N^T$, for example
+\begin{itemize}[nosep]
+\item unit capacity with rates $w_t$: $\sum_tw_tx_t\le1$;
+\item several resources per link, such as bandwidth and buffer or table entries: $Ax\le b$;
+\item exclusion rules between classes: $D$ is a family of sets.
+\end{itemize}
+A demand is \emph{admissible} if at every switch the requests can be distributed over the $n$ external links. It is \emph{routable} if each request can be assigned one middle switch such that the constraint holds on all links.
+
+Input and output switches are the two sides of a bipartite multigraph, requests are its edges, and an assignment of middle switches is an edge colouring. Admissibility means $\cov(G)\le n$ in the notation of \cite{systems}.
+
+\section*{Result}
+\begin{proposition}
+Fix $n\ge2$ and let the network have $m=n$ middle switches.
+\begin{enumerate}[nosep,label=\textup{(\alph*)}]
+\item Suppose every admissible demand is routable for every $r$. If $D$ is given by linear constraints, then $D$ is the set of integer points of an integral polymatroid. If $D$ is a family of sets, it is the family of independent sets of a matroid.
+\item For a matroid the condition is sufficient if each of its block minors contains a rerouting system. This includes all partition, laminar and transversal matroids. For $M(K_4)$, the forests of the complete graph on four vertices, it is not sufficient.
+\item For one link resource with rates in a finite set $W$, every admissible demand is routable for every $r$ if and only if $W\subset(\frac1{k+1},\frac1k]$ for some $k$, or $W\subset(\frac1{k+1},\frac1{k-1}]$ for some $k\ge2$ and $k-1$ requests of the largest rate above $\frac1k$ fit on a link together with one request of the largest rate not above $\frac1k$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) and (c) are Theorems 1.2 and 1.5 and Corollary 1.3 of \cite{systems}; (b) is contained in Theorems 1.3 and 1.4 of \cite{matroids}, since strongly base orderable matroids are strongly base reorderable.
+\end{proof}
+
+In case (c) the routing is computed by one ordinary bipartite edge colouring after the requests at each switch have been divided into $k$ groups. In all other cases with two rates it is NP-complete to decide whether an admissible demand is routable.
+
+\begin{example}
+Full-rate and half-rate requests, $W=\{1,\frac12\}$, violate the condition. The following demand has two external links per switch, is admissible, and needs three middle switches. It has $13$ requests. In the table $s_i$ are input and $t_j$ output switches; switches named $\ell$ carry one request.
+\begin{center}
+\begin{tabular}[t]{@{}llll@{}}\toprule from & to & rate & number\\\midrule $s_{1}$ & $t_{1}$ & $1/2$ & 2\\ $s_{2}$ & $t_{2}$ & $1/2$ & 2\\ $s_{3}$ & $t_{3}$ & $1/2$ & 2\\ $s_{3}$ & $t_{1}$ & $1/2$ & 1\\ $s_{3}$ & $t_{2}$ & $1/2$ & 1\\\bottomrule\end{tabular}\qquad \begin{tabular}[t]{@{}llll@{}}\toprule from & to & rate & number\\\midrule $s_{1}$ & $t_{4}$ & 1 & 1\\ $s_{2}$ & $t_{4}$ & 1 & 1\\ $\ell_{1}$ & $t_{3}$ & 1 & 1\\ $\ell_{2}$ & $t_{1}$ & $1/2$ & 1\\ $\ell_{3}$ & $t_{2}$ & $1/2$ & 1\\\bottomrule\end{tabular}
+\end{center}
+Rates $\{0.35,0.30\}$ satisfy the condition with $k=3$, because $2\cdot0.35+0.30=1$. Rates $\{0.40,0.30\}$ do not.
+\end{example}
+
+\section*{Reading the result}
+The condition separates two situations. If it holds, checking each switch on its own is enough, and no network-wide search is needed. If it fails, some demands pass every local check and still cannot be routed, for every $n\ge2$. If all rates are rounded up to a set that satisfies the condition, the guarantee holds again for the demands that remain admissible after rounding.
+
+\section*{Limits}
+The model has unsplittable requests, a static demand known in advance, identical links, and one central assignment. It says nothing about throughput, latency, congestion under real traffic, hashing-based multipath routing, failures, cost or energy, and it describes no particular facility. If more than $n$ middle switches are available, other bounds apply; see \cite{ngovu,khansingh,gajjalakhan} and the references there.
+
+{\small\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{matroids} A. Gupta, \emph{Which matroids satisfy K\H{o}nig's edge-colouring theorem?}, manuscript, 2026.
+\bibitem{systems} A. Gupta, \emph{When do local bin packings suffice? K\H{o}nig's theorem for integer systems}, manuscript, 2026.
+\bibitem{ngovu} H. Q. Ngo and V. H. Vu, \emph{Multirate rearrangeable Clos networks and a generalized edge-coloring problem on bipartite graphs}, SIAM J. Comput. 32 (2003), 1040--1049.
+\bibitem{khansingh} A. Khan and M. Singh, \emph{On weighted bipartite edge coloring}, FSTTCS 2015, LIPIcs 45, 136--150.
+\bibitem{gajjalakhan} R. Gajjala and A. Khan, \emph{Asymptotically optimal weighted edge colorings via local bin packing}, arXiv:2611.03190, 2026.
+\end{thebibliography}}
+\end{document}

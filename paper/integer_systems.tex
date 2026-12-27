@@ -1,0 +1,227 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,mathtools,booktabs,tikz,enumitem}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\usetikzlibrary{arrows.meta,calc}
+\setlist[enumerate]{label=(\alph*),leftmargin=2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{computation}[theorem]{Computation}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{computation}{Computation}{Computations}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Rr}{\mathbb R}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\cov}{cov}
+\newcommand{\dplus}{\delta^{+}}
+\newcommand{\dminus}{\delta^{-}}
+
+\title[When do local bin packings suffice?]{When do local bin packings suffice? K\H{o}nig's theorem for integer systems}
+\author{Avin Gupta}
+\date{}
+\subjclass[2020]{Primary 05C15; Secondary 05B35, 90C27, 68Q17}
+\keywords{edge colouring, bin packing, polymatroid, Clos network, K\H{o}nig's theorem}
+\begin{document}
+\begin{abstract}
+The edges of a bipartite multigraph have types from a finite set $T$, and the edges of one colour at a vertex must have a type-count vector in a given finite down-closed set $D\subset\N^T$. Bin packing constraints at the vertices, with one or several resources, are examples. Suppose that for some $n\ge2$ every such graph in which each star splits into $n$ members of $D$ has a proper colouring with $n$ colours. We prove that consecutive points of $D$ on every edge of its convex hull differ by a unit vector or by the difference of two unit vectors. Hence the convex hull is an integral polymatroid, and if $D$ contains all integer points of its convex hull, as for every system of linear packing constraints, then $D$ is the set of integer points of an integral polymatroid. For set systems this gives matroids. For two types the condition is also sufficient.
+
+For edge weights in $(0,1]$ and unit bins we obtain a complete answer. K\H{o}nig's theorem holds, in the sense that the number of colours equals the largest number of bins needed at a vertex, exactly for the weight sets contained in an interval $(\frac1{k+1},\frac1k]$ and for the subsets of $(\frac1{k+1},\frac1{k-1}]$ in which $k-1$ copies of the largest weight above $\frac1k$ fit together with the largest weight not above $\frac1k$. In all other cases it is NP-complete to decide whether the local number of colours suffices.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+In weighted edge colouring the edges of a bipartite multigraph have weights in $(0,1]$, and each colour may have total weight at most one at every vertex. The problem models the routing of connections with different rates through a three-stage Clos network and has been studied from this point of view since Chung and Ross \cite{ChungRoss}; see \cite{NgoVu,CorreaGoemans,KhanSingh,GajjalaKhan}. A lower bound for the number of colours is the largest number of unit bins needed for the edges at a single vertex. If all weights are equal to one, the bound is attained by K\H{o}nig's theorem \cite{Konig}. In general it is not, and most work concerns the size of the gap.
+
+We ask when there is no gap. We consider a general form of the constraint.
+
+\begin{definition}
+Let $T$ be a finite set and $D\subset\N^T$ a finite down-closed set that contains the unit vectors $e_t$, $t\in T$. A \emph{$T$-typed graph} is a bipartite multigraph $G=(L,R;E)$ with a map $E\to T$. The \emph{vector} of a set of edges is the vector of its numbers of edges of each type. A colouring of $E$ is \emph{proper} if the vector of every colour at every vertex is in $D$. The number $\cov(G)$ is the least $n$ such that the vector of every star is a sum of $n$ members of $D$. We say that $D$ has \emph{property $K_n$} if every $T$-typed graph with $\cov(G)\le n$ has a proper colouring with $n$ colours, and the \emph{K\H{o}nig property} if it has $K_n$ for all $n$.
+\end{definition}
+
+For finitely many weights $w_t\in(0,1]$ the bin packing constraint is $D=\{x\in\N^T:\sum_tw_tx_t\le1\}$. Packing with several resources has the form $D=\{x\in\N^T:Ax\le b\}$. Families of sets are the case $D\subseteq\{0,1\}^T$.
+
+We call $D$ \emph{convex} if $D=\conv(D)\cap\Z^T$. All examples just mentioned are convex. An \emph{integral polymatroid} is a polytope $\{x\in\Rr^T_{\ge0}:x(S)\le f(S)\text{ for all }S\subseteq T\}$ with $f$ integer-valued, monotone and submodular, $f(\emptyset)=0$.
+
+\begin{theorem}\label{thm:poly}
+Suppose that $D$ has property $K_n$ for some $n\ge2$. Then consecutive points of $D$ on any edge of $\conv(D)$ differ by $\pm e_t$ or by $e_s-e_t$ with $s\ne t$. The polytope $\conv(D)$ is an integral polymatroid. If $D$ is convex, then $D$ is the set of integer points of an integral polymatroid.
+\end{theorem}
+
+\begin{corollary}\label{cor:poly}
+{\rm (a)} If a family of sets that contains all singletons and is down-closed has $K_n$ for some $n\ge2$, it is the family of independent sets of a matroid.
+{\rm (b)} Let $D=\{x\in\N^T:Ax\le b\}$. If for some $n\ge2$ local packings into $n$ bins can always be combined to a proper colouring with $n$ colours, then $D$ is the set of integer points of an integral polymatroid.
+\end{corollary}
+
+The converse of \cref{thm:poly} is false: the matroid $M(K_4)$ gives a polymatroid without the K\H{o}nig property. The question which matroids have the property is studied in \cite{matroids}. For two types there is no such obstacle.
+
+\begin{theorem}\label{thm:two}
+Let $|T|=2$. The following are equivalent: $D$ has $K_n$ for some $n\ge2$; $D$ has the K\H{o}nig property; there are integers $p,q,k$ with $D=\{(x,y)\in\N^2:x\le p,\ y\le q,\ x+y\le k\}$.
+\end{theorem}
+
+For weights this leads to a complete answer. For $W\subset(0,1]$, finite or infinite, let $\mathrm{bp}(G)$ be the largest number of unit bins needed at a vertex of a graph $G$ with weights in $W$, and $\chi'_w(G)$ the least number of colours in a proper colouring.
+
+\begin{theorem}\label{thm:weights}
+For $W\subset(0,1]$ the following are equivalent.
+\begin{enumerate}
+\item $\chi'_w(G)=\mathrm{bp}(G)$ for every bipartite multigraph $G$ with weights in $W$.
+\item For some $n\ge2$, $\chi'_w(G)\le n$ for every such $G$ with $\mathrm{bp}(G)\le n$.
+\item There is an integer $k\ge1$ with $W\subset(\frac1{k+1},\frac1k]$; or there is $k\ge2$ with $W\subset(\frac1{k+1},\frac1{k-1}]$ and
+\begin{equation}\label{eq:crit}
+(k-1)\,\sup\bigl(W\cap(\tfrac1k,1]\bigr)+\sup\bigl(W\cap(\tfrac1{k+1},\tfrac1k]\bigr)\le1 .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+For example, all sets of weights in $(\frac13,\frac12]$ satisfy the condition, and so does $\{0.35,0.30\}$. The set $\{1,\frac12\}$ does not. A graph with ten vertices and $13$ edges shows this for $n=2$, see \cref{ex:thirteen}.
+
+\begin{theorem}\label{thm:hard}
+{\rm (a)} Let $D$ be convex and not the set of integer points of a polymatroid, and let $n\ge3$. It is NP-complete to decide whether a $T$-typed graph with $\cov(G)\le n$ has a proper colouring with $n$ colours.
+{\rm (b)} Let $a>b$ be weights for which $\{a,b\}$ violates condition {\rm(c)} of \cref{thm:weights}, and $n\ge2$. It is NP-complete to decide whether $\chi'_w(G)\le n$ for bipartite multigraphs with weights in $\{a,b\}$ and $\mathrm{bp}(G)\le n$.
+\end{theorem}
+
+The proofs of the negative statements use one construction, a pair of adjacent vertices whose stars have only one decomposition into members of $D$ and which forces a set of further edges to have the same colour. It exists whenever an edge of $\conv(D)$ has a direction that does not occur in polymatroids.
+
+\section{Edges of the convex hull}
+
+\begin{lemma}\label{lem:edge}
+Let $F$ be an edge of $\conv(D)$ with end $P$, let $P_1\ne P$ be the point of $D\cap F$ nearest to $P$, and $\delta=P_1-P$.
+\begin{enumerate}
+\item For $n\ge2$, the only decompositions of $nP$ and of $(n-1)P+P_1$ into $n$ members of $D$ are $\{P,\dots,P\}$ and $\{P,\dots,P,P_1\}$.
+\item If $\delta\ge0$ or $\delta\le0$, then $\delta=\pm e_t$ for some $t\in T$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $w$ be a linear functional whose maximum $\mu$ on $\conv(D)$ is attained exactly on $F$.
+
+(a) If $n$ members of $D$ sum to one of the two vectors, the sum of their values is $n\mu$, so all of them lie on $F$. Let $P'$ be the other end of $F$. The members have the form $P+\theta(P'-P)$ with $\theta=0$ or $\theta\ge\theta_1$, where $\theta_1$ belongs to $P_1$. The parameters sum to $0$ or to $\theta_1$, which leaves only the stated possibilities.
+
+(b) Let $\delta\ge0$. For every $s$ in the support of $\delta$ we have $P+e_s\le P_1$, so $P+e_s\in D$ and $w(e_s)\le0$. Since $w(\delta)=0$, all these values are $0$ and $P+e_s\in F$. Hence $\delta$ is a multiple of a unit vector $e_t$, and $\delta=e_t$ by the choice of $P_1$. If $\delta\le0$, apply the same argument to $P-e_s\ge P_1$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:poly}]
+Let $P,P_1,\delta$ be as in the lemma, and write $\delta=\dplus-\dminus$ with $\dplus,\dminus\ge0$ of disjoint support. Suppose that $\delta$ is neither $\pm e_t$ nor of the form $e_s-e_t$. By part (b) of the lemma both $\dplus$ and $\dminus$ are nonzero, so $|\dplus|+|\dminus|\ge3$, where $|\cdot|$ denotes the sum of the entries.
+
+\emph{Transducer.} Take adjacent vertices $u,v$, one on each side, whose stars have the vectors $nP+\delta$ and $nP$, and which are joined by $nP_t-\dminus_t$ edges of type $t$ for each $t$. These numbers are nonnegative because $P_1=P+\delta\ge0$. Then $u$ has $\dplus_t$ and $v$ has $\dminus_t$ further edges of type $t$, called \emph{free}. Consider a proper colouring with $n$ colours. By \cref{lem:edge}(a) every colour has vector $P$ at $v$, and at $u$ one colour $\sigma$ has vector $P_1$ and all others have $P$. If $\delta_t\ge0$, all $nP_t$ edges of type $t$ at $v$ lead to $u$. So $P_t$ of these edges have each colour, and the $\delta_t$ free edges of type $t$ at $u$ have colour $\sigma$. If $\delta_t<0$, all edges of type $t$ at $u$ lead to $v$. Of these, $P_t-|\delta_t|$ have colour $\sigma$ and $P_t$ have each other colour, so the $|\delta_t|$ free edges at $v$ have colour $\sigma$. Thus all free edges have the same colour. Conversely, each choice of $\sigma$ is possible.
+
+\emph{Chains.} A transducer is of the first kind if $u\in L$ and of the second kind if $u\in R$. A free edge at $u$ of a transducer of the first kind and a free edge of the same type at $u$ of one of the second kind can be identified, and similarly at $v$. Suppose $|\dminus|\ge2$. Using two units of $\dminus$ in each transducer, form a path of transducers of alternating kinds that begins and ends with the first kind. All free edges of the path have the same colour. Choose $i$ with $\dplus_i>0$, and let $m$ be maximal with $me_i\in D$. If the path is long enough, it has $m+1$ free edges of type $i$ with an end in $L$. Let these edges end in a common vertex $z\in R$ and all other free edges in private vertices. The star of $z$ has the vector $(m+1)e_i=me_i+e_i$, a sum of two members of $D$. So $\cov(G)\le n$. In a proper colouring with $n$ colours all edges at $z$ would have the same colour, but $(m+1)e_i\notin D$. If $|\dminus|=1$, then $|\dplus|\ge2$, and the same argument applies with $\dplus,\dminus$ and $u,v$ exchanged. Hence $K_n$ fails.
+
+\emph{Conclusion.} If $K_n$ holds, all edges of $\conv(D)$ are parallel to $e_t$ or $e_s-e_t$. Polytopes with this property are generalised polymatroids \cite{Tomizawa}, \cite[Section~17]{Fujishige}; for the relation between the two forms of the statement see also \cite{ManyRays}. As $D$ is down-closed, so is $\conv(D)$ in $\Rr^T_{\ge0}$, and its vertices are integral. So $\conv(D)$ is an integral polymatroid.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth, v/.style={circle,draw,fill=black,inner sep=1.7pt}, every node/.style={font=\small}]
+  \node[v,label=below:{$u$: $nP+\delta$}] (u) at (0,0) {};
+  \node[v,label=below:{$v$: $nP$}] (v) at (4,0) {};
+  \foreach \b in {-14,-7,0,7,14} \draw (u) to[bend left=\b] (v);
+  \node at (2,0.62) {$nP-\delta^-$};
+  \foreach \a in {150,170,190} \draw[thick] (u) -- +(\a:1.1);
+  \foreach \a in {15,-15} \draw[thick] (v) -- +(\a:1.1);
+  \node[left] at (-1.15,0) {$\delta^+$}; \node[right] at (5.15,0) {$\delta^-$};
+\end{tikzpicture}
+\caption{A transducer. The free edges, drawn thick, all have the same colour.}
+\label{fig:transducer}
+\end{figure}
+
+\begin{proof}[Proof of \cref{cor:poly}]
+Points of $\{0,1\}^T$ are vertices of the cube, so families of sets are convex, and the integer points of an integral polymatroid with vertices in $\{0,1\}^T$ are the incidence vectors of the independent sets of a matroid. Sets defined by linear inequalities are convex.
+\end{proof}
+
+\section{Two types and weights}
+
+\begin{lemma}\label{lem:group}
+Let $D=\{(x,y)\in\N^2:x\le p,\,y\le q,\,x+y\le k\}$ with $1\le p,q\le k\le p+q$. Then $D$ has the K\H{o}nig property.
+\end{lemma}
+
+\begin{proof}
+Let $\cov(G)\le n$. A star has at most $pn$ edges of the first type, at most $qn$ of the second and at most $kn$ in all. Distribute it into $k$ groups of at most $n$ edges: $k-q$ groups may only contain edges of the first type, $k-p$ groups only edges of the second type, and $p+q-k$ groups are unrestricted. This is possible: fill the restricted groups first, as far as edges are available. If both kinds of restricted groups are full, at most $kn-(k-q)n-(k-p)n=(p+q-k)n$ edges are left, and if, say, all edges of the first type have been placed, at most $qn-(k-p)n=(p+q-k)n$ edges are left. Split every vertex into its groups. The new graph has maximum degree at most $n$ and a proper edge colouring with $n$ colours by K\H{o}nig's theorem. At an original vertex each colour has at most one edge in each group, hence at most $(k-q)+(p+q-k)=p$ edges of the first type, at most $q$ of the second and at most $k$ in all.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:two}]
+Suppose $D$ has $K_n$ for some $n\ge2$. By \cref{thm:poly} $\conv(D)=\{x\le p,\,y\le q,\,x+y\le k\}\cap\Rr^2_{\ge0}$ for integers $p,q,k$, which we may choose with $1\le p,q\le k\le p+q$, and $D$ contains all integer points on the edges of this polygon that are not on the axes. Every integer point of the polygon is below one of these points, so it is in $D$. The rest is \cref{lem:group}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:weights}]
+(c)$\Rightarrow$(a). Call weights above $\frac1k$ heavy. If (c) holds, a multiset of weights fits into a bin if and only if it has at most $k$ members, at most $k-1$ of them heavy: $k+1$ members have total weight more than $1$, and so have $k$ heavy members, while $k$ members of which at most $k-1$ are heavy have total weight at most the left side of \eqref{eq:crit}. In the first case of (c) there are no heavy weights. So the constraint depends only on the numbers of heavy and light edges and has the form of \cref{lem:group} with $p=k-1$, $q=k$, or is the constraint of at most $k$ edges, for which the same grouping works.
+
+(a)$\Rightarrow$(b) is trivial.
+
+(b)$\Rightarrow$(c). Suppose that (c) fails. Then it fails for a subset $\{a,b\}$ of $W$ with $a>b$: if $\lfloor1/w\rfloor$ takes two values on $W$ that differ by at least two, take corresponding weights; otherwise $\lfloor1/w\rfloor\in\{k,k-1\}$ on $W$, and two weights violate \eqref{eq:crit}. Suppose (b) holds for $\{a,b\}$, and let $k=\lfloor1/b\rfloor$, $p=\lfloor1/a\rfloor$. By \cref{thm:two} the constraint is $x\le p$, $y\le k$, $x+y\le k$ for the numbers $x,y$ of edges of weight $a$ and $b$, since $k$ edges of weight $b$ fit and $k+1$ edges never do. So $(p,k-p)\in D$ and $pa+(k-p)b\le1$. If $p=k$ or $p=k-1$, this is condition (c) for $\{a,b\}$. If $p\le k-2$, then $(p+1)a>1\ge pa+(k-p)b$ gives $a>(k-p)b\ge2b$, hence $p(a-b)>pb\ge b$. On the other hand $p(a-b)\le1-kb<b$, a contradiction.
+\end{proof}
+
+\begin{example}\label{ex:thirteen}
+Let $W=\{1,\frac12\}$ and $n=2$. The points of $D$ are $(0,0),(0,1),(0,2),(1,0)$, and the edge from $P=(0,2)$ to $P_1=(1,0)$ has direction $\dplus-\dminus$ with $\dplus=(1,0)$, $\dminus=(0,2)$. A transducer has a vertex $u$ with one edge of weight $1$ and two of weight $\frac12$, and a vertex $v$ with four edges of weight $\frac12$, two of which lead to $u$. The graph in the proof of \cref{thm:poly} consists of three transducers and has ten vertices and $13$ edges. Every star fits into two bins, and three colours are needed.
+\end{example}
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+weights & condition (c) & reason \\
+\midrule
+$(\frac12,1]$ & holds & $k=1$ \\
+$\{\frac35,\frac25\}$ & holds & $k=2$, $\frac35+\frac25=1$ \\
+$\{0.35,0.30\}$ & holds & $k=3$, $2\cdot0.35+0.30=1$ \\
+$\{1,\frac12\}$ & fails & $k=2$, $1+\frac12>1$ \\
+$\{\frac35,\frac15\}$ & fails & $\lfloor1/w\rfloor$ takes the values $1$ and $5$ \\
+$(0,\frac12]$ & fails & $\lfloor1/w\rfloor$ is unbounded \\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{Examples for \cref{thm:weights}.}
+\label{tab:examples}
+\end{table}
+
+\section{Complexity}
+
+\begin{proof}[Proof of \cref{thm:hard}]
+Both problems are in NP. By \cref{thm:poly} there is an edge of $\conv(D)$ with a direction that is not allowed, so the transducers and chains of the proof are available. A chain can be made arbitrarily long. It carries an arbitrary colour of $\{1,\dots,n\}$ to any number of free edges of a certain type $i$ with ends on a chosen side.
+
+(a) Reduce from the problem whether a graph $\Gamma$ has a vertex colouring with $n\ge3$ colours. Take one chain for each vertex of $\Gamma$. For each edge $xy$ of $\Gamma$ add a vertex on the opposite side with $m$ free edges from the chain of $x$ and one from the chain of $y$, where $m$ is maximal with $me_i\in D$. Its star is a sum of two members of $D$. It is coloured properly if and only if the colours of the two chains differ.
+
+(b) For $n\ge3$ this is (a). Let $n=2$, $k=\lfloor1/b\rfloor$ and $D=\{(x,y)\in\N^2:xa+yb\le1\}$. We have $k\ge2$, since otherwise $a,b\in(\frac12,1]$ and condition (c) holds. The largest $y$ with $(x,y)\in D$ is $g(x)=\lfloor(1-xa)/b\rfloor$, and $x+g(x)=\lfloor(1-x(a-b))/b\rfloor$ is non-increasing in $x$. So the edges of $\conv(D)$ that are not on the axes and not vertical have slope at most $-1$. By \cref{thm:poly,thm:two} one of them has a step $\delta=(\beta,-\alpha)$ that is not allowed. Since $D$ is convex, all integer points of the edge are in $D$, so $\alpha,\beta$ are coprime and $\alpha>\beta\ge1$. In particular $\alpha\ge2$. Its transducer has $\beta$ free edges of weight $a$ at $u$ and $\alpha$ free edges of weight $b$ at $v$.
+
+Join transducers of alternating kinds to a path, alternately through an edge of weight $a$ and an edge of weight $b$. Each transducer keeps at least $\alpha-1\ge1$ free edges of weight $b$. So the path carries one colour to arbitrarily many free edges of weight $b$ with ends on either side, and both colours are possible. A vertex whose star consists of $2k$ edges of weight $b$ has exactly $k$ edges of each colour in a proper $2$-colouring. If $k$ of them come from one path and $k$ from another, the colours of the two paths are different. Let $y,y'$ be two paths with different colours forced in this way, and $x_1,\dots,x_4$ further paths. A vertex with one edge from each $x_i$ and $k-2$ edges from each of $y,y'$ is coloured properly if and only if exactly two of the $x_i$ have the first colour. The satisfiability problem for the relation ``exactly two of four'' is NP-complete by Schaefer's theorem \cite{Schaefer}: the relation contains no constant vector and is not closed under conjunction, disjunction, majority, or the sum of three vectors.
+\end{proof}
+
+\section{Systems that are not convex}
+
+\begin{problem}\label{prob:holes}
+Does property $K_n$ for some $n\ge2$ imply that $D$ is the set of integer points of an integral polymatroid, without the assumption that $D$ is convex?
+\end{problem}
+
+By \cref{thm:poly,thm:two}, the open case is that of at least three types, where $\conv(D)$ is a polymatroid, $D$ contains all integer points on its edges, and some other integer point of $\conv(D)$ is missing.
+
+\begin{example}
+Let $D=\{x\in\N^3:x_1+x_2+x_3\le3\}\setminus\{(1,1,1)\}$. All steps on edges of $\conv(D)$ are allowed. Nevertheless $D$ does not have $K_2$: a graph with $18$ edges was found by computer search.
+\end{example}
+
+\begin{computation}
+For three types with entries at most two there are $212$ sets $D$ up to permutation of the types; $30$ are polymatroids, and the other $182$ do not have $K_2$. For two types with entries at most five the numbers are $487$, $50$ and $437$. In all negative cases there are points $P,P_1\in D$ with unique decompositions as in \cref{lem:edge}(a) and a step that is not allowed, and the resulting graph was checked by a SAT solver.
+\end{computation}
+
+\section{Clos networks}
+
+A three-stage Clos network with $r$ input and $r$ output switches, $n$ external links at each of them, and $m$ middle switches corresponds to the colouring problem as follows. Input and output switches are the two sides of a bipartite multigraph, connection requests are edges, and a routing through the middle switches is a colouring with $m$ colours. A demand is admissible if at every switch the requests can be distributed over its $n$ external links, that is, if $\cov(G)\le n$. The network with $m=n$ is \emph{rearrangeable} for a class of requests if every admissible demand can be routed. Lower and upper bounds for the necessary number of middle switches with arbitrary rates are given in \cite{ChungRoss,NgoVu,CorreaGoemans,KhanSingh,GajjalaKhan}.
+
+\begin{corollary}
+Let $n\ge2$ be fixed, and let requests have rates in $W\subset(0,1]$ relative to the capacity of a link. The networks with $n$ middle switches are rearrangeable for all $r$ if and only if $W$ satisfies condition {\rm(c)} of \cref{thm:weights}. If requests use several resources of a link subject to linear constraints and the networks are rearrangeable for all $r$, then the admissible loads of a link are the integer points of an integral polymatroid.
+\end{corollary}
+
+This is a statement about the static combinatorial model. It assumes unsplittable requests, identical links and central assignment.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

@@ -1,4 +1,4 @@
-"""E04.  Is X10 the only rank-5 sparse paving matroid on ten elements that has no M(K4) minor and is not strongly base reorderable?
+"""E04.  Is X10 the only rank-5 sparse paving matroid on ten elements without M(K4) minor that is not strongly base reorderable?
 
 Variables: the circuit-hyperplanes, 5-subsets that pairwise share at most three elements.  The matroid is a block (rank 5, ten
 elements); if it is not strongly base reorderable but all its proper block minors are, every pairing of the ground set has a
