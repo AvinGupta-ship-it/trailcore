@@ -14,3 +14,9 @@ import Trailcore.Hitting
 import Trailcore.Minors
 import Trailcore.Infinite
 import Trailcore.Transducer
+import Trailcore.Path
+import Trailcore.Edges
+import Trailcore.Gaps
+import Trailcore.Improve
+import Trailcore.Consecutive
+import Trailcore.Polymatroid
