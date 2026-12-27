@@ -9,3 +9,4 @@ import Trailcore.Slots
 import Trailcore.Necessity
 import Trailcore.Closure
 import Trailcore.Obstruction
+import Trailcore.Separated
