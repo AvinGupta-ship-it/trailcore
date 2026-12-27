@@ -78,8 +78,9 @@ theorem excludedMinor_rank_le_four {T : Type} [Finite T] [DecidableEq T] {Q : Ma
     exact hN ((hQ.2 _ ⟨h, fun h' => hne (h.antisymm h')⟩).konig).of_map
   by_contra hc
   rw [not_or] at hc
-  refine hQ.1 (((classification (.inl hr)).out 2 3).2 ⟨fun h => hc.1 (key (fun h => MK4_not_konigN (h 2)) h),
-    fun h => hc.2 (key (fun h => MJ_not_konigN (h 2)) h)⟩)
+  have h3 : ¬ HasMinorIso Q MK4 ∧ ¬ HasMinorIso Q MJ :=
+    ⟨fun h => hc.1 (key (fun h => MK4_not_konigN (h 2)) h), fun h => hc.2 (key (fun h => MJ_not_konigN (h 2)) h)⟩
+  exact hQ.1 (((classification (.inl hr)).out 2 3).2 h3)
 
 /-- A matroid given by a list that fails the Kőnig property and all of whose proper block minors are
 reducible is an excluded minor for both classes. -/
