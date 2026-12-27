@@ -55,3 +55,4 @@ import Trailcore.Configurations
 import Trailcore.Orderable
 import Trailcore.NoRerouting
 import Trailcore.NoReroutingB
+import Trailcore.CoresSix
