@@ -1,8 +1,10 @@
-"""Checker for the rank-5 matroids F1-F4 and B1-B11.  Standard library only.
+"""Checker for the matroids F1-F4, B1-B11 and the four matroids of Proposition 4.7.  Standard library only.
 
 For every case: basis exchange; the stated base-orderability; no universally valid pairing; every proper block minor has one
 (so the matroid is an excluded minor for strong base reorderability).  For F1-F4 the stated pairing is universally invalid and
 the matroid is connected (so it is an excluded minor for the Koenig property).  For B1-B11 no pairing is universally invalid.
+For the matroids of Proposition 4.7: basis exchange; the stated base-orderability; the bases are closed under complement; no
+pairing is universally valid or universally invalid.  Nothing is stated about their minors.
 
 usage: python verify_rank5.py FILE
 """
@@ -93,6 +95,10 @@ def main(path):
                 name,
                 "a universally invalid pairing exists",
             )
+        if case.get("identically_self_dual"):
+            assert splits == bases, (name, "a complement of a basis is not a basis")
+            print(f"{name}: {len(bases)} bases, identically self-dual, no universally valid pairing", flush=True)
+            continue
         minors = 0
         for k in range(1, r):
             for z in combinations(sorted(ground), k):

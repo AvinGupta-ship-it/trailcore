@@ -10,5 +10,37 @@
   "refuted": 182,
   "systems": 212,
   "unresolved": []
+ },
+ "gaps on the line x + y = 10, 2 colours": {
+  "path": 85,
+  "rigid pair": 170
+ },
+ "gaps on the line x + y = 6, 2 colours": {
+  "path": 5,
+  "rigid pair": 10
+ },
+ "gaps on the line x + y = 6, 3 colours": {
+  "path": 11,
+  "rigid pair": 4
+ },
+ "gaps on the line x + y = 7, 2 colours": {
+  "path": 10,
+  "rigid pair": 21
+ },
+ "gaps on the line x + y = 7, 3 colours": {
+  "path": 22,
+  "rigid pair": 9
+ },
+ "gaps on the line x + y = 8, 2 colours": {
+  "path": 21,
+  "rigid pair": 42
+ },
+ "gaps on the line x + y = 8, 3 colours": {
+  "path": 45,
+  "rigid pair": 18
+ },
+ "gaps on the line x + y = 9, 2 colours": {
+  "path": 42,
+  "rigid pair": 85
  }
 }

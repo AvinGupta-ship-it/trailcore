@@ -12,7 +12,7 @@ import argparse
 import json
 import subprocess
 import tempfile
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from itertools import combinations, permutations, product
 from pathlib import Path
 
@@ -133,10 +133,10 @@ def avoid(m: int, r: int, pattern: Pattern, index: int) -> Iterator[Item]:
         base = mask(c)
         for chosen in combinations([e for e in range(m) if e not in c], pattern.size):
             for g in places:
-                l = [chosen[i] for i in g]
+                at = [chosen[i] for i in g]
                 yield (
-                    (mask(image(l, x) | base for x in pattern.outs), mask(image(l, x) | base for x in pattern.ins)),
-                    [2, index, base, *l],
+                    (mask(image(at, x) | base for x in pattern.outs), mask(image(at, x) | base for x in pattern.ins)),
+                    [2, index, base, *at],
                 )
 
 
@@ -160,7 +160,7 @@ def lexicographic(order: list[int], group: Iterable[tuple[int, ...]], depth: int
         for k, (x, y) in enumerate(moved):
             for values in product((0, 1), repeat=k):
                 value: dict[int, int] = {}
-                if any(value.setdefault(z, v) != v for pair, v in zip(moved, values) for z in pair):
+                if any(value.setdefault(z, v) != v for pair, v in zip(moved, values, strict=False) for z in pair):
                     continue
                 if value.setdefault(x, 0) != 0 or value.setdefault(y, 1) != 1:
                     continue
@@ -186,7 +186,9 @@ def solve(items: list[Item], cadical: str, options: list[str]) -> tuple[list[int
             f.write(f"p cnf {len(variables)} {len(items)}\n")
             for (p, n), _ in items:
                 f.write(" ".join([*(str(index[x]) for x in members(p)), *(str(-index[x]) for x in members(n)), "0"]) + "\n")
-        run = subprocess.run([cadical, "--lrat", "--binary=false", "-q", *options, str(cnf), str(proof)], capture_output=True, check=False)
+        run = subprocess.run(
+            [cadical, "--lrat", "--binary=false", "-q", *options, str(cnf), str(proof)], capture_output=True, check=False
+        )
         if run.returncode != 20:
             raise RuntimeError("the formula is satisfiable or the solver failed")
         steps: dict[int, tuple[list[int], list[int]]] = {}
@@ -241,6 +243,117 @@ def write(name: str, items: list[Item], cadical: str, tries: int = 6, shrink: in
     DATA.mkdir(exist_ok=True)
     (DATA / f"{name}.txt").write_text("".join(" ".join(map(number, r)) + "\n" for r in rows))
     print(name, "axioms", len(axioms), "steps", len(steps), "hints", sum(len(h) for _, h in steps), flush=True)
+
+
+# identically self-dual matroids -----------------------------------------------------------------------------------------------
+
+
+FANO = [mask((i, (i + 1) % 7, (i + 3) % 7)) for i in range(7)]
+
+
+def self_dual_exceptions(rho: int) -> list[Pattern]:
+    """The identically self-dual matroids of rank rho without universally valid pairing.
+
+    AG(3,2): the 4-subsets of {0,...,7} with sum 0 in the group of binary vectors are not bases.  Direct sum of AG(3,2) and a
+    circuit {8,9}.  D168: points 0,...,6 of the Fano plane and 7, 8, 9; the bases consist of a triple that is not a line and two
+    of the other elements, or of the complement of such a triple in the plane and one of them.  D182: the spike with legs
+    {i, i+5}; the sets that contain two legs, and the transversals with one or four elements in {0,...,4}, are not bases."""
+
+    def total(x: int) -> int:
+        out = 0
+        for e in members(x):
+            out ^= e
+        return out
+
+    planes = [x for x in subsets(8, 4) if total(x) == 0]
+    if rho == 4:
+        return [Pattern(8, 4, planes)]
+    if rho < 5:
+        return []
+    triples = [x for x in subsets(7, 3) if x not in FANO]
+    fano = {x | y << 7 for x in triples for y in (3, 5, 6)} | {127 ^ x | y << 7 for x in triples for y in (1, 2, 4)}
+
+    def spike(x: int) -> bool:
+        low, high = x & 31, x >> 5
+        return (low & high).bit_count() < 2 and (low & high != 0 or low.bit_count() not in (1, 4))
+
+    affine = {x | 1 << e for x in subsets(8, 4) if x not in planes for e in (8, 9)}
+    families = [affine, fano, {x for x in subsets(10, 5) if spike(x)}]
+    return [Pattern(10, 5, [x for x in subsets(10, 5) if x not in f]) for f in families]
+
+
+def isomorphism(pattern: Pattern, bases: set[int]) -> tuple[int, ...] | None:
+    """An isomorphism from the pattern to the matroid with the given bases, found by backtracking on numbers of bases."""
+    m = pattern.size
+
+    def table(sets: Iterable[int]) -> list[list[int]]:
+        out = [[0] * m for _ in range(m)]
+        for x in sets:
+            for a in members(x):
+                for b in members(x):
+                    out[a][b] += 1
+        return out
+
+    source, target = table(pattern.ins), table(bases)
+
+    def extend(g: tuple[int, ...]) -> tuple[int, ...] | None:
+        k = len(g)
+        if k == m:
+            return g if {image(g, x) for x in pattern.ins} == bases else None
+        for v in range(m):
+            fits = v not in g and source[k][k] == target[v][v] and all(source[k][i] == target[v][g[i]] for i in range(k))
+            if fits and (found := extend((*g, v))) is not None:
+                return found
+        return None
+
+    return extend(())
+
+
+def model(items: list[Item], cadical: str) -> set[int] | None:
+    """The sets that are true in a solution, or None."""
+    variables = sorted({x for (p, n), _ in items for x in members(p | n)})
+    index = {x: i + 1 for i, x in enumerate(variables)}
+    with tempfile.NamedTemporaryFile("w", suffix=".cnf") as f:
+        f.write(f"p cnf {len(variables)} {len(items)}\n")
+        for (p, n), _ in items:
+            f.write(" ".join([*(str(index[x]) for x in members(p)), *(str(-index[x]) for x in members(n)), "0"]) + "\n")
+        f.flush()
+        run = subprocess.run([cadical, "-q", f.name], capture_output=True, text=True, check=False)
+    if run.returncode == 20:
+        return None
+    if run.returncode != 10:
+        raise RuntimeError("the solver failed")
+    true = {int(w) for line in run.stdout.splitlines() if line.startswith("v ") for w in line.split()[1:]}
+    return {x for x in variables if index[x] in true}
+
+
+def self_dual(rho: int, cadical: str, depth: int = 6) -> list[Item]:
+    """An identically self-dual matroid of rank rho without universally valid pairing that is not one of the exceptions.  The
+    clauses that exclude images of the exceptions are added as long as there are solutions.  The order of the sets contains
+    one set of each complementary pair."""
+    m = 2 * rho
+    known, group, order = halves(rho)
+    order = [x for x in order if x & 1]
+    leader = [*lexicographic(order, group, depth)] if rho >= 4 else []
+    items = [*facts(known), *exchange(subsets(m, rho)), *irreducible(m)]
+    items += [((1 << ((1 << m) - 1 ^ x), 1 << x), [6, x]) for x in subsets(m, rho)]
+    items += leader
+    patterns, used = self_dual_exceptions(rho), set()
+    while (bases := model(items, cadical)) is not None:
+        found = [(i, g) for i, p in enumerate(patterns) if (g := isomorphism(p, bases)) is not None]
+        if not found:
+            raise RuntimeError("there is another matroid")
+        i, g = found[0]
+        # exclude all images under the group that satisfy the clauses for the order
+        for h in group:
+            place = tuple(h[e] for e in g)
+            inside = mask(image(place, x) for x in patterns[i].ins)
+            if inside in used or any(not pos & inside and not neg & ~inside for (pos, neg), _ in leader):
+                continue
+            used.add(inside)
+            items.append(((mask(image(place, x) for x in patterns[i].outs), inside), [2, i, 0, *place]))
+        print("excluded", len(used), "images", flush=True)
+    return items
 
 
 # trail cores -------------------------------------------------------------------------------------------------------------------
@@ -350,26 +463,27 @@ def failure(k: int, depth: int = 9) -> tuple[list[Item], list[int]]:
                 continue
             place = [p.index(e) for e in range(m)]
             for g in group:
-                l = [g[e] for e in place]
-                copy = frozenset(image(l, x) for x in pattern.outs)
+                at = [g[e] for e in place]
+                copy = frozenset(image(at, x) for x in pattern.outs)
                 if copy not in seen and not any(x in copy for x in known):
                     seen.add(copy)
-                    items.append(((mask(copy), mask(image(l, x) for x in pattern.ins)), [2, i + 1, 0, *l]))
+                    items.append(((mask(copy), mask(image(at, x) for x in pattern.ins)), [2, i + 1, 0, *at]))
     symmetric = [g for g in group if {image(g, x) for x in known} == set(known)]
     split = {x: sum(x >> 2 * i & 3 in (1, 2) for i in range(5)) for x in subsets(m, r)}
     ordered = sorted(split, key=lambda x: (split[x] != 5, -split[x], x))
     return [*items, *lexicographic(ordered, symmetric, depth)], ordered
 
 
-STATEMENTS = {
-    "rank1": lambda: small_rank(1),
-    "rank2": lambda: small_rank(2),
-    "rank3": lambda: small_rank(3),
-    "rank4": lambda: small_rank(4),
-    "failure1": lambda: failure(1)[0],
-    "failure2": lambda: failure(2)[0],
-    **{f"core{r}_{d}": (lambda r=r, d=d: core_exchange(r, d)) for r in (3, 4, 5, 6) for d in range(2, r)},
-    **{f"nocoreB{i}": (lambda i=i: no_core(f"B{i}")) for i in range(1, 12)},
+STATEMENTS: dict[str, Callable[[str], list[Item]]] = {
+    "rank1": lambda _: small_rank(1),
+    "rank2": lambda _: small_rank(2),
+    "rank3": lambda _: small_rank(3),
+    "rank4": lambda _: small_rank(4),
+    **{f"selfdual{r}": (lambda cadical, r=r: self_dual(r, cadical)) for r in range(1, 6)},
+    "failure1": lambda _: failure(1)[0],
+    "failure2": lambda _: failure(2)[0],
+    **{f"core{r}_{d}": (lambda _, r=r, d=d: core_exchange(r, d)) for r in (3, 4, 5, 6) for d in range(2, r)},
+    **{f"nocoreB{i}": (lambda _, i=i: no_core(f"B{i}")) for i in range(1, 12)},
 }
 
 
@@ -379,7 +493,12 @@ def main() -> None:
     parser.add_argument("names", nargs="*")
     args = parser.parse_args()
     for name in args.names or STATEMENTS:
-        write(name, STATEMENTS[name](), args.cadical, *{"core6": (1, 40), "failu": (6, 40)}.get(name[:5], (6, 0)))
+        write(
+            name,
+            STATEMENTS[name](args.cadical),
+            args.cadical,
+            *{"core6": (1, 40), "failu": (6, 40), "selfd": (6, 40)}.get(name[:5], (6, 0)),
+        )
 
 
 if __name__ == "__main__":

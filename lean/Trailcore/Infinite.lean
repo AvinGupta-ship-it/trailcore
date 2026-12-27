@@ -296,7 +296,7 @@ theorem not_sbro_of_hitting {r : ℕ} (hr : 2 ≤ r) {H : Set (Finset (Fin (2 * 
       · exact ⟨W y, hWc y hy, h2, small (nc (n1 y hy)) (by rw [dc]; exact d1 y hy) h1'⟩
   intro hS
   have hcc : Xᶜ.card = r := by rw [Finset.card_compl, Fintype.card_fin, hXc]; omega
-  have hsd : symmDiff X Xᶜ = Finset.univ := by ext u; simp [Finset.mem_symmDiff, em]
+  have hsd : symmDiff X Xᶜ = Finset.univ := by ext u; simp
   have hin : X ∩ Xᶜ = ∅ := Finset.inter_compl X
   obtain ⟨σ, h1, h2, h3, h4⟩ := sbro_iff_reducible.1 hS X Xᶜ ((hM X).2 ⟨hXc, hX⟩) ((hM Xᶜ).2 ⟨hcc, hX'⟩)
   rw [hsd] at h1 h2 h3 h4

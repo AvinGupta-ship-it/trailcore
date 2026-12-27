@@ -17,7 +17,7 @@ from trailcore import (
 from trailcore.bits import mask, members, subsets_of_size, transversals
 from trailcore.blocks import contract_link, cube_pairing
 from trailcore.catalogue import matroids
-from trailcore.named import CRITICAL, FAILURES
+from trailcore.named import CRITICAL, FAILURES, SELF_DUAL, x10_core
 
 
 def test_valid_splits():
@@ -55,6 +55,20 @@ def test_pairings_of_named_blocks():
         assert pairing is not None and not any(t in splits for t in transversals(pairing))
     for name in ("X10", *CRITICAL):
         assert reducing_pairing(named(name)) is None and invalid_pairing(named(name)) is None
+
+
+def test_self_dual_matroids_without_universally_valid_pairing():
+    affine, sum_with_circuit, d168, d182 = map(named, SELF_DUAL)
+    for m in (affine, sum_with_circuit, d168, d182):
+        assert valid_splits(m) == m.bases and reducing_pairing(m) is None
+        assert any(n.is_isomorphic(named("M(K4)")) for n in block_minors(m))
+    assert affine.is_isomorphic(Matroid.linear([[1, i & 1, i >> 1 & 1, i >> 2 & 1] for i in range(8)], 2))
+    assert [len(m.bases) for m in (affine, sum_with_circuit, d168, d182)] == [56, 112, 168, 182]
+    legs = [1 << i | 1 << i + 5 for i in range(5)]
+    for x in subsets_of_size(10, 5):
+        pairs = sum(x & leg == leg for leg in legs)
+        assert (x in d182.bases) == (pairs == 1 or (pairs == 0 and (x & 31).bit_count() not in (1, 4)))
+    assert Matroid(10, x10_core()).is_isomorphic(d168)
 
 
 def test_orderability_hierarchy():

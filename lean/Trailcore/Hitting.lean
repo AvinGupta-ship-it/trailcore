@@ -20,6 +20,7 @@ variable {U : Type*} [Fintype U] [DecidableEq U] {m : ℕ}
 def IndepAt (A : Finset (U → Fin m)) (x : U) : Prop :=
   ∀ w a, w ∈ A ↔ Function.update w x a ∈ A
 
+omit [Fintype U] in
 theorem card_filter_zero (hm : 0 < m) {A : Finset (U → Fin m)} {x : U} (hA : IndepAt A x) :
     (A.filter fun w => w x = ⟨0, hm⟩).card * m = A.card := by
   have h : ((A.filter fun w => w x = ⟨0, hm⟩) ×ˢ (Finset.univ : Finset (Fin m))).card = A.card := by
@@ -362,7 +363,7 @@ theorem exists_hitting (d : ℕ) : ∃ r₀, ∀ r ≥ r₀, ∃ H : Finset (Fin
           have : (1 : ℝ) ≤ m := by exact_mod_cast hm
           linarith
         calc _ ≤ Real.exp (-(1 / (2 * m))) ^ t := pow_le_pow_left₀ e3 e2 t
-          _ = _ := by rw [← Real.exp_nat_mul]; congr 1; ring
+          _ = _ := by rw [← Real.exp_natCast_mul]; congr 1; ring
       calc ((bad σ).card : ℝ) = (bad σ).card * (2 * m) ^ t / (2 * m) ^ t := by field_simp
         _ ≤ m ^ u * (2 * m - 1) ^ t / (2 * m) ^ t := by gcongr
         _ = m ^ u * ((2 * m - 1 : ℝ) / (2 * m)) ^ t := by rw [div_pow]; ring
@@ -372,7 +373,7 @@ theorem exists_hitting (d : ℕ) : ∃ r₀, ∀ r ≥ r₀, ∃ H : Finset (Fin
         have : (2 * r : ℝ) ≤ Real.exp (2 * r) := by
           have := Real.add_one_le_exp (2 * r : ℝ); linarith
         calc _ ≤ Real.exp (2 * r) ^ (2 * r) := pow_le_pow_left₀ (by positivity) this _
-          _ = _ := by rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+          _ = _ := by rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
       have e2 : ((2 * r) ^ 2 : ℝ) < t / (2 * m) := by
         rw [lt_div_iff₀ hmR]
         have : ((2 * m * (2 * r) ^ 2 : ℕ) : ℝ) < t := by exact_mod_cast h2
@@ -395,7 +396,7 @@ theorem exists_hitting (d : ℕ) : ∃ r₀, ∀ r ≥ r₀, ∃ H : Finset (Fin
     have h2 := (Finset.card_le_card h1).trans Finset.card_biUnion_le
     rw [Finset.card_univ, Fintype.card_fun, Fintype.card_fin, ← hu] at h2
     have hPne : P.Nonempty := by
-      rw [Finset.nonempty_iff_ne_empty]
+      rw [← Finset.ne_empty_iff_nonempty]
       intro h; rw [h, Finset.sum_empty] at h2
       have : 0 < m ^ u := by positivity
       omega

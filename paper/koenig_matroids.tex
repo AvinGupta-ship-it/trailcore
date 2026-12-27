@@ -40,7 +40,7 @@
 \begin{abstract}
 Let the edges of a bipartite multigraph carry elements of a matroid $M$ as types, and call a colouring proper if at every vertex the edges of each colour have distinct types that form an independent set. The number of colours is at least the largest number of independent sets needed at a single vertex. We say that $M$ has the K\H{o}nig property if this local bound is always attained. For matroids of rank one this is K\H{o}nig's theorem, and results of Davies and McDiarmid and of B\'erczi and Schwarcz give the property for strongly base orderable and strongly base reorderable matroids.
 
-We study the converse. Two colours decide the property, and a set system with the property is a matroid. We prove a sufficient condition in terms of augmenting trails that may be rerouted at the vertices they visit repeatedly. It contains the known cases, applies whenever every block minor of $M$ dominates an identically self-dual matroid, and yields a colouring algorithm. For matroids of rank or corank at most four, with at most nine elements, binary, or ternary, the property is equivalent to strong base reorderability and to the absence of $M(K_4)$ and one ternary matroid on eight elements as minors, and the colouring problem is NP-complete in all other cases. In rank five the property separates from strong base reorderability. One example is obtained from the bond matroid of $K_5$. It is base-orderable, and neither known sufficient condition nor domination by a self-dual matroid applies to it. We also show that strongly base reorderable matroids have infinitely many excluded minors, which answers a question of B\'erczi and Schwarcz, and we determine the rank-five excluded minors for the K\H{o}nig property that are visible in a single vertex.
+We study the converse. Two colours decide the property, and a set system with the property is a matroid. We prove a dichotomy: for a fixed matroid $M$ the problem whether two colours suffice for a graph that satisfies the local condition is trivial if $M$ has the K\H{o}nig property, and NP-complete otherwise. We give a sufficient condition for the property in terms of augmenting trails that may be rerouted at the vertices they visit repeatedly. It contains the known cases and applies whenever every block minor of $M$ dominates an identically self-dual matroid. For matroids of rank or corank at most four, with at most nine elements, binary, or ternary, the property is equivalent to strong base reorderability and to the absence of $M(K_4)$ and one ternary matroid on eight elements as minors. In rank five it separates from strong base reorderability; one example is a base-orderable matroid obtained from the bond matroid of $K_5$, to which neither known sufficient condition nor domination by a self-dual matroid applies. We also show that strongly base reorderable matroids have infinitely many excluded minors, which answers a question of B\'erczi and Schwarcz, and we determine the rank-five excluded minors for the K\H{o}nig property that are visible at a single vertex. The proofs of these results have been verified in Lean, apart from facts quoted from the literature.
 \end{abstract}
 \maketitle
 
@@ -54,7 +54,9 @@ Let $T$ be a finite set and $\I$ a nonempty down-closed family of subsets of $T$
 $\I$ has property $K_n$ if every $\I$-typed graph with $\cov(G)\le n$ has a proper colouring with $n$ colours, and the \emph{K\H{o}nig property} if it has $K_n$ for all $n$. A matroid has the property if the family of its independent sets has it, after deletion of loops.
 \end{definition}
 
-If $\I$ consists of the empty set and the singletons, this is K\H{o}nig's theorem. Davies and McDiarmid \cite{DaviesMcDiarmid} proved that if two strongly base orderable matroids on the same ground set can each be covered by $n$ independent sets, then $n$ common independent sets suffice. B\'erczi and Schwarcz \cite{BercziSchwarcz} weakened the assumption to \emph{strong base reorderability} (SBRO). Applied to a direct sum of copies of $M$ and a partition-type matroid, these theorems show that SBRO matroids have the K\H{o}nig property. In general one more colour than the local bound is conjectured to suffice for two matroids, see \cite{AharoniBerger}, and deciding whether two colours suffice is hard \cite{BercziSchwarczComplexity}.
+If $\I$ consists of the empty set and the singletons, this is K\H{o}nig's theorem. Davies and McDiarmid \cite{DaviesMcDiarmid} proved that if two strongly base orderable matroids on the same ground set can each be covered by $n$ independent sets, then $n$ common independent sets suffice. B\'erczi and Schwarcz \cite{BercziSchwarcz} weakened the assumption to \emph{strong base reorderability} (SBRO). Applied to a direct sum of copies of $M$ and a partition-type matroid, these theorems show that SBRO matroids have the K\H{o}nig property. In general one more colour than the local bound is conjectured to suffice for two matroids, see \cite{AharoniBerger}; for two matroids that are covered by two independent sets each this is known \cite{AharoniBergerZiv}. Deciding whether two common independent sets suffice is hard for matroids given by oracles \cite{BercziSchwarczComplexity}, and also for a graphic matroid together with a partition matroid with classes of size two \cite{BercziCsajiKiraly,HoerschKaiserKriesell}.
+
+The term is used here for the relation between a local and a global number of colours. It is not related to the ``K\H{o}nig systems'' of Woodall \cite{Woodall}, set systems in which the largest number of disjoint members equals the smallest number of elements that meet all members.
 
 This paper asks for the converse: which exchange property is forced by the K\H{o}nig property?
 
@@ -94,14 +96,16 @@ This answers the second part of \cite[Question~2]{BercziSchwarcz}. Obstructions 
 Up to isomorphism there are exactly four connected blocks of rank five without $M(K_4)$ and $J$ minors that have a universally invalid pairing. They are excluded minors for the K\H{o}nig property, and none of them is base-orderable.
 \end{theorem}
 
+Finally, the K\H{o}nig property marks the borderline between trivial and hard instances of the two-colour problem.
+
 \begin{theorem}\label{thm:hard}
-Let $M$ be a matroid with a minor isomorphic to $M(K_4)$ or $J$. It is NP-complete to decide whether an $M$-typed graph with $\cov(G)\le2$ has a proper $2$-colouring.
+Let $M$ be a matroid. If $M$ has the K\H{o}nig property, every $M$-typed graph with $\cov(G)\le2$ has a proper $2$-colouring. Otherwise it is NP-complete to decide whether an $M$-typed graph with $\cov(G)\le2$ has a proper $2$-colouring.
 \end{theorem}
 
-So for the matroids covered by \cref{thm:class} the problem is either trivial, every instance having a colouring, or NP-complete.
+The second statement is proved in \cref{sec:complexity} by a direct reduction from the $2$-colourability of $3$-uniform hypergraphs. The main point is that every uncolourable instance yields, by a counting argument, a gadget that copies a colour any number of times. Results of this kind for Boolean constraint satisfaction problems in which every variable occurs twice go back to Feder \cite{Feder}. There the constants $0$ and $1$ are assumed to be available, which is not the case here, since the problem is symmetric under the exchange of the two colours.
 
-\subsection*{Computations}
-\cref{thm:class,thm:sep,thm:rank5} depend on finite computations. Positive and negative statements about single matroids have certificates that are checked by short independent programs. Exhaustive enumerations were carried out twice by programs that share no code. For \cref{thm:rank5} and the absence of self-dual matroids in \cref{thm:sep}(b) there are stored proofs of unsatisfiability of explicit formulas, which are also checked by an independent program. The programs, data and certificates are available as the package \cite{trailcore}. \Cref{sec:comp} states what was computed and how it was checked.
+\subsection*{Formal verification and computations}
+The results of this paper have been formalised and verified in Lean~4 with its library Mathlib \cite{Mathlib}, with the exceptions listed in \cref{sec:comp}: the NP-completeness of the hypergraph colouring problem and the results of \cite{BercziSchwarcz} on binary and ternary matroids are quoted from the literature, and some enumerations that are reported as numerical information or as evidence for conjectures were carried out by programs only. In particular the finite case distinctions behind \cref{thm:class,thm:sep,thm:rank5} are checked by the kernel of Lean. The formal proofs, the programs and the data are available as the package \cite{trailcore}.
 
 \subsection*{Notation}
 All matroids and graphs are finite; graphs may have parallel edges. We follow \cite{Oxley}. We write $X-p+q$ for $(X\setminus\{p\})\cup\{q\}$.
@@ -130,7 +134,15 @@ We now describe the two-colour problem in terms of local relations.
 A \emph{gluing} consists of finitely many nodes, a set of ports $T_w$ of even size $2r_w$ for each node $w$, a nonempty family $\R_w$ of $r_w$-subsets of $T_w$ that is closed under complement, and a partial matching, whose edges are called \emph{links}, on the disjoint union of the port sets. A \emph{proper colouring} colours the ports red and blue such that the red ports at $w$ form a member of $\R_w$ and linked ports have different colours.
 \end{definition}
 
-For a block $N$ let $\R_N$ be the family of its valid splits, and let $\Bl(M)$ be the set of block minors of $M$. If $N=(M/Z)|S$ is given by bases $B,B'$ with $Z=B\cap B'$ and $S=B\triangle B'$, then $X\in\R_N$ if and only if $Z\cup X$ and $Z\cup(S\setminus X)$ are bases of $M$. A node with two ports $p,q$ and relation $\{\{p\},\{q\}\}$ acts as a link between the partners of $p$ and $q$.
+For a block $N$ let $\R_N$ be the family of its valid splits, and let $\Bl(M)$ be the set of block minors of $M$. If $N=(M/Z)|S$ is given by bases $B,B'$ with $Z=B\cap B'$ and $S=B\triangle B'$, then $X\in\R_N$ if and only if $Z\cup X$ and $Z\cup(S\setminus X)$ are bases of $M$. We also use nodes with two ports $p,q$ and relation $\{\{p\},\{q\}\}$, which arise from the elements of $B\cap B'$. They can be eliminated.
+
+\begin{lemma}\label{lem:twoport}
+Let $\Gamma$ be a gluing. Delete all two-port nodes with relation $\{\{p\},\{q\}\}$, and link two of the remaining ports if they are the ends of a path in which links and deleted nodes alternate. The new gluing has a proper colouring if and only if $\Gamma$ has one.
+\end{lemma}
+
+\begin{proof}
+Links and two-port nodes form paths and cycles, and the colour changes along every link and at every two-port node. A path between two ports of other nodes begins and ends with a link, so the number of changes is odd, and the colouring extends to the path if and only if the ends have different colours. A path with at most one end at another node imposes no condition. A cycle has as many links as nodes and can always be coloured.
+\end{proof}
 
 \begin{lemma}\label{lem:translate}
 {\rm (a)} For every $M$-typed graph $G$ with $\cov(G)\le2$ there is a gluing with relations $\R_N$, $N\in\Bl(M)$, and two-port nodes such that every proper colouring of the gluing gives a proper $2$-colouring of $G$.
@@ -238,6 +250,10 @@ Part (b) of the proposition uses only standard facts about exchange graphs, comp
 Let $\cov(G)\le2$. The relation of a two-port node is a trail core. By \cref{lem:translate}(a) and \cref{thm:trail}, $G$ has a proper $2$-colouring, and \cref{thm:basic}(a) gives the K\H{o}nig property. If $N'$ is identically self-dual with $\B(N')\subseteq\B(N)$, then $\B(N')\subseteq\R_N$, and \cref{prop:cores} applies.
 \end{proof}
 
+\begin{remark}
+For identically self-dual matroids the second statement of \cref{thm:main} also follows from the matroid intersection theorem. Let a gluing be given in which all ports are linked and the relation of each node consists of the bases of an identically self-dual matroid. Let $N'$ be the direct sum of these matroids, $T$ the set of all ports, and $P$ the partition matroid whose classes are the links. Since $N'$ is its own dual, $r(A)=|A|-r(T)+r(T\setminus A)\ge|A|-r(A)$, hence $r(A)\ge|A|/2$, and the same holds for $P$. So $r_{N'}(A)+r_P(T\setminus A)\ge|T|/2$ for all $A\subseteq T$, and by Edmonds' theorem \cite[Theorem~41.1]{Schrijver} there is a common basis. It is the red set of a proper colouring. The trail argument gives more, since it applies to families that contain no self-dual matroid (\cref{thm:sep}(b)).
+\end{remark}
+
 \begin{corollary}\label{cor:two}
 Let $M_1,M_2$ be loopless matroids on the same ground set $E$ such that the valid splits of all block minors of both contain rerouting systems. Then the least number of common independent sets that cover $E$ is the larger of the two covering numbers.
 \end{corollary}
@@ -291,11 +307,11 @@ Let $a,b,c,d$ be a $4$-cycle of $K_4$ in cyclic order and $x,y$ its chords, and 
 In \cref{fig:mk4} the vertex $w_1$ has two edges of each type $x,y$ besides $a$ and $c$. Since $x,y,a,c$ form a $4$-cycle of $K_4$, the edges $a$ and $c$ get different colours at $w_1$; the same holds for $b$ and $d$ at $w_2$.
 
 \begin{computation}\label{comp:rank4}
-There are $1$, $3$, $17$ and $730$ blocks of rank $1$, $2$, $3$ and $4$ up to isomorphism. The ones without a universally valid pairing are $M(K_4)$ in rank three and $57$ in rank four. Of the latter, $56$ have an $M(K_4)$ minor and the remaining one is $J$.
+Every block of rank at most four without a universally valid pairing has a minor isomorphic to $M(K_4)$ or $J$. More precisely, there are $1$, $3$, $17$ and $730$ blocks of rank $1$, $2$, $3$ and $4$ up to isomorphism. The ones without a universally valid pairing are $M(K_4)$ in rank three and $57$ in rank four. Of the latter, $56$ have an $M(K_4)$ minor and the remaining one is $J$.
 \end{computation}
 
 \begin{proof}[Proof of \cref{thm:class}]
-SBRO implies the K\H{o}nig property by \cref{thm:main}, for all matroids. The K\H{o}nig property excludes $M(K_4)$ and $J$ as minors by \cref{thm:basic}(c) and \cref{prop:mk4}, for all matroids. Suppose that $M$ has no such minor. A block minor of rank $\rho$ has corank $\rho$ and $2\rho$ elements. So if $M$ has rank or corank at most four, or at most nine elements, every block minor of $M$ has rank at most four and a universally valid pairing by \cref{comp:rank4}. For binary and ternary matroids the implication is \cite[Corollary~8]{BercziSchwarcz}.
+SBRO implies the K\H{o}nig property by \cref{thm:main}, for all matroids. The K\H{o}nig property excludes $M(K_4)$ and $J$ as minors by \cref{thm:basic}(c) and \cref{prop:mk4}, for all matroids. Suppose that $M$ has no such minor. A block minor of rank $\rho$ has corank $\rho$ and $2\rho$ elements. So if $M$ has rank or corank at most four, or at most nine elements, every block minor of $M$ has rank at most four and a universally valid pairing by \cref{comp:rank4}. For binary and ternary matroids the implication is \cite[Theorem~7]{BercziSchwarcz}. That $M(K_4)$ and $J$ violate the covering equality is also noted there \cite[Remark~2]{BercziSchwarcz}.
 \end{proof}
 
 \begin{corollary}
@@ -307,12 +323,10 @@ Base-orderability is a different condition already in rank four: two of the $482
 \section{Separation in rank five}\label{sec:rank5}
 
 \begin{proof}[Proof of \cref{thm:sep}{\rm (a)}]
-$X_{10}$ is the sparse paving matroid of rank five whose ground set consists of the points of $AG(3,2)$ and two further elements $a,b$, with circuit-hyperplanes $F+a$ for the six planes $F$ parallel to a coordinate plane and $F+b$ for the other eight planes $F$. An explicit identically self-dual matroid with $168$ bases, all of them bases of $X_{10}$, is given in the certificate \texttt{X10\_core.json}. All block minors of rank at most four have a universally valid pairing, so \cref{thm:main} gives the K\H{o}nig property. That $X_{10}$ has no universally valid pairing is stated in \cite{BercziSchwarcz} and follows from the fact that each of the $945$ pairings has a transversal that is a circuit-hyperplane. The last claim is \cref{thm:class}.
+$X_{10}$ is the sparse paving matroid of rank five whose ground set consists of the points of $AG(3,2)$ and two further elements $a,b$, with circuit-hyperplanes $F+a$ for the six planes $F$ parallel to a coordinate plane and $F+b$ for the other eight planes $F$. The package contains an explicit identically self-dual matroid with $168$ bases, all of them bases of $X_{10}$. All block minors of rank at most four have a universally valid pairing, so \cref{thm:main} gives the K\H{o}nig property. That $X_{10}$ has no universally valid pairing is stated in \cite{BercziSchwarcz} and follows from the fact that each of the $945$ pairings has a transversal that is a circuit-hyperplane. The last claim is \cref{thm:class}. In \cite[Section~4]{BercziSchwarcz} it is noted that $X_{10}$ is an excluded minor for strong base reorderability; this also follows from the reducibility of its proper block minors.
 \end{proof}
 
-\begin{computation}\label{comp:unique}
-Up to isomorphism, $X_{10}$ is the only sparse paving matroid of rank five on ten elements that has no $M(K_4)$ minor and is not strongly base reorderable.
-\end{computation}
+An exhaustive search shows that, up to isomorphism, $X_{10}$ is the only sparse paving matroid of rank five on ten elements that has no $M(K_4)$ minor and is not strongly base reorderable (\cref{sec:comp}). This is not used below.
 
 We turn to the second example. Let $T=E(K_5)$, and let $\delta(v)$ be the star of a vertex. The complement of a $5$-cycle in $K_5$ is a $5$-cycle. The twelve $5$-cycles form two orbits under the alternating group $A_5$, each containing one cycle of every complementary pair. Fix one of these orbits $\mathcal O$.
 
@@ -331,18 +345,45 @@ There are $90$ complementary pairs of such sets.
 \begin{proof}[Proof of \cref{thm:sep}{\rm (b)}]
 \emph{No universally valid pairing.} Suppose a pairing of $E(K_5)$ is universally valid. For every vertex $v$ some pair consists of two edges at $v$, since otherwise a transversal contains $\delta(v)$. Two edges have at most one common vertex, so there is exactly one such pair for each vertex and there are no other pairs. Orient both edges of the pair of $v$ away from $v$. This orients $K_5$ as a tournament in which all out-degrees are two. A regular tournament is strongly connected and has a directed Hamilton cycle. The cycle contains one edge directed away from each vertex, so it is a transversal of the pairing, and it violates \eqref{eq:k5}.
 
-\emph{K\H{o}nig property.} \cref{def:rerouting} was evaluated for the family of all valid splits. The empty word is extendable at each of the $180$ members, so the family is a rerouting system. All proper block minors have universally valid pairings. Now apply \cref{thm:main}.
+\emph{K\H{o}nig property.} The family of all valid splits is a rerouting system: the empty word is extendable at each of the $180$ members. This is a finite check of \cref{def:rerouting}, for which a choice of exits at every member is stored. All proper block minors have universally valid pairings. Now apply \cref{thm:main}.
 
-\emph{Remaining claims.} Base-orderability was checked for all pairs of bases. By \cref{prop:cores}(b) the bases of an identically self-dual matroid below $\Kfive$ would form a trail core inside the family of valid splits. The conditions for such a core form an unsatisfiable propositional formula, see \cref{sec:comp}.
+\emph{Remaining claims.} Base-orderability is a finite check for all pairs of bases. By \cref{prop:cores}(b) the bases of an identically self-dual matroid below $\Kfive$ would form a trail core inside the family of valid splits. The conditions for such a core form an unsatisfiable propositional formula, whose refutation is stored and checked (\cref{sec:comp}).
 \end{proof}
 
 \cref{thm:sep}(b) has a formulation without matroids. Take any number of copies of $K_5$ and any perfect matching on the set of all their edges. Then the edges can be coloured red and blue such that matched edges have different colours, each $K_5$ has five edges of each colour, no vertex is incident with edges of one colour only, and no $K_5$ is decomposed into a red and a blue $5$-cycle.
 
-So the valid splits of $\Kfive$ contain no trail core either. For $r\le6$ it makes no difference: the trail cores are then exactly the families of bases of identically self-dual matroids (\cref{sec:comp}).
+So the valid splits of $\Kfive$ contain no trail core either. For small rank this is the same statement.
+
+\begin{proposition}\label{prop:smallcores}
+For $r\le6$ the trail cores that consist of $r$-subsets of a set with $2r$ elements are exactly the families of bases of identically self-dual matroids of rank $r$.
+\end{proposition}
+
+\begin{proof}
+One direction is \cref{prop:cores}(b). Let $\C$ be a trail core, $A,B\in\C$ and $a\in A\setminus B$. We need $b\in B\setminus A$ with $A-a+b\in\C$. If $|A\setminus B|=1$ this is clear, and if $B$ is the complement of $A$ it is condition (H) for $I=\{a\}$. For $2\le|A\setminus B|\le r-1$ the triple $(A,B,a)$ is unique up to symmetry. Conditions (H) and (S) with $m\le2$ together with the failure of the exchange at $a$ form a propositional formula for each value of $|A\setminus B|$. For $r\le6$ these ten formulas are unsatisfiable (\cref{sec:comp}).
+\end{proof}
 
 \begin{problem}
 Is every trail core the family of bases of an identically self-dual matroid?
 \end{problem}
+
+By \cref{thm:main} a matroid has the K\H{o}nig property if the valid splits of each block minor contain all bases of an identically self-dual matroid $N'$. If each $N'$ has a universally valid pairing, this is strong base reorderability. In small rank there are few other possibilities for $N'$.
+
+\begin{proposition}\label{prop:selfdual}
+Up to isomorphism there are exactly four identically self-dual matroids of rank at most five without a universally valid pairing:
+\begin{enumerate}
+\item $AG(3,2)$;
+\item the direct sum of $AG(3,2)$ and a circuit with two elements;
+\item the matroid $D_{168}$ on the seven points of the Fano plane and a set $A$ of three further elements, whose bases consist of a triple of points that is not a line and two elements of $A$, or of the complement of such a triple in the plane and one element of $A$;
+\item the matroid $D_{182}$ on $\{0,\dots,9\}$ in which a set of five elements is dependent if and only if it contains two of the pairs $\{i,i+5\}$, or contains none of them and has exactly one or exactly four elements in $\{0,\dots,4\}$.
+\end{enumerate}
+Each of them has a minor isomorphic to $M(K_4)$.
+\end{proposition}
+
+\begin{proof}
+An identically self-dual matroid is a block all of whose bases are valid splits. For rank $\rho\le5$ we use one variable for each $\rho$-subset of $\{0,\dots,2\rho-1\}$ and the conditions that the family of bases is closed under complement, satisfies the exchange axiom, contains $\{0,\dots,\rho-1\}$, and contains for no pairing all transversals. Together with the exclusion of the matroids in the list the formulas are unsatisfiable (\cref{sec:comp}). That the four families are the bases of matroids with the stated properties is a finite check.
+\end{proof}
+
+As a test we applied the condition to the tables of Geiger, Hashimoto, Sturmfels and Vlad \cite{SelfDualTables}, which list all simple identically self-dual matroids of rank four and five, twelve and $1041$ of them besides the uniform ones. Exactly $AG(3,2)$, $D_{168}$ and $D_{182}$ have no universally valid pairing. The matroid used for $X_{10}$ in the proof of \cref{thm:sep}(a) is $D_{168}$. The four matroids themselves do not have the K\H{o}nig property, because of the minor $M(K_4)$, but by \cref{thm:trail} every gluing of the relations given by their bases has a proper colouring.
 
 \section{Infinitely many excluded minors}
 
@@ -359,7 +400,7 @@ Infinite families of excluded minors for strong base-orderability were construct
 \section{Excluded minors of rank five}\label{sec:excluded}
 
 \begin{proof}[Proof of \cref{thm:rank5}]
-We may assume that the pairing is $\{1,2\},\{3,4\},\dots,\{9,10\}$. Matroids of rank five on ten elements are described by $252$ variables and the basis exchange axiom. We add the conditions that for each of the $16$ complementary pairs of transversals one of the two sets is not a basis, that some valid split exists, and that no minor is a labelled copy of $M(K_4)$ or $J$. The four matroids F1 to F4 listed with the package satisfy these conditions. After excluding all images of F1 to F4 under the group of order $3840$ that preserves the pairing, the formula is unsatisfiable. Each of the four is connected and does not have the K\H{o}nig property by \cref{prop:obstruct}. Each proper minor has block minors of rank at most four without $M(K_4)$ and $J$ minors, hence it is SBRO by \cref{thm:class} and has the K\H{o}nig property. A direct check shows that none is base-orderable.
+We may assume that the pairing is $\{1,2\},\{3,4\},\dots,\{9,10\}$. Matroids of rank five on ten elements are described by $252$ variables and the basis exchange axiom. We add the conditions that for each of the $16$ complementary pairs of transversals one of the two sets is not a basis, that some valid split exists, and that no minor is a labelled copy of $M(K_4)$ or $J$. The four matroids F1 to F4 listed with the package satisfy these conditions. The images of F1 to F4 under the group of order $3840$ that preserves the pairing are excluded, and the resulting formula is unsatisfiable (\cref{sec:comp}). Each of the four is connected and does not have the K\H{o}nig property by \cref{prop:obstruct}. Each proper minor has block minors of rank at most four without $M(K_4)$ and $J$ minors, hence it is SBRO by \cref{thm:class} and has the K\H{o}nig property. A direct check shows that none is base-orderable.
 \end{proof}
 
 The four matroids have $142$, $155$, $167$ and $173$ bases. An excluded minor of rank five that is not on this list has no block minor with a universally invalid pairing, so its failure is only visible in gluings with several nodes.
@@ -370,41 +411,82 @@ A connected matroid fails to have the K\H{o}nig property if and only if some blo
 
 By \cref{prop:obstruct} the condition is sufficient for failure. The conjecture holds for the matroids of \cref{thm:class}. It would imply that the property is decidable. Together with \cref{thm:rank5} it would imply that all base-orderable matroids of rank at most five have the K\H{o}nig property, because base-orderability is inherited by minors and neither $M(K_4)$, $J$ nor any of F1 to F4 is base-orderable.
 
-A search for blocks of rank five without a universally valid pairing, without $M(K_4)$ and $J$ minors, and without an identically self-dual matroid below them found, besides F1 to F4, thirty matroids. They have eleven different relations of valid splits up to isomorphism, which we call B1 to B11. The search was not exhaustive. None of the eleven relations has a universally invalid pairing. By \cref{prop:largest} we determined their largest rerouting systems: B10 and B11 are rerouting systems, and the other nine contain none. The matroid $\Kfive$ is a representative of B11. So the K\H{o}nig property of B1 to B9 is undecided. The relations B5 to B9 have base-orderable representatives, so an uncolourable gluing for one of them would give a negative answer to the question of Davies and McDiarmid, recorded in \cite{BercziSchwarcz}, whether their theorem holds for base-orderable matroids.
+A search for blocks of rank five without a universally valid pairing, without $M(K_4)$ and $J$ minors, and without an identically self-dual matroid below them found, besides F1 to F4, thirty matroids. They have eleven different relations of valid splits up to isomorphism, which we call B1 to B11. The search was not exhaustive. None of the eleven relations has a universally invalid pairing. By \cref{prop:largest} we determined their largest rerouting systems: B10 and B11 are rerouting systems, and the other nine contain none. None of the eleven relations contains a trail core. The matroid $\Kfive$ is a representative of B11. So the K\H{o}nig property of B1 to B9 is undecided. The relations B5 to B9 have base-orderable representatives, so an uncolourable gluing for one of them would give a negative answer to the question of Davies and McDiarmid, recorded in \cite{BercziSchwarcz}, whether their theorem holds for base-orderable matroids. By \cref{thm:hard} the two-colour problem of each of these nine matroids is either trivial or NP-complete, and we do not know which.
 
 Small counterexamples can be excluded by the following observation. A \emph{configuration} is a set of nodes of a gluing with some of the links between them. Its \emph{composite relation} consists of the colourings of its unlinked ports that extend to proper colourings. It is \emph{reducible} if the composite relation contains all transversals of a pairing of these ports.
 
 \begin{proposition}\label{prop:reducible}
-Among the gluings of relations from a given set without a proper colouring, let $G$ have the fewest nodes with more than two ports. Then $G$ contains no reducible configuration with such a node.
+Suppose that a gluing without a proper colouring contains a reducible configuration with node set $H$. Then the nodes outside $H$ have a gluing without a proper colouring. In particular, among the gluings of relations from a given set that have no proper colouring, those with the fewest nodes contain no reducible configuration.
 \end{proposition}
 
 \begin{proof}
-Adding links between unlinked ports creates no proper colouring, so we may assume that all ports are linked. Replace a reducible configuration by one two-port node for each class of the pairing. The new gluing has no proper colouring, because its relations on these ports are contained in the composite relation. Two-port nodes and links form paths and cycles. A path that joins two ports of other nodes contains one more link than two-port nodes, so it forces different colours at its ends and can be replaced by a link. A cycle has as many links as two-port nodes and can always be coloured. This yields a gluing without a proper colouring with fewer nodes of more than two ports.
+Replace the configuration by one two-port node for each class of the pairing. The new gluing has no proper colouring, because the colourings of the unlinked ports of the configuration that its two-port nodes allow belong to the composite relation. Now eliminate the two-port nodes by \cref{lem:twoport}.
 \end{proof}
 
 \begin{computation}\label{comp:reducible}
 For each of B1 to B11, two nodes joined by at least five links form a reducible configuration; for B5 to B11 four links suffice, and for B9 and B11 three. Together with a finite list of further reducible configurations with at most three nodes this shows that every gluing with at most four copies of one of B1 to B4, and with at most five copies of one of B5 to B11, has a proper colouring.
 \end{computation}
 
-\section{Complexity}
+\section{The two-colour problem}\label{sec:complexity}
 
-\begin{proof}[Proof of \cref{thm:hard}]
-The problem is in NP. Let $N$ be the minor. By the proof of \cref{thm:basic}(c), every $N$-typed graph can be converted into an $M$-typed graph with the same answer, so by \cref{lem:translate}(b) it suffices to consider gluings of copies of $\R_N$. If two ports of $M(K_4)$ that correspond to opposite edges $a,c$ of a $4$-cycle $a,b,c,d$ with chords $x,y$ are linked, the other four ports have exactly two colourings, $b=d\neq x=y$. For $J$, two suitable links leave four ports with exactly two colourings, in which two ports have one colour and two the other. So there are configurations with four free ports that carry one bit, two ports with each sign. Joining such configurations in a tree gives any number of copies of a bit with either sign. Hence the satisfiability problem for the single Boolean relation $\R_N$, with arbitrary repetition of variables, reduces to our problem. All vectors in $\R_N$ have as many ones as zeros, and $\R_N$ is closed under complement. So it contains no constant vector, and it is not closed under conjunction or disjunction. It is neither affine nor bijunctive, as one checks directly in both cases. By Schaefer's theorem \cite{Schaefer} the problem is NP-complete.
+This section contains the proof of \cref{thm:hard}. We first describe two gadgets.
+
+\begin{lemma}\label{lem:relay}
+Let $\Gamma_0$ be a gluing without a proper colouring in which every node $w$ has $2r_w$ ports and every member of $\R_w$ has $r_w$ elements. Then the nodes of $\Gamma_0$ have a gluing with exactly four unlinked ports $p,q,p',q'$ that has a proper colouring and in which every proper colouring $c$ satisfies $c(p)=c(q)\ne c(p')=c(q')$.
+\end{lemma}
+
+\begin{proof}
+Delete links from $\Gamma_0$ as long as the gluing has no proper colouring, and let $\Gamma$ be the result. It has a link $\{p,q\}$, because a gluing without links has a proper colouring. Let $\Gamma'$ be $\Gamma$ without this link. By the choice of $\Gamma$ it has a proper colouring $c$, and in all its proper colourings $p$ and $q$ have the same colour. By symmetry let $c(p)=c(q)$ be red. At every node half of the ports are red, and every link has one red port. So half of the unlinked ports of $\Gamma'$ are red under $c$, and apart from $p$ and $q$ there are two more blue than red ones. Link each red one to a blue one, which leaves two blue ports $p',q'$. The colouring $c$ is still proper. In every proper colouring $p$ and $q$ have the same colour and two of the four unlinked ports are red, so $p'$ and $q'$ both have the other colour.
 \end{proof}
 
-\section{Description of the computations}\label{sec:comp}
+We call this gluing a \emph{relay}. Take $m$ copies and link the port $q$ of each copy to the port $p'$ of the next one. In every proper colouring all ports $p$ have the same colour as the first one, and all ports $q'$ have the other colour. Both possibilities occur, since the two colours can be exchanged. So chains of relays make arbitrarily many copies of a bit and of its negation available.
 
-The package \cite{trailcore} contains the programs, results and certificates.
+\begin{lemma}\label{lem:clause}
+Let $|T|=2r$, and let $\R$ be a nonempty family of $r$-subsets of $T$ that is closed under complement. Suppose that for all $X\in\R$ and $p\in X$ there is $q\in T\setminus X$ with $p\to_Xq$, that is, $X-p+q\in\R$. Then $\R$ contains all transversals of a pairing of $T$, or there is a map $\kappa$ from a subset of $T$ to the literals $z_1,\bar z_1,\dots,z_4,\bar z_4$ such that for all truth values of $z_1,z_2,z_3$ the following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+\item $z_1,z_2,z_3$ are not all equal;
+\item there are a truth value of $z_4$ and a set $X\in\R$ that contains an element $t$ in the domain of $\kappa$ if and only if the literal $\kappa(t)$ is true.
+\end{enumerate}
+\end{lemma}
 
-\emph{Certificates.} The files for $M(K_4)$, $J$ and F1 to F4 contain typed graphs with covering number two. The checker verifies the matroid axioms and searches all local colourings. The file for $X_{10}$ contains the identically self-dual matroid. The checker verifies the axioms, the inclusion, conditions (H) and (S), the absence of a universally valid pairing, and the reducibility of all proper block minors. The files for B10 and $\Kfive$ contain the family of valid splits. The checker evaluates \cref{def:rerouting} and also runs the algorithm of \cref{thm:trail} on random gluings. All checkers use only the standard library of the programming language and share no code with the package. Altered certificates are rejected.
+\begin{proof}
+Since $\R$ is closed under complement, $p\to_Xq$ is equivalent to $q\to_{T\setminus X}p$. So for each $q\in T\setminus X$ there is also some $p\in X$ with $p\to_Xq$. Moreover (ii) is invariant under the negation of all variables, and in the verification of (ii) one of the four variables may be assumed to be true.
 
-\emph{\cref{comp:rank4}.} The matroids on at most eight elements were enumerated by single-element extensions. The resulting list agrees, by canonical forms, with the published database \cite{Matsumoto}, and the numbers agree with \cite{MayhewRoyle}. The classification was then repeated by a separate program that starts from the database and works from the definitions. As a test of \cref{thm:class} on data that its proof does not use, strong base reorderability and the absence of $M(K_4)$ and $J$ minors were compared for all $191585$ matroids of rank one to four on nine elements. There was no disagreement. The other matroids on nine elements are duals of these or have rank zero or nine.
+\emph{Case 1.} For some $X\in\R$ there are $p_1\ne p_2$ in $X$ and $q\notin X$ with $p_1\to_Xq$ and $p_2\to_Xq$. Put $\kappa(p_1)=z_1$, $\kappa(p_2)=z_2$, $\kappa(q)=z_3$, $\kappa=z_4$ on $X\setminus\{p_1,p_2\}$ and $\kappa=\bar z_4$ on the rest. A set that satisfies (ii) with $z_4$ true consists of $X\setminus\{p_1,p_2\}$ and, since it has $r$ elements, two of the elements $p_1,p_2,q$. All three such sets are in $\R$, namely $X$, $X-p_2+q$ and $X-p_1+q$. So with $z_4$ true exactly two of $z_1,z_2,z_3$ are true, and with $z_4$ false exactly one, and all these possibilities occur.
 
-\emph{Unsatisfiability.} Three statements rest on the unsatisfiability of propositional formulas: the completeness in \cref{thm:rank5}; the absence of trail cores, and hence of identically self-dual matroids, inside B1 to B11; and the statement that for $r\le6$ every trail core is the family of bases of an identically self-dual matroid. For the last statement, conditions (H) and (S) with $m=2$ were combined with one violated instance of basis exchange for each value of $|A\setminus B|$. In the first formula the symmetry was reduced by requiring that the vector of bases is lexicographically at most its images under the $3840$ symmetries, compared on initial segments. Without the exclusion of F1 to F4 this formula has exactly these four solutions up to isomorphism. For each of these formulas a proof of unsatisfiability is stored. The proofs were found by a SAT solver and are verified by a short program that generates the formulas itself and checks each step by unit propagation. \Cref{comp:unique} was obtained in the same way. Its proof has several gigabytes; it was verified with the external checker \texttt{lrat-check} and is not stored.
+\emph{Case 2.} Otherwise, passing to complements, for every $X\in\R$ the relation $\to_X$ is a bijection $\pi_X\colon X\to T\setminus X$. Suppose that for some $X$ and $p_1\neq p_2$ in $X$ with $q_i=\pi_X(p_i)$ and $Z=X-p_1+q_1$ we have $\pi_Z(p_2)=q_3\ne q_2$. Then $q_3\neq p_1$, since $Z-p_2+p_1=X-p_2+q_1$ is not in $\R$. So $q_3\in T\setminus X$, and $q_3\ne q_1$ because $q_1\in Z$. Put $\kappa(p_1)=z_1$, $\kappa(q_3)=z_2$, $\kappa=z_3$ on $X\setminus\{p_1,p_2\}$ and $\kappa=\bar z_3$ on $T\setminus(X\cup\{q_1,q_2,q_3\})$; the elements $p_2,q_1,q_2$ are not in the domain. Let $z_3$ be true. The sets $X$, $X-p_1+q_1$ and $X-p_1-p_2+q_1+q_3$ realise the values $(1,0)$, $(0,0)$ and $(0,1)$ of $(z_1,z_2)$. For $(1,1)$ a set as in (ii) must contain $X-p_2+q_3$ and has $r$ elements, so it is equal to this set, which is not in $\R$ because $\pi_X(p_2)\ne q_3$.
 
-\emph{\cref{comp:reducible}.} The configurations were enumerated exhaustively. The runs for two nodes were repeated without use of symmetry by an independent program that computes the composite relations explicitly.
+\emph{Case 3.} Otherwise $\pi_Z(p_2)=\pi_X(p_2)$ whenever $Z=X-p_1+\pi_X(p_1)$ and $p_2\in X-p_1$, and $\pi_Z(\pi_X(p_1))=p_1$. Fix $X\in\R$ and consider the pairing with classes $\{p,\pi_X(p)\}$. By induction on $|X\setminus Y|$ every transversal $Y$ belongs to $\R$ and induces the same pairing.
+\end{proof}
 
-\section{Open problems}
+\begin{proof}[Proof of \cref{thm:hard}]
+The first statement is the definition. The problem is in NP. Suppose that $M$ does not have the K\H{o}nig property. By \cref{thm:basic} it does not have $K_2$, and by \cref{thm:basic}(c) some connected component of $M$ does not have $K_2$. A graph that is typed by a component is an $M$-typed graph with the same proper colourings and the same covering number, so we may assume that $M$ is connected. By \cref{lem:translate}(b) it suffices to reduce an NP-complete problem to the existence of proper colourings for gluings of the relations $\R_N$, $N\in\Bl(M)$.
+
+By \cref{lem:translate}(a) and \cref{lem:twoport} there is a gluing of these relations without a proper colouring, and \cref{lem:relay} gives a relay. By \cref{thm:main} there is a block minor $N$ without a universally valid pairing. The family $\R_N$ satisfies the assumption of \cref{lem:clause}: for a basis $X$ whose complement $Y$ is a basis and $p\in X$, the symmetric exchange property gives $q\in Y$ such that $X-p+q$ and $Y-q+p$ are bases. So $\R_N$ has a map $\kappa$ as in the lemma.
+
+We reduce from the problem whether the points of a $3$-uniform hypergraph can be coloured with two colours such that no triple is monochromatic, which is NP-complete \cite{Lovasz}, \cite[Problem~SP4]{GareyJohnson}. Take a chain of relays for each point. For each triple take a further chain, for the variable $z_4$, and a node with relation $\R_N$. For each element $t$ of the domain of $\kappa$ link the port $t$ of this node to a port of the chain that belongs to the variable of $\kappa(t)$, such that $t$ has the colour red if and only if $\kappa(t)$ is true; here one uses a port that carries the opposite colour. The lengths of the chains can be bounded by $|T|$ times the number of triples. By \cref{lem:clause} the gluing has a proper colouring if and only if the hypergraph has a colouring as required.
+\end{proof}
+
+\begin{remark}
+In terms of two matroids: a typed graph describes two matroids on the set $E$ of edges, each of which is a direct sum of restrictions of $M$ in which elements may be replaced by parallel classes, one summand for each vertex on one side. So for a fixed matroid $M$ it is either always possible or NP-complete to decide whether $E$ can be partitioned into two common independent sets of two such matroids that are both covered by two independent sets.
+\end{remark}
+
+\section{Formal verification and computations}\label{sec:comp}
+
+\emph{Formal proofs.} The package \cite{trailcore} contains a development in Lean~4, based on Mathlib \cite{Mathlib}. It uses no axioms beyond the three standard ones of Lean, no unproved statements, and no compiled evaluation: finite facts are checked by the kernel. A table in the package maps each statement of this paper to its formal counterpart. All theorems, lemmas, propositions and corollaries are covered, with the following exceptions.
+\begin{itemize}[leftmargin=2em]
+\item In \cref{thm:class} the implication for binary and ternary matroids from the absence of $M(K_4)$ and $J$ minors to strong base reorderability is taken from \cite{BercziSchwarcz} and appears as a hypothesis.
+\item In \cref{thm:hard} the reduction is verified, including a polynomial bound for the size of the graph. The NP-completeness of hypergraph $2$-colourability, membership in NP and the running time of the reduction are not formalised. The same holds for the running time of the colouring algorithm in \cref{sec:trails}.
+\item The numbers in the second part of \cref{comp:rank4}, the uniqueness of $X_{10}$ among sparse paving matroids, \cref{comp:reducible}, and the count of principal extensions in \cref{sec:open} are results of programs, which are described below. No theorem depends on them.
+\end{itemize}
+
+\emph{Refutations.} Five statements rest on the unsatisfiability of propositional formulas: the existence of universally valid pairings for blocks of rank at most four without $M(K_4)$ and $J$ minors, which is the finite part of \cref{thm:class}; the completeness in \cref{thm:rank5}; the absence of trail cores inside B1 to B11; \cref{prop:smallcores}; and \cref{prop:selfdual}. The refutations were found by the solver CaDiCaL \cite{Cadical}, reduced to the clauses they use, and stored. For the check in Lean each clause of a formula is given by a short description, for example two bases and an element for an instance of basis exchange. The soundness of the descriptions is a theorem, and the kernel evaluates a verified function that recomputes the clauses and checks every step by unit propagation. Symmetry is reduced by the requirement that the family of bases is the lexicographically largest one among its images under permutations that preserve the assumptions. The second, third and fourth statement were also checked with other proofs by a short independent program. For the first and the fifth the matroids were enumerated by other programs.
+
+\emph{Certificates and enumerations.} Positive and negative statements about single matroids have certificates that are also checked by programs that use only the standard library of the programming language and share no code with the package. The matroids on at most eight elements were enumerated by single-element extensions. The list agrees, by canonical forms, with the published database \cite{Matsumoto}, and the numbers agree with \cite{MayhewRoyle}. This gives the numbers in \cref{comp:rank4}, which are not needed for \cref{thm:class}, and the number $482$ in the remark on base-orderability; the two exceptional matroids themselves are verified in Lean. As a test on data that the proof of \cref{thm:class} does not use, strong base reorderability and the absence of $M(K_4)$ and $J$ minors were compared for all $191585$ matroids of rank one to four on nine elements, without disagreement.
+
+The uniqueness of $X_{10}$ was obtained in two ways: by a backtracking search over families of circuit-hyperplanes that branches over the transversals of a pairing that is not yet blocked, and by a refutation of the formula that describes a second matroid. The refutation has several gigabytes and was verified by the external checker \texttt{lrat-check}. The configurations of \cref{comp:reducible} were enumerated exhaustively; the runs for two nodes were repeated without use of symmetry by an independent program that computes the composite relations explicitly. The search that found the thirty matroids of \cref{sec:excluded} and the test of principal extensions in \cref{sec:open} provide examples and evidence only.
+
+\section{Open problems}\label{sec:open}
 
 Besides \cref{conj:single}, the following questions remain.
 

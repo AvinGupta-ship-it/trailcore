@@ -28,9 +28,9 @@ theorem exists_universallyValid_two {T : Type} [DecidableEq T] {M : Matroid T} {
   have h3 := card_sdiff_add_card_inter B' B
   rw [inter_comm] at h3
   obtain ⟨ρ, hρ⟩ : ∃ ρ, #(symmDiff B B') = 2 * ρ := ⟨#(B \ B'), by omega⟩
-  let R : ℕ → Rules := fun ρ => ⟨2 * ρ, [(1 <<< ρ) - 1, ((1 <<< ρ) - 1) <<< ρ], [], true, [], []⟩
+  let R : ℕ → Rules := fun ρ => ⟨2 * ρ, [(1 <<< ρ) - 1, ((1 <<< ρ) - 1) <<< ρ], [], true, [], [], false⟩
   have model : 0 < ρ → ∃ φ, Model (R ρ) φ := fun h =>
-    exists_model (R := R ρ) hB hB' h hρ rfl rfl (fun X hX => by simpa [R] using hX) (fun _ => hR)
+    exists_model (R := R ρ) hB hB' h hρ rfl rfl (fun h => absurd h (by simp [R])) (fun X hX => by simpa [R] using hX) (fun _ => hR)
       fun P hP => absurd hP List.not_mem_nil
   have hρ4 : ρ ≤ 2 := by omega
   interval_cases ρ

@@ -1,7 +1,13 @@
 {
- "clauses": 298548,
- "proof_bytes": 2579679123,
- "search_seconds": 348,
- "second_matroid_exists": false,
- "verified_by": "lrat-check"
+ "refutation": {
+  "clauses": 298548,
+  "proof_bytes": 2613268738,
+  "verified_by": "lrat-check"
+ },
+ "search": {
+  "all_isomorphic_to_X10": true,
+  "families_found": 163,
+  "nodes": 545980912,
+  "starting_configurations": 14
+ }
 }

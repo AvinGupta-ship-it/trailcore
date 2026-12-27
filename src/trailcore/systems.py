@@ -228,3 +228,30 @@ def transducer_graph(p: Vector, q: Vector, d: System, n: int = 2) -> list[TypedE
             for c in range(k):
                 add(f"{name}{i}{end}", f"leaf.{name}{i}{end}.{t}.{c}", (name == "s") == (end == "u"), t)
     return edges
+
+
+def path_graph(p: Vector, s: int, t: int, a: int, d: System, n: int = 2) -> list[TypedEdge]:
+    """Graph for a gap in the middle of an edge (Theorem 15).
+
+    Let p be an end of an edge of the convex hull of d with direction e_s - e_t, let the points p + j (e_s - e_t) be in d for
+    0 <= j <= a and not for j = a + 1, and let the next one in d belong to some j <= n a.  Then the star n p + j (e_s - e_t) of
+    the vertex number j is a sum of n members of d for 0 <= j <= n a + 1, and there is no proper n-colouring.
+    """
+    last = n * a + 1
+    star = [[n * p[k] + j * ((k == s) - (k == t)) for k in range(len(p))] for j in range(last + 1)]
+    edges: list[TypedEdge] = []
+
+    def ends(j: int, other: Hashable) -> tuple[Hashable, Hashable]:
+        return (f"v{j}", other) if j % 2 == 0 else (other, f"v{j}")
+
+    used = [[0] * len(p) for _ in star]
+    for j in range(last):
+        kind = s if j % 2 == 0 else t
+        number = min(star[j][kind], star[j + 1][kind])
+        edges += [(*ends(j, f"v{j + 1}"), kind)] * number
+        used[j][kind] += number
+        used[j + 1][kind] += number
+    for j, vector in enumerate(star):
+        for k, number in enumerate(vector):
+            edges += [(*ends(j, f"leaf.{j}.{k}.{c}"), k) for c in range(number - used[j][k])]
+    return edges

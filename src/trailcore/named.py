@@ -14,6 +14,7 @@ from .matroid import Matroid
 
 CRITICAL = tuple(f"B{i}" for i in range(1, 12))
 FAILURES = tuple(f"F{i}" for i in range(1, 5))
+SELF_DUAL = ("AG(3,2)", "AG(3,2)+U(1,2)", "D168", "D182")
 
 
 @lru_cache(maxsize=1)
@@ -31,7 +32,8 @@ def names() -> list[str]:
 @cache
 def named(name: str) -> Matroid:
     """A named matroid: M(K4), Fano, J, X10, F1-F4 (no Koenig property), B1-B11 (no trail core;
-    B10 and B11 have the Koenig property, the others are open)."""
+    B10 and B11 have the Koenig property, the others are open), and the identically self-dual matroids of rank at most five
+    without universally valid pairing: AG(3,2), AG(3,2)+U(1,2), D168 and D182."""
     if name in ("M(K4)", "MK4"):
         return Matroid.graphic(combinations(range(4), 2))
     if name == "Fano":

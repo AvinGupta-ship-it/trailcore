@@ -14,8 +14,8 @@ namespace Trailcore
 open Masks Trailcore.Sat Finset
 
 /-- The data of a finite statement: the number of elements, sets known to be in the family, forbidden
-patterns, whether the family is irreducible, the order of the sets used for symmetry breaking, and sets that are not
-valid splits. -/
+patterns, whether the family is irreducible, the order of the sets used for symmetry breaking, sets that are not
+valid splits, and whether the family is closed under complements. -/
 structure Rules where
   /-- number of elements -/
   size : ℕ
@@ -29,6 +29,8 @@ structure Rules where
   ord : List ℕ
   /-- sets that do not belong to the family together with their complements -/
   inv : List ℕ
+  /-- the family is closed under complements -/
+  sd : Bool
 
 namespace Rules
 
@@ -39,6 +41,15 @@ noncomputable def sym (R : Rules) (g : List ℕ) : Bool :=
 
 /-- The clause "`X` or its complement is not in the family". -/
 def invGen (m X : ℕ) (k : ℕ → ℕ → Bool) : Bool := k 0 ((1 <<< X) ||| (1 <<< (((1 <<< m) - 1) ^^^ X)))
+
+/-- The clause "if `X` is in the family, so is its complement". -/
+def compGen (m X : ℕ) (k : ℕ → ℕ → Bool) : Bool := k (1 <<< (((1 <<< m) - 1) ^^^ X)) (1 <<< X)
+
+theorem compGen_holds {φ : ℕ → Prop} {m X : ℕ} (h : φ X → φ (((1 <<< m) - 1) ^^^ X)) : GenHolds φ (compGen m X) := by
+  refine ⟨_, _, fun f => rfl, ?_⟩
+  by_cases h1 : φ X
+  · exact .inl ⟨_, by rw [testBit_shiftLeft_one]; simp, h h1⟩
+  · exact .inr ⟨X, by rw [testBit_shiftLeft_one]; simp, h1⟩
 
 theorem invGen_holds {φ : ℕ → Prop} {m X : ℕ} (h : ¬ (φ X ∧ φ (((1 <<< m) - 1) ^^^ X))) : GenHolds φ (invGen m X) := by
   refine ⟨_, _, fun f => rfl, .inr ?_⟩
@@ -58,7 +69,7 @@ noncomputable def uncons {α : Type} (l : List ℕ) (d : α) (f : ℕ → List �
 def pat (R : Rules) (i : ℕ) : Pattern := R.pats.getD i ⟨0, [], []⟩
 
 /-- Validity of a description. The first number selects the kind of the clause: exchange, pairing,
-pattern, fact, symmetry, invalid split. -/
+pattern, fact, symmetry, invalid split, complement. -/
 noncomputable def ok (R : Rules) (d : List ℕ) : Bool :=
   uncons d false fun t r =>
     sel (t.beq 0) (uncons r false fun A r => uncons r false fun B r => uncons r false fun a _ => exOk R.size A B a)
@@ -68,7 +79,8 @@ noncomputable def ok (R : Rules) (d : List ℕ) : Bool :=
     (sel (t.beq 3) (uncons r false fun X _ => bit (union R.facts) X)
     (sel (t.beq 4) (uncons r false fun p r => uncons r false fun n g => sel (R.sym g) (lexOk g p n R.ord) false)
     (sel (t.beq 5) (uncons r false fun X _ => bit (union R.inv) X)
-      false)))))
+    (sel (t.beq 6) (sel R.sd (uncons r false fun X _ => X.blt (2 ^ R.size)) false)
+      false))))))
 
 /-- The clause of a description. -/
 noncomputable def gen (R : Rules) (d : List ℕ) (k : ℕ → ℕ → Bool) : Bool :=
@@ -78,7 +90,8 @@ noncomputable def gen (R : Rules) (d : List ℕ) (k : ℕ → ℕ → Bool) : Bo
     (sel (t.beq 2) (uncons r false fun i r => uncons r false fun C r => patGen (R.pat i) C r k)
     (sel (t.beq 3) (uncons r false fun X _ => factGen X k)
     (sel (t.beq 4) (uncons r false fun p r => uncons r false fun n _ => lexGen p n k)
-      (uncons r false fun X _ => invGen R.size X k)))))
+    (sel (t.beq 5) (uncons r false fun X _ => invGen R.size X k)
+      (uncons r false fun X _ => compGen R.size X k))))))
 
 end Rules
 
@@ -90,6 +103,7 @@ structure Model (R : Rules) (φ : ℕ → Prop) : Prop where
   avoids : ∀ P ∈ R.pats, Avoids R.size φ P
   lex : LexMax R.ord R.sym φ
   inv : ∀ X ∈ R.inv, ¬ (φ X ∧ φ (((1 <<< R.size) - 1) ^^^ X))
+  sd : R.sd = true → ∀ X < 2 ^ R.size, φ X → φ (((1 <<< R.size) - 1) ^^^ X)
 
 theorem Rules.sound {R : Rules} {φ : ℕ → Prop} (h : Model R φ) (d : List ℕ) (hd : R.ok d = true) :
     GenHolds φ (R.gen d) := by
@@ -98,7 +112,7 @@ theorem Rules.sound {R : Rules} {φ : ℕ → Prop} (h : Model R φ) (d : List �
   rcases d with _ | ⟨t, r⟩
   · cases hd
   simp only [Rules.uncons_cons, sel_eq] at hd ⊢
-  split_ifs at hd with h0 h1 h2 h3 h4 h5 h6 h6'
+  split_ifs at hd with h0 h1 h2 h3 h4 h5 h6 h7 h8 h9
   · simp only [h0, ite_true]
     rcases r with _ | ⟨A, _ | ⟨B, _ | ⟨a, r⟩⟩⟩
     · cases hd
@@ -130,11 +144,15 @@ theorem Rules.sound {R : Rules} {φ : ℕ → Prop} (h : Model R φ) (d : List �
     · simp only [Rules.uncons_cons] at hd ⊢
       split_ifs at hd with h7
       exact lexGen_holds h.lex h7 hd
-  · simp only [h0, h1, h4, h5, h6]
+  · simp only [h0, h1, h4, h5, h6, h7, ite_true]
     rcases r with _ | ⟨X, r⟩
     · cases hd
     · refine Rules.invGen_holds (h.inv X ((testBit_union _ _).1 ?_))
       rw [← bit_eq]; exact hd
+  · simp only [h0, h1, h4, h5, h6, h7]
+    rcases r with _ | ⟨X, r⟩
+    · cases hd
+    · exact Rules.compGen_holds (h.sd h9 X (lt_of_blt hd))
 
 /-- An accepted refutation shows that there is no model. -/
 theorem Rules.no_model {R : Rules} {t : Sat.Tree} {gs : List (List ℕ)} {k : ℕ} (h : Refuted t k)
@@ -195,6 +213,8 @@ theorem exists_labels {T : Type} [DecidableEq T] {B B' : Finset T} {ρ : ℕ} (h
 theorem exists_model_of_labels {T : Type} [DecidableEq T] {M : Matroid T} {B B' : Finset T} {R : Rules} {e : ℕ → T}
     (he : Labels e R.size (symmDiff B B')) (hf : ∀ X ∈ R.facts, fam M (B ∩ B') e R.size X)
     (hi : ∀ X ∈ R.inv, mset e R.size X ∉ splits M B B')
+    (hsd : R.sd = true → ∀ Y ⊆ symmDiff B B', M.IsBase ((B ∩ B' ∪ Y : Finset T) : Set T) →
+      M.IsBase ((B ∩ B' ∪ (symmDiff B B' \ Y) : Finset T) : Set T))
     (hirr : R.irr = true → ¬ ∃ σ, UniversallyValid (symmDiff B B') (splits M B B') σ)
     (hpat : ∀ P ∈ R.pats, ∀ e, Labels e R.size (symmDiff B B') → Avoids R.size (fam M (B ∩ B') e R.size) P) :
     ∃ φ, Model R φ := by
@@ -216,7 +236,11 @@ theorem exists_model_of_labels {T : Type} [DecidableEq T] {M : Matroid T} {B B' 
       rw [bit_eq, testBit_union] at this
       have h7 := hi _ this
       rwa [mset_comp he h4])
-  refine ⟨_, fam_exchange he' hZ, fun h => fam_irreducible he' (hirr h), hf, fun P hP => hpat P hP e' he', hlex, ?_⟩
+  refine ⟨_, fam_exchange he' hZ, fun h => fam_irreducible he' (hirr h), hf, fun P hP => hpat P hP e' he', hlex, ?_,
+    fun h X _ hX => ?_⟩
+  swap
+  · unfold fam at hX ⊢
+    rw [mset_xor_full he']; exact hsd h _ (he'.mset_subset X) hX
   rintro X hX ⟨h1, h2⟩
   refine hi X hX ⟨he'.mset_subset X, h1, ?_⟩
   unfold fam at h2
@@ -225,7 +249,8 @@ theorem exists_model_of_labels {T : Type} [DecidableEq T] {M : Matroid T} {B B' 
 /-- A block minor with `2 ρ` elements gives a model if it satisfies the hypotheses in all labellings. -/
 theorem exists_model {T : Type} [DecidableEq T] {M : Matroid T} {B B' : Finset T} (hB : M.IsBase (B : Set T))
     (hB' : M.IsBase (B' : Set T)) {ρ : ℕ} (hρ : 0 < ρ) (hc : #(symmDiff B B') = 2 * ρ) {R : Rules}
-    (hsize : R.size = 2 * ρ) (hinv : R.inv = []) (hfacts : ∀ X ∈ R.facts, X = (1 <<< ρ) - 1 ∨ X = ((1 <<< ρ) - 1) <<< ρ)
+    (hsize : R.size = 2 * ρ) (hinv : R.inv = []) (hsd : R.sd = true → ∀ Y ⊆ symmDiff B B',
+      M.IsBase ((B ∩ B' ∪ Y : Finset T) : Set T) → M.IsBase ((B ∩ B' ∪ (symmDiff B B' \ Y) : Finset T) : Set T)) (hfacts : ∀ X ∈ R.facts, X = (1 <<< ρ) - 1 ∨ X = ((1 <<< ρ) - 1) <<< ρ)
     (hirr : R.irr = true → ¬ ∃ σ, UniversallyValid (symmDiff B B') (splits M B B') σ)
     (hpat : ∀ P ∈ R.pats, ∀ e, Labels e R.size (symmDiff B B') → Avoids R.size (fam M (B ∩ B') e R.size) P) :
     ∃ φ, Model R φ := by
@@ -240,7 +265,7 @@ theorem exists_model {T : Type} [DecidableEq T] {M : Matroid T} {B B' : Finset T
   have h3 := card_sdiff_add_card_inter B' B
   rw [inter_comm] at h3
   obtain ⟨e, he, he1, he2⟩ := exists_labels hρ (by omega : #(B \ B') = ρ) (by omega : #(B' \ B) = ρ)
-  refine exists_model_of_labels (hsize ▸ he) (fun X hX => ?_) (fun X hX => ?_) hirr hpat
+  refine exists_model_of_labels (hsize ▸ he) (fun X hX => ?_) (fun X hX => ?_) hsd hirr hpat
   swap
   · rw [hinv] at hX; exact absurd hX List.not_mem_nil
   · have hb : ∀ X, (∀ i < 2 * ρ, X.testBit i = true ↔ i < ρ) → mset e R.size X = B \ B' := by

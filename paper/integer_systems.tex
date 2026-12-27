@@ -35,13 +35,13 @@
 \begin{abstract}
 The edges of a bipartite multigraph have types from a finite set $T$, and the edges of one colour at a vertex must have a type-count vector in a given finite down-closed set $D\subset\N^T$. Bin packing constraints at the vertices, with one or several resources, are examples. Suppose that for some $n\ge2$ every such graph in which each star splits into $n$ members of $D$ has a proper colouring with $n$ colours. We prove that consecutive points of $D$ on every edge of its convex hull differ by a unit vector or by the difference of two unit vectors. Hence the convex hull is an integral polymatroid, and if $D$ contains all integer points of its convex hull, as for every system of linear packing constraints, then $D$ is the set of integer points of an integral polymatroid. For set systems this gives matroids. For two types the condition is also sufficient.
 
-For edge weights in $(0,1]$ and unit bins we obtain a complete answer. K\H{o}nig's theorem holds, in the sense that the number of colours equals the largest number of bins needed at a vertex, exactly for the weight sets contained in an interval $(\frac1{k+1},\frac1k]$ and for the subsets of $(\frac1{k+1},\frac1{k-1}]$ in which $k-1$ copies of the largest weight above $\frac1k$ fit together with the largest weight not above $\frac1k$. In all other cases it is NP-complete to decide whether the local number of colours suffices.
+For edge weights in $(0,1]$ and unit bins we obtain a complete answer. K\H{o}nig's theorem holds, in the sense that the number of colours equals the largest number of bins needed at a vertex, exactly for the weight sets contained in an interval $(\frac1{k+1},\frac1k]$ and for the subsets of $(\frac1{k+1},\frac1{k-1}]$ in which $k-1$ copies of the largest weight above $\frac1k$ fit together with the largest weight not above $\frac1k$. In all other cases it is NP-complete to decide whether the local number of colours suffices. The theorems have been verified in Lean; for the complexity statements this concerns the reductions.
 \end{abstract}
 \maketitle
 
 \section{Introduction}
 
-In weighted edge colouring the edges of a bipartite multigraph have weights in $(0,1]$, and each colour may have total weight at most one at every vertex. The problem models the routing of connections with different rates through a three-stage Clos network and has been studied from this point of view since Chung and Ross \cite{ChungRoss}; see \cite{NgoVu,CorreaGoemans,KhanSingh,GajjalaKhan}. A lower bound for the number of colours is the largest number of unit bins needed for the edges at a single vertex. If all weights are equal to one, the bound is attained by K\H{o}nig's theorem \cite{Konig}. In general it is not, and most work concerns the size of the gap.
+In weighted edge colouring the edges of a bipartite multigraph have weights in $(0,1]$, and each colour may have total weight at most one at every vertex. The problem models the routing of connections with different rates through a three-stage Clos network and has been studied from this point of view since Chung and Ross \cite{ChungRoss}; see \cite{NgoVu,CorreaGoemans,KhanSingh,GajjalaKhan}. A lower bound for the number of colours is the largest number of unit bins needed for the edges at a single vertex. If all weights are equal to one, the bound is attained by K\H{o}nig's theorem \cite{Konig}. In general it is not, and most work concerns the size of the gap; for two different weights see also \cite{DuGaoHwangKim,LinDuHuXue}.
 
 We ask when there is no gap. We consider a general form of the constraint.
 
@@ -62,7 +62,7 @@ Suppose that $D$ has property $K_n$ for some $n\ge2$. Then consecutive points of
 {\rm (b)} Let $D=\{x\in\N^T:Ax\le b\}$. If for some $n\ge2$ local packings into $n$ bins can always be combined to a proper colouring with $n$ colours, then $D$ is the set of integer points of an integral polymatroid.
 \end{corollary}
 
-The converse of \cref{thm:poly} is false: the matroid $M(K_4)$ gives a polymatroid without the K\H{o}nig property. The question which matroids have the property is studied in \cite{matroids}. For two types there is no such obstacle.
+The converse of \cref{thm:poly} is false: the matroid $M(K_4)$ gives a polymatroid without the K\H{o}nig property. The question which matroids have the property is studied in \cite{matroids}. Decompositions of integer points into points of two polyhedra under a related exchange property were studied by McDiarmid \cite{McDiarmid}. For two types there is no such obstacle.
 
 \begin{theorem}\label{thm:two}
 Let $|T|=2$. The following are equivalent: $D$ has $K_n$ for some $n\ge2$; $D$ has the K\H{o}nig property; there are integers $p,q,k$ with $D=\{(x,y)\in\N^2:x\le p,\ y\le q,\ x+y\le k\}$.
@@ -85,19 +85,31 @@ For $W\subset(0,1]$ the following are equivalent.
 For example, all sets of weights in $(\frac13,\frac12]$ satisfy the condition, and so does $\{0.35,0.30\}$. The set $\{1,\frac12\}$ does not. A graph with ten vertices and $13$ edges shows this for $n=2$, see \cref{ex:thirteen}.
 
 \begin{theorem}\label{thm:hard}
-{\rm (a)} Let $D$ be convex and not the set of integer points of a polymatroid, and let $n\ge3$. It is NP-complete to decide whether a $T$-typed graph with $\cov(G)\le n$ has a proper colouring with $n$ colours.
-{\rm (b)} Let $a>b$ be weights for which $\{a,b\}$ violates condition {\rm(c)} of \cref{thm:weights}, and $n\ge2$. It is NP-complete to decide whether $\chi'_w(G)\le n$ for bipartite multigraphs with weights in $\{a,b\}$ and $\mathrm{bp}(G)\le n$.
+Suppose that $\conv(D)$ is not an integral polymatroid.
+\begin{enumerate}
+\item For $n\ge3$ it is NP-complete to decide whether a $T$-typed graph with $\cov(G)\le n$ has a proper colouring with $n$ colours.
+\item This also holds for $n=2$ if $|T|\le2$ or $2e_t\in D$ for all $t\in T$.
+\item Let $a>b$ be weights for which $\{a,b\}$ violates condition {\rm(c)} of \cref{thm:weights}, and let $n\ge2$. It is NP-complete to decide whether $\chi'_w(G)\le n$ for bipartite multigraphs with weights in $\{a,b\}$ and $\mathrm{bp}(G)\le n$.
+\end{enumerate}
 \end{theorem}
 
-The proofs of the negative statements use one construction, a pair of adjacent vertices whose stars have only one decomposition into members of $D$ and which forces a set of further edges to have the same colour. It exists whenever an edge of $\conv(D)$ has a direction that does not occur in polymatroids.
+The proofs of the negative statements use one construction, a pair of adjacent vertices whose stars have only one decomposition into members of $D$ and which forces a set of further edges to have the same colour. It exists whenever an edge of $\conv(D)$ has a direction that does not occur in polymatroids. A second construction, a path of vertices, excludes that integer points in the middle of an edge are missing.
+
+The theorems of this paper have been formalised and verified in Lean~4 with its library Mathlib \cite{Mathlib}; the development is part of the package \cite{trailcore}. For \cref{thm:hard} the reductions are verified, with polynomial bounds for the size of the graphs, while the NP-completeness of the two classical colouring problems from which we reduce, membership in NP and the running time are not formalised.
 
 \section{Edges of the convex hull}
+
+\begin{definition}
+Let $n\ge2$. A pair $(P,P_1)$ of points of $D$ is \emph{rigid} if the only decompositions of $nP$ and of $(n-1)P+P_1$ into $n$ members of $D$ are $\{P,\dots,P\}$ and $\{P,\dots,P,P_1\}$.
+\end{definition}
+
+For an integer vector $\delta$ write $\delta=\dplus-\dminus$ with $\dplus,\dminus\ge0$ of disjoint support, and let $|\cdot|$ denote the sum of the entries.
 
 \begin{lemma}\label{lem:edge}
 Let $F$ be an edge of $\conv(D)$ with end $P$, let $P_1\ne P$ be the point of $D\cap F$ nearest to $P$, and $\delta=P_1-P$.
 \begin{enumerate}
-\item For $n\ge2$, the only decompositions of $nP$ and of $(n-1)P+P_1$ into $n$ members of $D$ are $\{P,\dots,P\}$ and $\{P,\dots,P,P_1\}$.
-\item If $\delta\ge0$ or $\delta\le0$, then $\delta=\pm e_t$ for some $t\in T$.
+\item The pair $(P,P_1)$ is rigid.
+\item If $\delta\ge0$ or $\delta\le0$, then $\delta=\pm e_t$ for some $t\in T$, and $D$ contains all integer points of $F$.
 \end{enumerate}
 \end{lemma}
 
@@ -106,17 +118,35 @@ Let $w$ be a linear functional whose maximum $\mu$ on $\conv(D)$ is attained exa
 
 (a) If $n$ members of $D$ sum to one of the two vectors, the sum of their values is $n\mu$, so all of them lie on $F$. Let $P'$ be the other end of $F$. The members have the form $P+\theta(P'-P)$ with $\theta=0$ or $\theta\ge\theta_1$, where $\theta_1$ belongs to $P_1$. The parameters sum to $0$ or to $\theta_1$, which leaves only the stated possibilities.
 
-(b) Let $\delta\ge0$. For every $s$ in the support of $\delta$ we have $P+e_s\le P_1$, so $P+e_s\in D$ and $w(e_s)\le0$. Since $w(\delta)=0$, all these values are $0$ and $P+e_s\in F$. Hence $\delta$ is a multiple of a unit vector $e_t$, and $\delta=e_t$ by the choice of $P_1$. If $\delta\le0$, apply the same argument to $P-e_s\ge P_1$.
+(b) Let $\delta\ge0$. For every $s$ in the support of $\delta$ we have $P+e_s\le P_1$, so $P+e_s\in D$ and $w(e_s)\le0$. Since $w(\delta)=0$, all these values are $0$ and $P+e_s\in F$. Hence $\delta$ is a multiple of a unit vector $e_t$, and $\delta=e_t$ by the choice of $P_1$. If $\delta\le0$, apply the same argument to $P-e_s\ge P_1$. In both cases the integer points of $F$ are of the form $Q-je_t$, where $Q\in D$ is an end of $F$, so they are in $D$.
+\end{proof}
+
+\begin{lemma}\label{lem:rigid}
+Let $(P,P_1)$ be rigid and $\delta=P_1-P$ with $|\dplus|+|\dminus|\ge3$. Then $D$ does not have $K_n$.
+\end{lemma}
+
+\begin{proof}
+\emph{Transducer.} Take adjacent vertices $u,v$, one on each side, whose stars have the vectors $nP+\delta$ and $nP$, and which are joined by $nP_t-\dminus_t$ edges of type $t$ for each $t$. These numbers are nonnegative because $P_1=P+\delta\ge0$. Then $u$ has $\dplus_t$ and $v$ has $\dminus_t$ further edges of type $t$, called \emph{free}. Consider a proper colouring with $n$ colours. Since the pair is rigid, every colour has vector $P$ at $v$, and at $u$ one colour $\sigma$ has vector $P_1$ and all others have $P$. If $\delta_t\ge0$, all $nP_t$ edges of type $t$ at $v$ lead to $u$. So $P_t$ of these edges have each colour, and the $\delta_t$ free edges of type $t$ at $u$ have colour $\sigma$. If $\delta_t<0$, all edges of type $t$ at $u$ lead to $v$. Of these, $P_t-|\delta_t|$ have colour $\sigma$ and $P_t$ have each other colour, so the $|\delta_t|$ free edges at $v$ have colour $\sigma$. Thus all free edges have the same colour. Conversely, each choice of $\sigma$ is possible.
+
+\emph{Chains.} A transducer is of the first kind if $u\in L$ and of the second kind if $u\in R$. A free edge of a transducer of the first kind and the corresponding free edge of one of the second kind have the same type and their ends on different sides, so they can be identified. Choose three free edges $\alpha,\beta,\gamma$ of a transducer and form a path of transducers of alternating kinds in which consecutive ones are joined alternately by identifying their edges $\alpha$ and their edges $\beta$. Then all free edges of the path have the same colour. This includes the edge $\gamma$ of each transducer. Let $i$ be its type and $m$ maximal with $me_i\in D$. If the path is long enough, there are $m+1$ transducers of the same kind; let their edges $\gamma$ end in a common vertex $z$ and all other free edges in private vertices. The star of $z$ has the vector $(m+1)e_i=me_i+e_i$, a sum of two members of $D$. So $\cov(G)\le n$. In a proper colouring with $n$ colours all edges at $z$ would have the same colour, but $(m+1)e_i\notin D$.
+\end{proof}
+
+\begin{lemma}\label{lem:middle}
+Let $D$ have $K_n$ for some $n\ge2$. Let $F$ be an edge of $\conv(D)$ with end $P$ such that the point of $D\cap F$ nearest to $P$ is $P+e_s-e_t$ with $s\neq t$. Then $D$ contains all integer points of $F$.
+\end{lemma}
+
+\begin{proof}
+The integer points of $F$ are the points $P_\tau=P+\tau(e_s-e_t)$ for the integers $\tau$ in an interval that begins at $0$. Let $S$ be the set of all $\tau$ with $P_\tau\in D$. Suppose that $S$ contains $0,1,\dots,a$ but not $a+1$, and let $b\ge a+2$ be the next element of $S$. We have $a\ge1$. As in the proof of \cref{lem:edge}(a), if a point $nP+j(e_s-e_t)$ is a sum of $n$ members of $D$, then these are points $P_{\tau_1},\dots,P_{\tau_n}$ with $\tau_i\in S$ and $\tau_1+\dots+\tau_n=j$.
+
+If $b>na$, the pair $(P,P_b)$ is rigid, since a sum of $n$ elements of $S$ can only be equal to $b$ if one of them is $b$ and the others are $0$. The difference $\delta=P_b-P=b(e_s-e_t)$ satisfies $|\dplus|+|\dminus|=2b\ge3$, which contradicts \cref{lem:rigid}.
+
+So let $b\le na$, and put $m=na+1$. Take a path $v_0,\dots,v_m$ with vertices alternately in $L$ and $R$, where the star of $v_j$ has the vector $nP+j(e_s-e_t)$. For even $j$ all edges of type $s$ at $v_j$ lead to $v_{j+1}$, which has one further edge of type $s$. For odd $j$ all edges of type $t$ at $v_{j+1}$ lead to $v_j$, which has one further edge of type $t$. All other edges end in private vertices. For $j\le na$ the vector of $v_j$ is a sum of $n$ of the points $P_0,\dots,P_a$, and for $j=m$ it is $P_b$ plus a sum of $n-1$ of these points, because $0\le m-b\le(n-1)a$. So $\cov(G)\le n$. Consider a proper colouring with $n$ colours, and let $P_{r_i(j)}$ be the vector of the colour $i$ at $v_j$. Then $r_i(j)\in S$ and $\sum_ir_i(j)=j$. For even $j$ the number of edges of type $s$ and colour $i$ at $v_j$ is at most that at $v_{j+1}$, that is, $r_i(j)\le r_i(j+1)$. For odd $j$ the number of edges of type $t$ gives the same inequality. The sums for $j$ and $j+1$ differ by one, so exactly one of the numbers $r_i$ increases, by one. All of them start at $0$ and never take the value $a+1$, so $r_i(m)\le a$ for all $i$ and $m=\sum_ir_i(m)\le na$, a contradiction.
 \end{proof}
 
 \begin{proof}[Proof of \cref{thm:poly}]
-Let $P,P_1,\delta$ be as in the lemma, and write $\delta=\dplus-\dminus$ with $\dplus,\dminus\ge0$ of disjoint support. Suppose that $\delta$ is neither $\pm e_t$ nor of the form $e_s-e_t$. By part (b) of the lemma both $\dplus$ and $\dminus$ are nonzero, so $|\dplus|+|\dminus|\ge3$, where $|\cdot|$ denotes the sum of the entries.
+Let $D$ have $K_n$, let $F$ be an edge of $\conv(D)$, $P$ one of its ends, $P_1$ the point of $D\cap F$ nearest to $P$, and $\delta=P_1-P$. By \cref{lem:edge}(a) and \cref{lem:rigid}, $|\dplus|+|\dminus|\le2$. If $\dplus$ or $\dminus$ is zero, \cref{lem:edge}(b) applies. Otherwise $\delta=e_s-e_t$ with $s\ne t$, and \cref{lem:middle} applies. In both cases consecutive points of $D$ on $F$ differ as claimed.
 
-\emph{Transducer.} Take adjacent vertices $u,v$, one on each side, whose stars have the vectors $nP+\delta$ and $nP$, and which are joined by $nP_t-\dminus_t$ edges of type $t$ for each $t$. These numbers are nonnegative because $P_1=P+\delta\ge0$. Then $u$ has $\dplus_t$ and $v$ has $\dminus_t$ further edges of type $t$, called \emph{free}. Consider a proper colouring with $n$ colours. By \cref{lem:edge}(a) every colour has vector $P$ at $v$, and at $u$ one colour $\sigma$ has vector $P_1$ and all others have $P$. If $\delta_t\ge0$, all $nP_t$ edges of type $t$ at $v$ lead to $u$. So $P_t$ of these edges have each colour, and the $\delta_t$ free edges of type $t$ at $u$ have colour $\sigma$. If $\delta_t<0$, all edges of type $t$ at $u$ lead to $v$. Of these, $P_t-|\delta_t|$ have colour $\sigma$ and $P_t$ have each other colour, so the $|\delta_t|$ free edges at $v$ have colour $\sigma$. Thus all free edges have the same colour. Conversely, each choice of $\sigma$ is possible.
-
-\emph{Chains.} A transducer is of the first kind if $u\in L$ and of the second kind if $u\in R$. A free edge at $u$ of a transducer of the first kind and a free edge of the same type at $u$ of one of the second kind can be identified, and similarly at $v$. Suppose $|\dminus|\ge2$. Using two units of $\dminus$ in each transducer, form a path of transducers of alternating kinds that begins and ends with the first kind. All free edges of the path have the same colour. Choose $i$ with $\dplus_i>0$, and let $m$ be maximal with $me_i\in D$. If the path is long enough, it has $m+1$ free edges of type $i$ with an end in $L$. Let these edges end in a common vertex $z\in R$ and all other free edges in private vertices. The star of $z$ has the vector $(m+1)e_i=me_i+e_i$, a sum of two members of $D$. So $\cov(G)\le n$. In a proper colouring with $n$ colours all edges at $z$ would have the same colour, but $(m+1)e_i\notin D$. If $|\dminus|=1$, then $|\dplus|\ge2$, and the same argument applies with $\dplus,\dminus$ and $u,v$ exchanged. Hence $K_n$ fails.
-
-\emph{Conclusion.} If $K_n$ holds, all edges of $\conv(D)$ are parallel to $e_t$ or $e_s-e_t$. Polytopes with this property are generalised polymatroids \cite{Tomizawa}, \cite[Section~17]{Fujishige}; for the relation between the two forms of the statement see also \cite{ManyRays}. As $D$ is down-closed, so is $\conv(D)$ in $\Rr^T_{\ge0}$, and its vertices are integral. So $\conv(D)$ is an integral polymatroid.
+So all edges of $\conv(D)$ are parallel to $e_t$ or $e_s-e_t$. Polytopes with this property are generalised polymatroids \cite{Tomizawa}, \cite[Theorem~17.1]{Fujishige}; see also \cite{FrankEtAl,ManyRays}. As $D$ is down-closed, so is $\conv(D)$ in $\Rr^T_{\ge0}$, and its vertices are integral. So $\conv(D)$ is an integral polymatroid. The last statement follows.
 \end{proof}
 
 \begin{figure}[t]
@@ -187,13 +217,13 @@ $(0,\frac12]$ & fails & $\lfloor1/w\rfloor$ is unbounded \\
 \section{Complexity}
 
 \begin{proof}[Proof of \cref{thm:hard}]
-Both problems are in NP. By \cref{thm:poly} there is an edge of $\conv(D)$ with a direction that is not allowed, so the transducers and chains of the proof are available. A chain can be made arbitrarily long. It carries an arbitrary colour of $\{1,\dots,n\}$ to any number of free edges of a certain type $i$ with ends on a chosen side.
+The problems are in NP. If every rigid pair satisfied $|\dplus|+|\dminus|\le2$, then by \cref{lem:edge} the directions of all edges of $\conv(D)$ would be of the form $e_t$ or $e_s-e_t$, and $\conv(D)$ would be an integral polymatroid. So there is a rigid pair as in \cref{lem:rigid}, and the chains of its proof are available. A chain carries an arbitrary colour of $\{1,\dots,n\}$ to any number of free edges $\gamma$ of the same type $i$ with ends on the same side. Let $m$ be maximal with $me_i\in D$.
 
-(a) Reduce from the problem whether a graph $\Gamma$ has a vertex colouring with $n\ge3$ colours. Take one chain for each vertex of $\Gamma$. For each edge $xy$ of $\Gamma$ add a vertex on the opposite side with $m$ free edges from the chain of $x$ and one from the chain of $y$, where $m$ is maximal with $me_i\in D$. Its star is a sum of two members of $D$. It is coloured properly if and only if the colours of the two chains differ.
+(a) Reduce from the problem whether a graph $\Gamma$ has a vertex colouring with $n$ colours. Take one chain for each vertex of $\Gamma$. For each edge $xy$ of $\Gamma$ add a vertex whose star consists of $m$ free edges from the chain of $x$ and one from the chain of $y$. Its vector $(m+1)e_i$ is a sum of two members of $D$, and it is coloured properly if and only if the colours of the two chains differ.
 
-(b) For $n\ge3$ this is (a). Let $n=2$, $k=\lfloor1/b\rfloor$ and $D=\{(x,y)\in\N^2:xa+yb\le1\}$. We have $k\ge2$, since otherwise $a,b\in(\frac12,1]$ and condition (c) holds. The largest $y$ with $(x,y)\in D$ is $g(x)=\lfloor(1-xa)/b\rfloor$, and $x+g(x)=\lfloor(1-x(a-b))/b\rfloor$ is non-increasing in $x$. So the edges of $\conv(D)$ that are not on the axes and not vertical have slope at most $-1$. By \cref{thm:poly,thm:two} one of them has a step $\delta=(\beta,-\alpha)$ that is not allowed. Since $D$ is convex, all integer points of the edge are in $D$, so $\alpha,\beta$ are coprime and $\alpha>\beta\ge1$. In particular $\alpha\ge2$. Its transducer has $\beta$ free edges of weight $a$ at $u$ and $\alpha$ free edges of weight $b$ at $v$.
+(b) We may choose $\gamma$ such that $2e_i\in D$: this is clear if $2e_t\in D$ for all $t$. If $|T|\le2$, then $|\delta_i|\ge2$ for some $i$, and $2e_i$ is below $P$ or $P_1$. So $m\ge2$. Reduce from the problem whether the points of a $3$-uniform hypergraph have a colouring with two colours without monochromatic triple \cite{Lovasz}, \cite[Problem~SP4]{GareyJohnson}. Take one chain for each point, and for each triple $xyz$ a vertex whose star consists of one free edge from the chain of $x$, one from the chain of $y$, and $m-1$ from the chain of $z$. It is coloured properly if and only if the three colours are not all equal.
 
-Join transducers of alternating kinds to a path, alternately through an edge of weight $a$ and an edge of weight $b$. Each transducer keeps at least $\alpha-1\ge1$ free edges of weight $b$. So the path carries one colour to arbitrarily many free edges of weight $b$ with ends on either side, and both colours are possible. A vertex whose star consists of $2k$ edges of weight $b$ has exactly $k$ edges of each colour in a proper $2$-colouring. If $k$ of them come from one path and $k$ from another, the colours of the two paths are different. Let $y,y'$ be two paths with different colours forced in this way, and $x_1,\dots,x_4$ further paths. A vertex with one edge from each $x_i$ and $k-2$ edges from each of $y,y'$ is coloured properly if and only if exactly two of the $x_i$ have the first colour. The satisfiability problem for the relation ``exactly two of four'' is NP-complete by Schaefer's theorem \cite{Schaefer}: the relation contains no constant vector and is not closed under conjunction, disjunction, majority, or the sum of three vectors.
+(c) By \cref{thm:weights,thm:two} the bin packing constraint for $\{a,b\}$ is not of the form in \cref{thm:two}. Since it is convex, its convex hull is not an integral polymatroid. So this is a special case of (a) and (b).
 \end{proof}
 
 \section{Systems that are not convex}
@@ -205,11 +235,11 @@ Does property $K_n$ for some $n\ge2$ imply that $D$ is the set of integer points
 By \cref{thm:poly,thm:two}, the open case is that of at least three types, where $\conv(D)$ is a polymatroid, $D$ contains all integer points on its edges, and some other integer point of $\conv(D)$ is missing.
 
 \begin{example}
-Let $D=\{x\in\N^3:x_1+x_2+x_3\le3\}\setminus\{(1,1,1)\}$. All steps on edges of $\conv(D)$ are allowed. Nevertheless $D$ does not have $K_2$: a graph with $18$ edges was found by computer search.
+Let $D=\{x\in\N^3:x_1+x_2+x_3\le3\}\setminus\{(1,1,1)\}$. All steps on edges of $\conv(D)$ are allowed. Nevertheless $D$ does not have $K_2$: a graph with $18$ edges that shows this was found by computer search and verified in Lean.
 \end{example}
 
 \begin{computation}
-For three types with entries at most two there are $212$ sets $D$ up to permutation of the types; $30$ are polymatroids, and the other $182$ do not have $K_2$. For two types with entries at most five the numbers are $487$, $50$ and $437$. In all negative cases there are points $P,P_1\in D$ with unique decompositions as in \cref{lem:edge}(a) and a step that is not allowed, and a SAT solver confirmed that the resulting graph has no proper colouring.
+The statements were tested on small sets by programs that do not use the proofs. For three types with entries at most two there are $212$ sets $D$ up to permutation of the types; $30$ are polymatroids, and for each of the other $182$ a SAT solver confirmed that a graph built as in \cref{lem:rigid} has no proper $2$-colouring. For two types with entries at most five the numbers are $487$, $50$ and $437$. In this range there is no set to which only \cref{lem:middle} applies. The path of its proof was tested for the sets $\{(x,y):x+y\le k\}$ with $6\le k\le10$ from which points on the line $x+y=k$ were removed.
 \end{computation}
 
 \section{Clos networks}

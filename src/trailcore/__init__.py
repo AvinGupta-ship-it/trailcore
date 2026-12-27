@@ -19,7 +19,7 @@ from .status import KoenigStatus, certificate_of_block, has_minor, koenig_status
 from .typed import TypedGraph, colour, covering_number
 from .weights import WeightReport, koenig_weights
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "CoreReport",

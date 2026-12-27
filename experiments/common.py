@@ -25,7 +25,7 @@ def kernel(name: str) -> Path:
     source, target = NATIVE / f"{name}.cpp", BIN / name
     if not target.exists() or target.stat().st_mtime < source.stat().st_mtime:
         BIN.mkdir(exist_ok=True)
-        subprocess.run(["g++", "-O3", "-march=native", "-std=c++17", "-o", target, source], check=True)
+        subprocess.run(["g++", "-O3", "-march=native", "-std=c++20", "-o", target, source], check=True)
     return target
 
 

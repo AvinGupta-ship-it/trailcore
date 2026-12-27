@@ -1,11 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "trailcore: exchange structure, certificates and colouring algorithms for matroidal edge colouring"
+title: "trailcore: formal proofs, certificates and programs for Kőnig's edge-colouring theorem under matroidal constraints"
 type: software
 authors:
   - family-names: Gupta
     given-names: Avin
-version: 0.1.0
+version: 0.2.0
+repository-code: https://github.com/AvinGupta-ship-it/trailcore
 license: MIT
 keywords:
   - matroid

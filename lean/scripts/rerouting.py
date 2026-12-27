@@ -74,7 +74,7 @@ def strategy(family: set[int], x: int) -> tuple[int, list[tuple[int, int]]] | No
                 if any(q == b for _, b in s):
                     continue
                 child = best((*s, (p, q)))
-                if child is None or found and size + child[0] >= found[0]:
+                if child is None or (found and size + child[0] >= found[0]):
                     break
                 size, answers = size + child[0], answers + child[1]
             else:

@@ -56,3 +56,6 @@ import Trailcore.Orderable
 import Trailcore.NoRerouting
 import Trailcore.NoReroutingB
 import Trailcore.CoresSix
+import Trailcore.Hole
+import Trailcore.SelfDual
+import Trailcore.Audit

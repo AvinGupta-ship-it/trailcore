@@ -1,7 +1,7 @@
 PYTHON ?= python3
 CERT = data/certificates
 
-.PHONY: check test lint experiments quick paper dist manifest clean
+.PHONY: check test lint lean experiments quick paper dist manifest clean
 
 check:
 	$(PYTHON) check/verify_obstruction.py $(CERT)/*_obstruction.json
@@ -12,6 +12,9 @@ check:
 
 test:
 	$(PYTHON) -m pytest -q
+
+lean:
+	cd lean && lake exe cache get && LEAN_NUM_THREADS=$${LEAN_NUM_THREADS:-1} lake build
 
 lint:
 	ruff format --check .
@@ -29,6 +32,8 @@ experiments: quick
 	cd experiments && $(PYTHON) e01_e02_classification.py
 	cd experiments && $(PYTHON) e03_critical.py
 	cd experiments && $(PYTHON) e03_explicit.py
+	cd experiments && $(PYTHON) e04_x10_uniqueness.py
+	cd experiments && $(PYTHON) e05_self_dual.py
 	cd experiments && $(PYTHON) e07_principal_extensions.py
 
 paper:

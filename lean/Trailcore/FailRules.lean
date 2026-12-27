@@ -89,6 +89,6 @@ def ordF : List ℕ :=
 
 /-- The data of the statements; `X` is a valid split that is not a transversal. -/
 def failRules (X : ℕ) : Rules := ⟨10, [X, 1023 ^^^ X], [patK4, patJ, patF1, patF2, patF3, patF4],
-  false, ordF, crossing⟩
+  false, ordF, crossing, false⟩
 
 end Trailcore

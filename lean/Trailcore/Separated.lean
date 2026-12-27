@@ -199,8 +199,8 @@ variable {S : Finset T} {ρ : ℕ} {H : Set (Finset T)}
 /-- The set obtained from `X` by exchanging `A` for `φ(A)`. -/
 private def tr (X : Finset T) (φ : T → T) (A : Finset T) : Finset T := (X \ A) ∪ A.image φ
 
-private theorem symmDiff_tr {X W : Finset T} {φ : T → T} (hφ : Set.BijOn φ X W) {A : Finset T}
-    (hA : A ⊆ X) (hc : A.card ≤ 2) : (symmDiff X (tr X φ A)).card ≤ 4 := by
+private theorem symmDiff_tr {X : Finset T} {φ : T → T} {A : Finset T} (hc : A.card ≤ 2) :
+    (symmDiff X (tr X φ A)).card ≤ 4 := by
   have h1 : symmDiff X (tr X φ A) ⊆ A ∪ A.image φ := by
     intro x hx
     simp only [tr, Finset.mem_symmDiff, Finset.mem_union, Finset.mem_sdiff] at hx ⊢; tauto
@@ -358,7 +358,7 @@ private theorem near_unique (hS : S.card = 2 * ρ)
     (h : (tr X φ A ∈ H ∧ tr X ψ B ∈ H) ∨ (S \ tr X φ A ∈ H ∧ S \ tr X ψ B ∈ H)) :
     A = B ∧ A.image φ = B.image ψ := by
   refine tr_inj Finset.disjoint_sdiff hφ hψ hA hB
-    (near_eq (S := S) hsep (symmDiff_tr hφ hA hAc) (symmDiff_tr hψ hB hBc) ?_)
+    (near_eq (S := S) hsep (symmDiff_tr hAc) (symmDiff_tr hBc) ?_)
   rcases h with h | h
   · exact .inl h
   · exact .inr ⟨(geom hS hX hφ hA).2.1, (geom hS hX hψ hB).2.1, h.1, h.2⟩
@@ -381,7 +381,7 @@ private theorem exists_ok (hS : S.card = 2 * ρ)
   have base : ∀ φ : T → T, Set.BijOn φ X W → ∀ A ⊆ X, Bad S H (tr X φ A) → A.Nonempty ∧ A ≠ X := by
     intro φ hφ A hA hbad
     constructor
-    · rw [Finset.nonempty_iff_ne_empty]
+    · rw [← Finset.ne_empty_iff_nonempty]
       rintro rfl
       rcases hbad with h | h <;> simp only [tr, Finset.sdiff_empty, Finset.image_empty,
         Finset.union_empty] at h

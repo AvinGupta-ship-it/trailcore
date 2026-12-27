@@ -49,7 +49,7 @@ def matrixJ : Fin 4 → Fin 8 → ZMod 3 :=
   ![![1, 0, 0, 0, 0, 1, 1, 1], ![0, 1, 0, 0, 1, 1, 0, 0], ![0, 0, 1, 0, 1, 0, 1, 0], ![0, 0, 0, 1, 1, 0, 0, 1]]
 
 /-- Rules for blocks of rank `ρ` without universally valid pairing and without minors `M(K₄)`, `J`. -/
-def smallRules (ρ : ℕ) (ord : List ℕ) : Rules := ⟨2 * ρ, [(1 <<< ρ) - 1, ((1 <<< ρ) - 1) <<< ρ], [patK4, patJ], true, ord, []⟩
+def smallRules (ρ : ℕ) (ord : List ℕ) : Rules := ⟨2 * ρ, [(1 <<< ρ) - 1, ((1 <<< ρ) - 1) <<< ρ], [patK4, patJ], true, ord, [], false⟩
 
 load_refutation Rank1 "data/rank1.txt"
 load_refutation Rank2 "data/rank2.txt"
@@ -95,7 +95,7 @@ theorem exists_universallyValid {T : Type} [DecidableEq T] {M : Matroid T} (hK :
   rw [inter_comm] at h3
   obtain ⟨ρ, hρ⟩ : ∃ ρ, #(symmDiff B B') = 2 * ρ := ⟨#(B \ B'), by omega⟩
   have model : ∀ ord, 0 < ρ → ∃ φ, Model (smallRules ρ ord) φ := fun ord h => by
-    refine exists_model (R := smallRules ρ ord) hB hB' h hρ rfl rfl (fun X hX => ?_) (fun _ => hR) fun P hP e he => ?_
+    refine exists_model (R := smallRules ρ ord) hB hB' h hρ rfl rfl (fun h => absurd h (by simp [smallRules])) (fun X hX => ?_) (fun _ => hR) fun P hP e he => ?_
     · simpa [smallRules] using hX
     · rcases (by simpa [smallRules] using hP : P = patK4 ∨ P = patJ) with rfl | rfl
       · exact fam_avoids MK4_describes he hZ hSE hK

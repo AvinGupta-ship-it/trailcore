@@ -56,6 +56,18 @@ theorem classification {T : Type} [Finite T] [DecidableEq T] {M : Matroid T}
   tfae_have 2 → 1 := fun h => h.konig
   tfae_finish
 
+/-- **Theorem 6 for binary and ternary matroids.** For a class of matroids in which the absence of minors isomorphic to
+`M(K₄)` and `J` implies strong base reorderability, the three conditions are equivalent. For binary and ternary matroids the
+hypothesis is Theorem 7 of Bérczi and Schwarcz. -/
+theorem classification_of_exclusion {T : Type} [Finite T] [DecidableEq T] {M : Matroid T}
+    (h : ¬ HasMinorIso M MK4 ∧ ¬ HasMinorIso M MJ → SBRO M) :
+    [Konig M, SBRO M, ¬ HasMinorIso M MK4 ∧ ¬ HasMinorIso M MJ].TFAE := by
+  tfae_have 1 → 3 := fun h =>
+    ⟨h.not_hasMinorIso fun h => MK4_not_konigN (h 2), h.not_hasMinorIso fun h => MJ_not_konigN (h 2)⟩
+  tfae_have 3 → 2 := h
+  tfae_have 2 → 1 := fun h => h.konig
+  tfae_finish
+
 /-- The implications of Theorem 6 that hold for all finite matroids. -/
 theorem no_minor_of_konig {T : Type} [Finite T] {M : Matroid T} (h : Konig M) :
     ¬ HasMinorIso M MK4 ∧ ¬ HasMinorIso M MJ :=

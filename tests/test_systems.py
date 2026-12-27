@@ -11,6 +11,7 @@ from trailcore.systems import (
     is_polymatroid,
     is_proper,
     knapsack,
+    path_graph,
     system,
     transducer_graph,
     transducer_pair,
@@ -86,6 +87,16 @@ def test_the_smallest_system_with_a_hole():
     graph += [(f"f{i}", "r0", 0) for i in range(3)] + [("l0", "r2", 1)] * 3 + [("l1", "r0", 1)] * 2
     graph += [(f"g{i}", "r1", 1) for i in range(3)] + [("l0", "r1", 2), ("l0", "r0", 2)]
     assert covered(graph, d, 2) and colouring(graph, d, 2) is None
+
+
+def test_a_gap_in_the_middle_of_an_edge():
+    points = [(j, 6 - j) for j in (0, 1, 2, 4, 5, 6)]
+    d = system([*points, *((x, 5 - x) for x in range(6))])
+    assert (3, 3) not in d and transducer_pair(d) is None
+    graph = path_graph((0, 6), 0, 1, 2, d)
+    assert covered(graph, d, 2) and colouring(graph, d, 2) is None
+    more = colouring(graph, d, 3)
+    assert more is not None and is_proper(graph, more, d)
 
 
 def test_validation():

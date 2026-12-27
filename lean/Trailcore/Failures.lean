@@ -173,6 +173,7 @@ theorem exists_split_transversal {T : Type} [DecidableEq T] {M : Matroid T} (hK 
   have model : ∀ F, img (arrange X) F = X → ∃ φ, Model (failRules F) φ := by
     intro F hF
     refine exists_model_of_labels (M := M) (B := B) (B' := B') (R := failRules F) hL (fun Y hY => ?_) (fun Y hY => ?_)
+      (fun h => absurd h (by simp [failRules]))
       (fun h => absurd h (by simp [failRules])) fun P hP e he => ?_
     · have h5 : mset e' 10 F ∈ splits M B B' := by rw [hms, hF, hXA]; exact hA
       rcases (by simpa [failRules] using hY : Y = F ∨ Y = 1023 ^^^ F) with rfl | rfl

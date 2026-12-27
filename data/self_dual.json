@@ -1,0 +1,47 @@
+{
+ "complete": true,
+ "published": {
+  "rank 4": {
+   "tested": 12,
+   "without_universally_valid_pairing": [
+    "AG(3,2)"
+   ]
+  },
+  "rank 5": {
+   "tested": 1041,
+   "without_universally_valid_pairing": [
+    "D168",
+    "D182"
+   ]
+  },
+  "source": "https://github.com/sachihashimoto/self-dual"
+ },
+ "ranks": {
+  "rank 1": {
+   "classes": [],
+   "solutions": 0
+  },
+  "rank 2": {
+   "classes": [],
+   "solutions": 0
+  },
+  "rank 3": {
+   "classes": [],
+   "solutions": 0
+  },
+  "rank 4": {
+   "classes": [
+    "AG(3,2)"
+   ],
+   "solutions": 1
+  },
+  "rank 5": {
+   "classes": [
+    "AG(3,2)+U(1,2)",
+    "D168",
+    "D182"
+   ],
+   "solutions": 116
+  }
+ }
+}

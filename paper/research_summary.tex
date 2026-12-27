@@ -15,9 +15,11 @@
 
 \textbf{A sufficient condition.} Colour the edges one at a time and repair conflicts along augmenting trails. A trail may visit a vertex several times, and a condition on \emph{rerouting} the trail at such vertices guarantees that the repair succeeds. The condition can be tested by a finite deletion procedure. It contains the theorems of Davies--McDiarmid (1976) and B\'erczi--Schwarcz.
 
-\textbf{Classification.} For matroids of rank at most four, with at most nine elements, binary or ternary, the property holds exactly for the strongly base reorderable matroids, equivalently in the absence of two minors, $M(K_4)$ and a matroid $J$ on eight elements. In all other cases of these classes the colouring problem is NP-complete.
+\textbf{Classification.} For matroids of rank at most four, with at most nine elements, binary or ternary, the property holds exactly for the strongly base reorderable matroids, equivalently in the absence of two minors, $M(K_4)$ and a matroid $J$ on eight elements. 
 
-\textbf{Rank five.} Here the property separates from every sufficient condition known before. The clearest example lives on the ten edges of $K_5$: glue any number of copies of $K_5$ along a perfect matching of all their edges. The edges can always be coloured red and blue such that matched edges differ, each $K_5$ has five edges of each colour, no vertex sees one colour only, and no $K_5$ splits into a red and a blue 5-cycle. There are exactly four matroids of rank five whose failure is visible at a single vertex. For nine families of matroids the question is open. Five of them bear directly on a question of Davies and McDiarmid from 1976.
+\textbf{A dichotomy.} For every fixed matroid there are two cases. Either it has the property and two colours always suffice when they suffice at each vertex, or it is NP-complete to decide whether they do.
+
+\textbf{Rank five.} Here the property separates from every sufficient condition known before. The clearest example lives on the ten edges of $K_5$: glue any number of copies of $K_5$ along a perfect matching of all their edges. The edges can always be coloured red and blue such that matched edges differ, each $K_5$ has five edges of each colour, no vertex sees one colour only, and no $K_5$ splits into a red and a blue 5-cycle. There are exactly four matroids of rank five whose failure is visible at a single vertex. For nine types of matroids the question is open. Five of them bear on a question of Davies and McDiarmid.
 
 \textbf{Excluded minors.} Strongly base reorderable matroids have infinitely many excluded minors, which answers a question of B\'erczi and Schwarcz.
 
@@ -25,7 +27,7 @@
 
 \textbf{Application.} In a leaf--spine network, switches are vertices, requests are edges and spines are colours. The bin packing theorem states for which sets of request rates $n$ spines suffice for every demand that fits at each switch. This concerns the static combinatorial model only.
 
-\textbf{Evidence.} All general statements have written proofs. Statements about individual matroids have certificates checked by short independent programs. Exhaustive computations were carried out by two independent programs or have machine-checked proofs. The proofs have not yet been refereed.
+\textbf{Verification.} The theorems of both manuscripts have been formalised and verified in the proof assistant Lean~4, including the finite case distinctions. Quoted from the literature are the NP-completeness of two classical colouring problems and a theorem of B\'erczi and Schwarcz on binary and ternary matroids. The manuscripts have not yet been refereed.
 
-\textbf{Material.} Two manuscripts, an application note, and the open-source package \texttt{trailcore} with data and certificates.
+\textbf{Material.} Two manuscripts, an application note, and the open-source package \texttt{trailcore} with the formal proofs, programs and data.
 \end{document}
