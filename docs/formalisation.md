@@ -81,3 +81,5 @@ lake build
 ```
 
 The largest files, which contain refutations, need about 5 GB of memory each. On a machine with less than 16 GB set `LEAN_NUM_THREADS=1`, so that files are compiled one at a time; the build then takes about 25 minutes. The last file, `Audit.lean`, stops the build if a statement of the table uses an axiom that is not listed above.
+
+The compiled files can be checked a second time by the program `leanchecker`, which is part of the Lean distribution and passes every declaration to the kernel again: `lake env leanchecker Trailcore.Typed`, and likewise for the other files.

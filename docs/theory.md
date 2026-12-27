@@ -194,7 +194,7 @@ Choose each $r$-set independently with probability $p=2^{3-r}r^{2d-1}\ln(2r)$ an
 
 Let $N$ be the sparse paving matroid of rank $r$ on $[2r]$ with circuit-hyperplanes $\mathcal H$; this is a matroid since $|H\cap H'|\le r-2$. Each $(r-1)$-set lies in at most one member of $\mathcal H$, so $|\mathcal H|\le\binom{2r}r/(r+1)$ and some $r$-set and its complement are both bases; thus $N$ is a block. It is irreducible by construction, so $N$ is not SBRO and has an excluded minor $Q$. An excluded minor is an irreducible block, $Q=(N/Z)|S$ with $|S|=2\rho$. The $\rho$-subsets $C$ of $S$ that are dependent in $Q$ are those with $Z\cup C\in\mathcal H$, and two of them differ in at most $2\rho$ elements. If $\rho<d$ there is at most one. If there is none, every pairing is universally valid, a contradiction. If there is one, $C$, and $\rho=1$, this contradicts that $Q$ is a block, and if $\rho\ge2$ a pairing with a class inside $C$ is universally valid, a contradiction. So $\rho\ge d$. $\square$
 
-This answers the second part of Question 2 of [BS23] affirmatively, subject to the priority check in `sources.md`.
+This answers the second part of Question 2 of [BS23] affirmatively.
 
 ---
 
