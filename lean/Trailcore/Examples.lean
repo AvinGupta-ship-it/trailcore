@@ -54,30 +54,35 @@ theorem sbro_of_full (h : listOk k L = true) {r : ℕ} (hk : k = 2 * r)
     have := hX p (by simp [hu])
     simp only [mem_sdiff, mem_univ, true_and, not_not]; tauto
 
-/-- Two elements of a basis that can be exchanged with at most one and the same element of a second basis. -/
-theorem not_baseOrderable_of_ok (h : listOk k L = true) {A B x x' y : ℕ}
-    (hA : (A ∈ L ∧ B ∈ L) ∧ x < k ∧ x' < k ∧ x ≠ x' ∧ (A.testBit x = true ∧ B.testBit x = false) ∧
-      A.testBit x' = true ∧ B.testBit x' = false)
-    (hy : ∀ b < k, B.testBit b = true ∧ A.testBit b = false ∧ b ≠ y → ∀ a ∈ [x, x'],
+/-- A violation of Hall's condition: the elements of `xs` in one basis can only be exchanged with elements of `ys` in a
+second one, and `ys` is shorter. -/
+theorem not_baseOrderable_of_ok (h : listOk k L = true) {A B : ℕ} {xs ys : List ℕ} (hAB : A ∈ L ∧ B ∈ L)
+    (hxs : xs.Nodup ∧ ys.length < xs.length ∧ ∀ a ∈ xs, a < k ∧ A.testBit a = true ∧ B.testBit a = false)
+    (hy : ∀ b < k, b ∈ ys ∨ B.testBit b = false ∨ A.testBit b = true ∨ ∀ a ∈ xs,
       (A ^^^ (1 <<< a)) ||| (1 <<< b) ∉ L ∨ (B ^^^ (1 <<< b)) ||| (1 <<< a) ∉ L) : ¬ BaseOrderable (listMatroid k L h) := by
   intro hb
-  obtain ⟨⟨hA, hB⟩, hx, hx', hxx, ⟨x1, x2⟩, x3, x4⟩ := hA
+  obtain ⟨hA, hB⟩ := hAB
+  obtain ⟨hnd, hlen, hx⟩ := hxs
   have mem := fun {X i : ℕ} (hi : i < k) => (labels_lab k).mem_mset_apply (X := X) hi
   have hinj := (labels_lab k).inj
   have hAk := (listOk_iff h).2.1 A hA
   have hBk := (listOk_iff h).2.1 B hB
   obtain ⟨φ, hφ, hex⟩ := hb _ _ ((listMatroid_isBase h hAk).2 hA) ((listMatroid_isBase h hBk).2 hB)
-  have key : ∀ a ∈ [x, x'], a < k → A.testBit a = true → B.testBit a = false → φ (lab k a) = lab k y := by
-    intro a ha hak h1 h2
-    have haD : lab k a ∈ mset (lab k) k A \ mset (lab k) k B := mem_sdiff.2 ⟨(mem hak).2 h1, by rw [mem hak, h2]; simp⟩
-    have h3 : φ (lab k a) ∈ mset (lab k) k B \ mset (lab k) k A := by exact_mod_cast hφ.mapsTo (by exact_mod_cast haD)
+  have haD : ∀ a ∈ xs, lab k a ∈ mset (lab k) k A \ mset (lab k) k B := fun a ha => by
+    obtain ⟨h1, h2, h3⟩ := hx a ha
+    exact mem_sdiff.2 ⟨(mem h1).2 h2, by rw [mem h1, h3]; simp⟩
+  have key : ∀ a ∈ xs, φ (lab k a) ∈ ys.toFinset.image (lab k) := by
+    intro a ha
+    obtain ⟨hak, h1, h2⟩ := hx a ha
+    have h3 : φ (lab k a) ∈ mset (lab k) k B \ mset (lab k) k A := by exact_mod_cast hφ.mapsTo (by exact_mod_cast haD a ha)
     obtain ⟨b, hbk, hb⟩ := (labels_lab k).exists_lt (mem_univ (φ (lab k a)))
     rw [← hb] at h3 ⊢
     obtain ⟨h4, h5⟩ := mem_sdiff.1 h3
     rw [mem hbk] at h4 h5
     by_contra hne
-    have h6 := hy b hbk ⟨h4, by simpa using h5, fun e => hne (by rw [e])⟩ a ha
-    obtain ⟨h7, h8⟩ := hex _ haD
+    have h6 := (((hy b hbk).resolve_left fun h => hne (mem_image.2 ⟨b, List.mem_toFinset.2 h, rfl⟩)).resolve_left
+      (by rw [h4]; simp)).resolve_left h5 a ha
+    obtain ⟨h7, h8⟩ := hex _ (haD a ha)
     rw [← hb] at h7 h8
     -- the masks of the exchanged sets
     have conv : ∀ {X a b : ℕ}, X < 2 ^ k → a < k → b < k → X.testBit a = true → X.testBit b = false →
@@ -92,11 +97,16 @@ theorem not_baseOrderable_of_ok (h : listOk k L = true) {A B x x' y : ℕ}
     rcases h6 with h6 | h6
     · exact h6 (conv hAk hak hbk h1 (by simpa using h5) h7)
     · exact h6 (conv hBk hbk hak h4 h2 h8)
-  have h1 := key x (by simp) hx x1 x2
-  have h2 := key x' (by simp) hx' x3 x4
-  refine hxx (hinj hx hx' (hφ.injOn ?_ ?_ (h1.trans h2.symm)))
-  · exact mem_coe.2 (mem_sdiff.2 ⟨(mem hx).2 x1, by rw [mem hx, x2]; simp⟩)
-  · exact mem_coe.2 (mem_sdiff.2 ⟨(mem hx').2 x3, by rw [mem hx', x4]; simp⟩)
+  have h1 : #(xs.toFinset.image (lab k)) ≤ #(ys.toFinset.image (lab k)) := by
+    refine card_le_card_of_injOn φ (fun p hp => ?_) (hφ.injOn.mono fun p hp => ?_)
+    · obtain ⟨a, ha, rfl⟩ := mem_image.1 (mem_coe.1 hp)
+      exact mem_coe.2 (key a (List.mem_toFinset.1 ha))
+    · obtain ⟨a, ha, rfl⟩ := mem_image.1 (mem_coe.1 hp)
+      exact mem_coe.2 (haD a (List.mem_toFinset.1 ha))
+  rw [card_image_of_injOn (hinj.mono fun a ha => (hx a (List.mem_toFinset.1 (mem_coe.1 ha))).1),
+    List.toFinset_card_of_nodup hnd] at h1
+  have h2 := (card_image_le (s := ys.toFinset) (f := lab k)).trans (List.toFinset_card_le ys)
+  omega
 
 /-- The bases of `O₁`. -/
 def basesO₁ : List ℕ :=
@@ -113,8 +123,8 @@ noncomputable def O₁ : Matroid (Fin 8) := listMatroid 8 basesO₁ basesO₁_ok
 theorem O₁_properties : SBRO O₁ ∧ Konig O₁ ∧ ¬ BaseOrderable O₁ := by
   have h : SBRO O₁ := sbro_of_full (r := 4) basesO₁_ok rfl (by decide +kernel) (by decide +kernel) ![4, 2, 1, 7, 0, 6, 5, 3]
     (by decide) (by decide) (by decide +kernel)
-  exact ⟨h, h.konig, not_baseOrderable_of_ok basesO₁_ok (A := 209) (B := 46) (x := 6) (x' := 7) (y := 1)
-    (by decide +kernel) (by decide +kernel)⟩
+  exact ⟨h, h.konig, not_baseOrderable_of_ok basesO₁_ok (A := 209) (B := 46) (xs := [6, 7]) (ys := [1])
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)⟩
 
 /-- The bases of `O₂`. -/
 def basesO₂ : List ℕ :=
@@ -131,8 +141,8 @@ noncomputable def O₂ : Matroid (Fin 8) := listMatroid 8 basesO₂ basesO₂_ok
 theorem O₂_properties : SBRO O₂ ∧ Konig O₂ ∧ ¬ BaseOrderable O₂ := by
   have h : SBRO O₂ := sbro_of_full (r := 4) basesO₂_ok rfl (by decide +kernel) (by decide +kernel) ![1, 0, 5, 4, 3, 2, 7, 6]
     (by decide) (by decide) (by decide +kernel)
-  exact ⟨h, h.konig, not_baseOrderable_of_ok basesO₂_ok (A := 195) (B := 60) (x := 6) (x' := 7) (y := 2)
-    (by decide +kernel) (by decide +kernel)⟩
+  exact ⟨h, h.konig, not_baseOrderable_of_ok basesO₂_ok (A := 195) (B := 60) (xs := [6, 7]) (ys := [2])
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)⟩
 
 /-! ### Relations on six ports -/
 

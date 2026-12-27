@@ -379,7 +379,7 @@ def main() -> None:
     parser.add_argument("names", nargs="*")
     args = parser.parse_args()
     for name in args.names or STATEMENTS:
-        write(name, STATEMENTS[name](), args.cadical, *{"core6": (1, 0), "failu": (6, 40)}.get(name[:5], (6, 0)))
+        write(name, STATEMENTS[name](), args.cadical, *{"core6": (1, 40), "failu": (6, 40)}.get(name[:5], (6, 0)))
 
 
 if __name__ == "__main__":
