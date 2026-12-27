@@ -46,3 +46,9 @@ import Trailcore.Systems
 import Trailcore.Realise
 import Trailcore.Dichotomy
 import Trailcore.TwoColour
+import Trailcore.Examples
+import Trailcore.FailRules
+import Trailcore.FailureOne
+import Trailcore.FailureTwo
+import Trailcore.Failures
+import Trailcore.Configurations

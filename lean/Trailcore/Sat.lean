@@ -194,6 +194,24 @@ theorem axiomsOk_sound {G : Type} {ok : G → Bool} {gen : G → (ℕ → ℕ �
     · rw [← Nat.eq_of_beq_eq_true h4, ← Nat.eq_of_beq_eq_true h5]; exact hc
     · exact axiomsOk_sound hv gs (k + 1) h j h6 (by simp only [List.length_cons] at h2; omega)
 
+/-- The test can be carried out for parts of a list. -/
+theorem axiomsOk_append {G : Type} {ok : G → Bool} {gen : G → (ℕ → ℕ → Bool) → Bool} {t : Tree} {l' : List G} :
+    ∀ {l : List G} {k : ℕ}, axiomsOk ok gen t l k = true → axiomsOk ok gen t l' (k + l.length) = true →
+      axiomsOk ok gen t (l ++ l') k = true
+  | [], k, _, h => h
+  | g :: l, k, h, h' => by
+    change Bool.rec false (Bool.rec false (force (k + 1) fun k' => axiomsOk ok gen t l k')
+        (t.get k fun p n => gen g fun p' n' => Bool.rec false (n'.beq n) (p'.beq p))) (ok g) = true at h
+    change Bool.rec false (Bool.rec false (force (k + 1) fun k' => axiomsOk ok gen t (l ++ l') k')
+        (t.get k fun p n => gen g fun p' n' => Bool.rec false (n'.beq n) (p'.beq p))) (ok g) = true
+    cases h3 : ok g <;> rw [h3] at h <;> dsimp only at h ⊢
+    · cases h
+    cases h4 : (t.get k fun p n => gen g fun p' n' => Bool.rec false (n'.beq n) (p'.beq p)) <;> rw [h4] at h <;>
+      dsimp only at h ⊢
+    · cases h
+    rw [force_eq] at h ⊢
+    exact axiomsOk_append h (by rwa [show k + 1 + l.length = k + (g :: l).length by simp only [List.length_cons]; omega])
+
 theorem stepsOk_sound {t : Tree} {v : ℕ → Prop} : ∀ (hints : List (List ℕ)) (k : ℕ),
     (∀ j < k, Holds v (t.pos j) (t.neg j)) → stepsOk t hints k = true → False
   | [], _, _, h => by cases h
@@ -299,7 +317,15 @@ elab "load_refutation " name:ident file:str : command => do
     name := full suffix, levelParams := [], type, value }
   let clauses := (lines.extract (a + 1) (a + n + 1)).map fun r => (r.getD 0 0, r.getD 1 0)
   define `tree (mkConst ``Tree) (treeE clauses 0 clauses.size)
-  define `gens (mkApp (mkConst ``List [Level.zero]) listNat) (listE' (lines.extract 1 (a + 1)))
+  -- long lists of descriptions are cut into parts
+  let listList := mkApp (mkConst ``List [Level.zero]) listNat
+  let mut gens := listE' #[]
+  for j in (List.range ((a + 2999) / 3000)).reverse do
+    let part := listE' (lines.extract (3000 * j + 1) (min (3000 * (j + 1)) a + 1))
+    if a ≤ 3000 then gens := part else
+      define (Name.mkSimple s!"gens{j}") listList part
+      gens := mkApp3 (mkConst ``List.append [Level.zero]) listNat (mkConst (full (Name.mkSimple s!"gens{j}"))) gens
+  define `gens listList gens
   let tree := mkConst (full `tree)
   -- cut the list of hints into parts
   let hints := lines.extract (a + n + 1) lines.size
