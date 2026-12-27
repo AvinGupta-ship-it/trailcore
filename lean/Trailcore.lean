@@ -23,3 +23,5 @@ import Trailcore.Polymatroid
 import Trailcore.TwoTypes
 import Trailcore.Weights
 import Trailcore.Lift
+import Trailcore.Broadcast
+import Trailcore.Reductions

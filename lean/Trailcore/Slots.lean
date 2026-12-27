@@ -42,16 +42,18 @@ theorem cnt_le_of_slot {E E' T : Type*} {τ : E → T} {τ' : E' → T} {A : Fin
   intro e he e' he' hee
   exact hinj e e' (g e) (hg e he).2.1 (hee ▸ (hg e' he').2.1)
 
-/-- If `D` has property `K_n`, local colourings of the slots can be replaced by colourings that agree on
-matched slots. -/
-theorem KonigN.slots {T : Type} {D : Set (T → ℕ)} (hD : IsLowerSet D) {n : ℕ} (h : KonigN D n)
+/-- **Graphs from slots.** For local colourings `l`, `r` of the slots on both sides and a partial matching
+of slots with equal types there is a graph that is coverable and that is colourable if and only if the
+slots have local colourings that agree on matched slots. It has at most one edge for every slot. -/
+theorem exists_slotGraph {T : Type} {D : Set (T → ℕ)} (hD : IsLowerSet D) {n : ℕ}
     {SL SR VL VR M : Type} [Finite SL] [Finite SR] [Finite VL] [Finite VR]
     (vL : SL → VL) (vR : SR → VR) (τL : SL → T) (τR : SR → T)
     (mL : M → SL) (mR : M → SR) (hmL : Function.Injective mL) (hmR : Function.Injective mR)
     (hm : ∀ m, τL (mL m) = τR (mR m))
     (l : SL → Fin n) (r : SR → Fin n) (hl : Allowed D vL τL l) (hr : Allowed D vR τR r) :
-    ∃ (c : SL → Fin n) (d : SR → Fin n), Allowed D vL τL c ∧ Allowed D vR τR d ∧
-      ∀ m, c (mL m) = d (mR m) := by
+    ∃ G : TypedGraph T, Nat.card G.E ≤ Nat.card SL + Nat.card SR ∧ G.Coverable D n ∧
+      (G.Colourable D n ↔ ∃ (c : SL → Fin n) (d : SR → Fin n), Allowed D vL τL c ∧ Allowed D vR τR d ∧
+        ∀ m, c (mL m) = d (mR m)) := by
   classical
   -- the edges: all left slots, and the unmatched right slots
   let E := SL ⊕ {s : SR // ∀ m, mR m ≠ s}
@@ -173,7 +175,66 @@ theorem KonigN.slots {T : Type} {D : Set (T → ℕ)} (hD : IsLowerSet D) {n : �
           · have := (hright' e h).symm.trans h1
             rw [Sum.inr_injective this]; simp
         · cases (mem_cls.1 he).1
-  obtain ⟨c, h1, h2⟩ := h G hG
+  refine ⟨G, ?_, hG, ?_, ?_⟩
+  · have h1 : Nat.card E = Nat.card SL + Nat.card {s : SR // ∀ m, mR m ≠ s} := Nat.card_sum
+    have h2 : Nat.card {s : SR // ∀ m, mR m ≠ s} ≤ Nat.card SR := Finite.card_subtype_le _
+    change Nat.card E ≤ _
+    omega
+  swap
+  · -- colourings of the slots give a colouring of the graph
+    rintro ⟨c, d, hc, hd, hcd⟩
+    have hsR : ∀ e s, slotR e = some s → Sum.elim c (fun s => d s.1) e = d s := by
+      rintro (e | e) s hs
+      · by_cases h : ∃ m, mL m = e
+        · obtain ⟨m, rfl⟩ := h
+          obtain rfl := Option.some.inj ((hslot m).symm.trans hs)
+          exact hcd m
+        · simp [slotR, h] at hs
+      · obtain rfl : (e : SR) = s := Option.some.inj hs
+        rfl
+    refine ⟨Sum.elim c (fun s => d s.1), ?_, ?_⟩
+    · rintro (v | s) i
+      · refine hD (cnt_le_of_slot slotL ?_ hslotL) (hc v i)
+        rintro (e | e) he
+        · obtain ⟨h1, h2⟩ := mem_cls.1 he
+          exact ⟨e, mem_cls.2 ⟨Sum.inl_injective h1, h2⟩, rfl, rfl⟩
+        · cases (mem_cls.1 he).1
+      · by_cases hs : ∀ m, mR m ≠ s
+        · refine hone (.inr ⟨s, hs⟩) _ ?_
+          rintro (e | e) he
+          · cases (mem_cls.1 he).1
+          · have : (e : SR) = s := Sum.inr_injective (mem_cls.1 he).1
+            simp [← this]
+        · have : cls G.left (Sum.elim c (fun s => d s.1)) (Sum.inr s) i = ∅ := by
+            ext e
+            simp only [Finset.notMem_empty, iff_false]
+            rcases e with e | e
+            · intro he; cases (mem_cls.1 he).1
+            · intro he
+              have : (e : SR) = s := Sum.inr_injective (mem_cls.1 he).1
+              exact hs (this ▸ e.2)
+          rw [this]
+          push Not at hs
+          obtain ⟨m, _⟩ := hs
+          exact hone (.inl (mL m)) ∅ (Finset.empty_subset _)
+    · rintro (v | s) i
+      · refine hD (cnt_le_of_slot slotR ?_ hslotinj) (hd v i)
+        intro e he
+        obtain ⟨h1, h2⟩ := mem_cls.1 he
+        obtain ⟨s, h3, h4, h5⟩ := hcase e v h1
+        rw [hsR e s h3] at h2
+        exact ⟨s, mem_cls.2 ⟨h4, h2⟩, h3, h5⟩
+      · refine hone (.inl s) _ ?_
+        rintro (e | e) he
+        · obtain ⟨h1, _⟩ := mem_cls.1 he
+          by_cases h : ∃ m, mL m = e
+          · obtain ⟨m, rfl⟩ := h
+            have := (hright m).symm.trans h1
+            cases this
+          · have := (hright' e h).symm.trans h1
+            rw [Sum.inr_injective this]; simp
+        · cases (mem_cls.1 he).1
+  rintro ⟨c, h1, h2⟩
   -- every right slot belongs to an edge
   have hex : ∀ s, ∃ e, slotR e = some s := by
     intro s
@@ -205,5 +266,18 @@ theorem KonigN.slots {T : Type} {D : Set (T → ℕ)} (hD : IsLowerSet D) {n : �
       exact Option.some.inj this
   · show c (.inl (mL m)) = c (eR (mR m))
     rw [hslotinj _ _ _ (heR (mR m)) (hslot m)]
+
+/-- If `D` has property `K_n`, local colourings of the slots can be replaced by colourings that agree on
+matched slots. -/
+theorem KonigN.slots {T : Type} {D : Set (T → ℕ)} (hD : IsLowerSet D) {n : ℕ} (h : KonigN D n)
+    {SL SR VL VR M : Type} [Finite SL] [Finite SR] [Finite VL] [Finite VR]
+    (vL : SL → VL) (vR : SR → VR) (τL : SL → T) (τR : SR → T)
+    (mL : M → SL) (mR : M → SR) (hmL : Function.Injective mL) (hmR : Function.Injective mR)
+    (hm : ∀ m, τL (mL m) = τR (mR m))
+    (l : SL → Fin n) (r : SR → Fin n) (hl : Allowed D vL τL l) (hr : Allowed D vR τR r) :
+    ∃ (c : SL → Fin n) (d : SR → Fin n), Allowed D vL τL c ∧ Allowed D vR τR d ∧
+      ∀ m, c (mL m) = d (mR m) :=
+  have ⟨G, _, hG, hiff⟩ := exists_slotGraph hD vL vR τL τR mL mR hmL hmR hm l r hl hr
+  hiff.1 (h G hG)
 
 end Trailcore

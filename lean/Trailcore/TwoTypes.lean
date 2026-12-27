@@ -127,6 +127,25 @@ theorem konigN_box (p q k n : ℕ) : KonigN (box p q k) n := by
 
 theorem sum_bool (x : Bool → ℕ) : ∑ t, x t = x true + x false := by simp
 
+/-- For two types the integer points of a polymatroid form a box with a bound on the sum. -/
+theorem intPolymatroid_eq_box (f : Finset Bool → ℕ) (h0 : f ∅ = 0) :
+    intPolymatroid f = box (f {true}) (f {false}) (f univ) := by
+  ext x
+  constructor
+  · intro h
+    have h1 := h {true}
+    have h2 := h {false}
+    have h3 := h univ
+    rw [sum_singleton] at h1 h2; rw [sum_bool] at h3
+    exact ⟨h1, h2, h3⟩
+  · rintro ⟨h1, h2, h3⟩ A
+    have hA : A = ∅ ∨ A = {true} ∨ A = {false} ∨ A = univ := by revert A; decide
+    rcases hA with rfl | rfl | rfl | rfl
+    · simp [h0]
+    · rw [sum_singleton]; exact h1
+    · rw [sum_singleton]; exact h2
+    · rw [sum_bool]; exact h3
+
 /-- **Corollary 10.4(c), necessity.** For two types a system with property `K_n` for some `n ≥ 2` is given
 by bounds on the two entries and on their sum. Convexity is not assumed. -/
 theorem box_of_konigN {D : Set (Bool → ℕ)} {n : ℕ} (hK : KonigN D n) (hn : 2 ≤ n) (hD : IsLowerSet D)

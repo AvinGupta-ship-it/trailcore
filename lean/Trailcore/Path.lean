@@ -1,4 +1,4 @@
-import Trailcore.Transducer
+import Trailcore.Broadcast
 
 /-!
 # Paths of stars
@@ -11,17 +11,6 @@ in the proof of Theorem 15.
 namespace Trailcore
 
 variable {T : Type}
-
-/-- The class vector at a vertex depends only on the star. -/
-theorem cnt_cls_star {S S' V : Type} [Finite S] [Finite S'] {n : ℕ} (f : S → V) (v : V) (g : S' → S)
-    (hg : Function.Injective g) (hf : ∀ s, f s = v ↔ ∃ a, g a = s) (τ : S → T) (c : S → Fin n) (k : Fin n) :
-    cnt τ (cls f c v k) = cnt (τ ∘ g) (cls (fun _ => ()) (c ∘ g) () k) := by
-  have : cls f c v k = (cls (fun _ => ()) (c ∘ g) () k).map ⟨g, hg⟩ := by
-    ext s; rw [mem_cls, Finset.mem_map, hf]
-    constructor
-    · rintro ⟨⟨a, rfl⟩, h⟩; exact ⟨a, mem_cls.2 ⟨rfl, h⟩, rfl⟩
-    · rintro ⟨a, ha, rfl⟩; exact ⟨⟨a, rfl⟩, (mem_cls.1 ha).2⟩
-  rw [this, cnt_map]; rfl
 
 /-- The slots of a star with `x t` edges of type `t`. -/
 abbrev Star (x : T → ℕ) := Σ t, Fin (x t)

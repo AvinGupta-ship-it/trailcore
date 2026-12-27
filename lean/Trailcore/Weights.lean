@@ -153,38 +153,41 @@ theorem exists_floor {w : ℝ} (h0 : 0 < w) (h1 : w ≤ 1) : ∃ k : ℕ, 1 ≤ 
   · have := Nat.lt_floor_add_one (1 / w)
     rwa [div_lt_iff₀ h0] at this
 
-/-- For two weights the Kőnig property gives the inequality in Theorem 10. -/
-theorem bins_inequality {a b : ℝ} (hb0 : 0 < b) (hab : b < a) (ha1 : a ≤ 1) {n : ℕ} (hn : 2 ≤ n)
-    (hK : KonigN (bins a b) n) {p k : ℕ} (hp : p * a ≤ 1) (hk : k * b ≤ 1)
-    (hk' : 1 < (k + 1) * b) : p ≤ k ∧ p * a + (k - p) * b ≤ 1 := by
-  have ha0 : 0 < a := hb0.trans hab
-  have hlow : IsLowerSet (bins a b) := by
-    intro x y hxy hx
-    have h1 : (y true : ℝ) * a ≤ x true * a := mul_le_mul_of_nonneg_right (by exact_mod_cast hxy true) ha0.le
-    have h2 : (y false : ℝ) * b ≤ x false * b := mul_le_mul_of_nonneg_right (by exact_mod_cast hxy false) hb0.le
-    have h3 : (x true : ℝ) * a + x false * b ≤ 1 := hx
-    change (y true : ℝ) * a + y false * b ≤ 1
-    linarith
-  have hfin : (bins a b).Finite := by
-    refine (Set.Finite.pi' fun _ : Bool => Set.finite_Iic k).subset fun x hx => ?_
-    have h3 : (x true : ℝ) * a + x false * b ≤ 1 := hx
-    have h4 : (x true : ℝ) * b ≤ x true * a := mul_le_mul_of_nonneg_left hab.le (Nat.cast_nonneg _)
-    have h5 : (0 : ℝ) ≤ x true * b := by positivity
-    have h6 : (0 : ℝ) ≤ x false * b := by positivity
-    have aux : ∀ m : ℕ, (m : ℝ) * b ≤ 1 → m ≤ k := by
-      intro m hm
-      have : (m : ℝ) < k + 1 := lt_of_mul_lt_mul_right (hm.trans_lt hk') hb0.le
-      have : m < k + 1 := by exact_mod_cast this
-      omega
-    intro t; cases t
-    · exact aux _ (by linarith)
-    · exact aux _ (by linarith)
-  obtain ⟨p', q', k', hD⟩ := box_of_konigN hK hn hlow hfin fun t => by
-    cases t
-    · change ((Pi.single false 1 : Bool → ℕ) true : ℝ) * a + (Pi.single false 1 : Bool → ℕ) false * b ≤ 1
-      simp; linarith
-    · change ((Pi.single true 1 : Bool → ℕ) true : ℝ) * a + (Pi.single true 1 : Bool → ℕ) false * b ≤ 1
-      simp; linarith
+theorem bins_isLowerSet {a b : ℝ} (ha0 : 0 < a) (hb0 : 0 < b) : IsLowerSet (bins a b) := by
+  intro x y hxy hx
+  have h1 : (y true : ℝ) * a ≤ x true * a := mul_le_mul_of_nonneg_right (by exact_mod_cast hxy true) ha0.le
+  have h2 : (y false : ℝ) * b ≤ x false * b := mul_le_mul_of_nonneg_right (by exact_mod_cast hxy false) hb0.le
+  have h3 : (x true : ℝ) * a + x false * b ≤ 1 := hx
+  change (y true : ℝ) * a + y false * b ≤ 1
+  linarith
+
+theorem bins_finite {a b : ℝ} (hb0 : 0 < b) (hab : b < a) (hb1 : b ≤ 1) : (bins a b).Finite := by
+  obtain ⟨k, _, _, hk'⟩ := exists_floor hb0 hb1
+  refine (Set.Finite.pi' fun _ : Bool => Set.finite_Iic k).subset fun x hx => ?_
+  have h3 : (x true : ℝ) * a + x false * b ≤ 1 := hx
+  have h4 : (x true : ℝ) * b ≤ x true * a := mul_le_mul_of_nonneg_left hab.le (Nat.cast_nonneg _)
+  have h5 : (0 : ℝ) ≤ x true * b := by positivity
+  have h6 : (0 : ℝ) ≤ x false * b := by positivity
+  have aux : ∀ m : ℕ, (m : ℝ) * b ≤ 1 → m ≤ k := by
+    intro m hm
+    have : (m : ℝ) < k + 1 := lt_of_mul_lt_mul_right (hm.trans_lt hk') hb0.le
+    have : m < k + 1 := by exact_mod_cast this
+    omega
+  intro t; cases t
+  · exact aux _ (by linarith)
+  · exact aux _ (by linarith)
+
+theorem bins_unit {a b : ℝ} (ha1 : a ≤ 1) (hb1 : b ≤ 1) (t : Bool) : Pi.single t 1 ∈ bins a b := by
+  cases t
+  · change ((Pi.single false 1 : Bool → ℕ) true : ℝ) * a + (Pi.single false 1 : Bool → ℕ) false * b ≤ 1
+    simp; linarith
+  · change ((Pi.single true 1 : Bool → ℕ) true : ℝ) * a + (Pi.single true 1 : Bool → ℕ) false * b ≤ 1
+    simp; linarith
+
+/-- If the packings of two weights form a polymatroid, the inequality in Theorem 10 holds. -/
+theorem bins_inequality {a b : ℝ} (hb0 : 0 < b) (hab : b < a) {p' q' k' : ℕ} (hD : bins a b = box p' q' k')
+    {p k : ℕ} (hp : p * a ≤ 1) (hk : k * b ≤ 1) (hk' : 1 < (k + 1) * b) :
+    p ≤ k ∧ p * a + (k - p) * b ≤ 1 := by
   let pt : ℕ → ℕ → Bool → ℕ := fun x y t => if t then x else y
   have key : ∀ x y : ℕ, (x : ℝ) * a + y * b ≤ 1 ↔ x ≤ p' ∧ y ≤ q' ∧ x + y ≤ k' := by
     intro x y
@@ -202,9 +205,9 @@ theorem bins_inequality {a b : ℝ} (hb0 : 0 < b) (hab : b < a) (ha1 : a ≤ 1) 
   rw [Nat.cast_sub h3] at h4
   exact ⟨h3, h4⟩
 
-/-- Theorem 10, (2) ⇒ (3). -/
-theorem WeightKonig.condition {W : Set ℝ} (hW : ∀ w ∈ W, 0 < w ∧ w ≤ 1) {n : ℕ} (hn : 2 ≤ n)
-    (h : WeightKonig W n) : WeightCondition W := by
+/-- Condition 3 holds if the packings of any two weights form a polymatroid. -/
+theorem weightCondition_of_box {W : Set ℝ} (hW : ∀ w ∈ W, 0 < w ∧ w ≤ 1)
+    (h : ∀ a ∈ W, ∀ b ∈ W, b < a → ∃ p q k, bins a b = box p q k) : WeightCondition W := by
   rcases W.eq_empty_or_nonempty with rfl | ⟨w₀, hw₀⟩
   · exact ⟨1, le_rfl, .inl fun w hw => absurd hw (Set.notMem_empty _)⟩
   have hfl : ∀ w : W, ∃ k : ℕ, 1 ≤ k ∧ k * (w : ℝ) ≤ 1 ∧ 1 < (k + 1) * (w : ℝ) := fun w =>
@@ -219,7 +222,8 @@ theorem WeightKonig.condition {W : Set ℝ} (hW : ∀ w ∈ W, 0 < w ∧ w ≤ 1
     have h3 : (κ a + 1 : ℝ) * a ≤ κ b * b := mul_le_mul h1 hc h2.le (Nat.cast_nonneg _)
     linarith [hκ3 a, hκ2 b]
   have hpair : ∀ a b : W, (b : ℝ) < a → κ a ≤ κ b ∧ κ a * (a : ℝ) + (κ b - κ a) * b ≤ 1 := fun a b hab =>
-    bins_inequality (hW b b.2).1 hab (hW a a.2).2 hn (h.bins a.2 b.2) (hκ2 a) (hκ2 b) (hκ3 b)
+    have ⟨_, _, _, hD⟩ := h a a.2 b b.2 hab
+    bins_inequality (hW b b.2).1 hab hD (hκ2 a) (hκ2 b) (hκ3 b)
   -- the values of `κ` differ by at most one
   have hone : ∀ a b : W, κ b ≤ κ a + 1 := by
     intro a b
@@ -290,6 +294,13 @@ theorem WeightKonig.condition {W : Set ℝ} (hW : ∀ w ∈ W, 0 < w ∧ w ≤ 1
       obtain ⟨_, h6⟩ := hpair ⟨a, ha⟩ ⟨b, hb⟩ h5
       rw [h3, h4, Nat.cast_sub (by omega)] at h6
       push_cast at h6 ⊢; linarith
+
+/-- Theorem 10, (2) ⇒ (3). -/
+theorem WeightKonig.condition {W : Set ℝ} (hW : ∀ w ∈ W, 0 < w ∧ w ≤ 1) {n : ℕ} (hn : 2 ≤ n)
+    (h : WeightKonig W n) : WeightCondition W :=
+  weightCondition_of_box hW fun a ha b hb hab =>
+    box_of_konigN (h.bins ha hb) hn (bins_isLowerSet (hW a ha).1 (hW b hb).1)
+      (bins_finite (hW b hb).1 hab (hW b hb).2) (bins_unit (hW a ha).2 (hW b hb).2)
 
 /-- **Theorem 10.** For a set `W` of weights in `(0, 1]` the following are equivalent: the Kőnig property
 for all numbers of colours; the Kőnig property for one number `n ≥ 2` of colours; condition 3. -/
