@@ -2172,6 +2172,815 @@
    "matroid": "B11",
    "rank_of_flat": 5,
    "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 32,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [],
+   "matroid": "B12",
+   "rank_of_flat": 0,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 73,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 1,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 89,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    1
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 2,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 99,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    1,
+    2
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 2,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 95,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    1,
+    2
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 3,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 81,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    3
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 2,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 93,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    1,
+    3
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 3,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 70,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    1,
+    2,
+    3
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 3,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 64,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 4,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 49,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    4
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 1,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 113,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    4
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 2,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 97,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    1,
+    4
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 3,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 103,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    1,
+    2,
+    4
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 3,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 65,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 4,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 86,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    3,
+    4
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 3,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 56,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    5
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 1,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 99,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    5
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 2,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 88,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    1,
+    5
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 3,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 93,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    1,
+    2,
+    5
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 3,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 70,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    3,
+    5
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 3,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 70,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 4,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 62,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 4,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 69,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    4,
+    5
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 2,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 93,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    4,
+    5
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 3,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 62,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 4,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 67,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 4,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 59,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    3,
+    4,
+    5
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 4,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 63,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    1,
+    2,
+    6
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 4,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 66,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    1,
+    3,
+    4,
+    6
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 4,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 52,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    8
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 1,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 101,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    8
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 2,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 112,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    1,
+    8
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 2,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 111,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    1,
+    8
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 3,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 103,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    1,
+    2,
+    8
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 3,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 83,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    3,
+    8
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 3,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 70,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    1,
+    3,
+    8
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 4,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 80,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    5,
+    8
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 2,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 100,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    5,
+    8
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 3,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 107,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    1,
+    5,
+    8
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 3,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 76,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    1,
+    2,
+    5,
+    8
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 4,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 66,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    3,
+    5,
+    8
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 4,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 91,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    6,
+    8
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 3,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 68,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    1,
+    6,
+    8
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 4,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 64,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    2,
+    6,
+    8
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 4,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 64,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    5,
+    6,
+    8
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 4,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 51,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    4,
+    8,
+    9
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 2,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 95,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    4,
+    8,
+    9
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 3,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 68,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    1,
+    4,
+    8,
+    9
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 4,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 63,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    3,
+    4,
+    8,
+    9
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 4,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 66,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    1,
+    2,
+    3,
+    4,
+    8,
+    9
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 4,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 67,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    4,
+    5,
+    8,
+    9
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 3,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 72,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    4,
+    5,
+    8,
+    9
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 4,
+   "status": "yes"
+  },
+  {
+   "certificates": {
+    "pairing": 50,
+    "rerouting": 1
+   },
+   "critical": [],
+   "flat": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "matroid": "B12",
+   "rank_of_flat": 5,
+   "status": "yes"
   }
  ],
  "scope": "all principal extensions by one element, up to symmetry"

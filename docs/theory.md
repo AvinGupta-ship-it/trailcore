@@ -335,14 +335,24 @@ The reduction produces graphs with at most $K(|V|+|C|)|C|$ edges for $|V|$ point
 
 ## 12. Critical matroids of rank five
 
-**Computation 12.1.** A SAT-guided search over rank-5 matroids on ten elements that are irreducible and have no $M(K_4)$ or $J$ minor returned 34 isomorphism classes that dominate no identically self-dual matroid. All are excluded minors for SBRO. The search was not exhaustive.
+**Computation 12.1 (complete list of critical blocks in rank 5).** Consider the rank-5 blocks $N$ without $M(K_4)$ and $J$ minors for which there is no identically self-dual matroid $N'$ with $\mathcal B(N')\subseteq\mathcal B(N)$. Up to isomorphism there are exactly 41 of them. They have no universally valid pairing, and all are excluded minors for SBRO.
 
-- Four of them, F1 to F4, have a universally invalid pairing and are therefore excluded minors for the Kőnig property.
-- The other thirty realise 11 relations of valid splits, B1 to B11. For B5 to B11 a base-orderable representative is recorded. None of the 11 relations contains a trail core (proofs `trail_core_B*` in `data/proofs`, and independently in Lean; $X_{10}$ is the positive control).
+- Four of them, F1 to F4, have a universally invalid pairing and are therefore excluded minors for the Kőnig property (Computation 12.2).
+- The other 37 have no universally invalid pairing. They realise twelve relations of valid splits, B1 to B12:
+
+| Relation | B1 | B2 | B3 | B4 | B5 | B6 | B7 | B8 | B9 | B10 | B11 | B12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| matroids | 3 | 2 | 2 | 2 | 4 | 1 | 1 | 2 | 2 | 14 | 2 | 2 |
+| pairs of valid splits | 56 | 58 | 59 | 63 | 63 | 64 | 64 | 64 | 81 | 88 | 90 | 90 |
+| base-orderable | no | no | no | no | all | all | all | all | all | all | all | all |
+
+None of the twelve relations contains a trail core (proofs `trail_core_B*` in `data/proofs`, and independently in Lean; $X_{10}$ is the positive control). One matroid for each relation is recorded in the package, and all 37 are in `data/critical_blocks.json`.
+
+*Method* (`experiments/e10_critical_blocks.py`). By Proposition 4.7 the assumption on $N'$ says that $N$ has no universally valid pairing and that its bases contain no copy of the bases of $AG(3,2)\oplus U_{1,2}$, $D_{168}$ or $D_{182}$. By Computation 12.2 we may also assume that there is no universally invalid pairing. All assumptions are invariant under duality. For a valid split $X$ with complement $Y$ let $G(X)$ be the bipartite graph of the pairs $(p,q)\in X\times Y$ for which $X-p+q$ is a basis. Let $k$ be the least value of $\max(|G(X)|,|G(Y)|)$ over all valid splits, attained at $X$ with $|G(X)|\ge|G(Y)|$. Passing from $N$ to $N^*$ and exchanging $X$ and $Y$ transposes $G(X)$. So for every $k$ one case is needed for each bipartite graph on $5+5$ vertices with $k$ edges and a perfect matching, up to permutations of the two sides and transposition, with the additional condition that $\max(|G(X')|,|G(Y')|)\ge k$ for all valid splits $X'$ with complement $Y'$. The values $k\le16$ are treated by a single formula, and $k=17,\dots,25$ by 265 formulas. Solutions are collected and their labelled copies are excluded until the formula is unsatisfiable. The final proofs of unsatisfiability, 10 GB in total, were verified by `lrat-check` and are not stored. This computation is not part of the formal development; the stated properties of F1 to F4 and of the representatives of B1 to B12 are.
 
 **Computation 12.2 (complete list of single-vertex failures in rank 5).** Up to isomorphism F1, F2, F3 and F4 are the only rank-5 blocks without $M(K_4)$ and $J$ minors that have a universally invalid pairing. The pairing may be fixed; the existence of a fifth matroid is a propositional formula, which is unsatisfiable (proof `fifth_failure` in `data/proofs`, checked by `check/verify_unsat.py`). Without the exclusion of F1 to F4 the formula has exactly these four solutions up to isomorphism (`experiments/e06_rank5_failures.py`). None of the four is base-orderable, and neither are $M(K_4)$ and $J$. So no base-orderable matroid of rank at most 5 has a block minor with a universally invalid pairing.
 
-All stated properties of the 15 recorded representatives are verified by `check/verify_rank5.py`. The next section shows that B10 and B11 have the Kőnig property. For B1 to B9 the question is open.
+All stated properties of the 16 recorded representatives are verified by `check/verify_rank5.py`. The next section shows that B10, B11 and B12 have the Kőnig property. For B1 to B9 the question is open.
 
 ---
 
@@ -376,15 +386,21 @@ is a *shortcut* of $s$; it has $k+1<m$ pairs. By induction on the length, $s$ is
 | $X_{10}$ | 112 | 112 |
 | B1–B9 | 56, 58, 59, 63, 63, 64, 64, 64, 81 | none |
 | B10 | 88 | 88 |
-| B11 | 90 | 90 |
+| B11, B12 | 90, 90 | 90, 90 |
 
-The certificates for B10 and B11 are checked by `check/verify_rerouting.py`, which evaluates Definition 13.1 directly and also colours random gluings by the algorithm of the proof.
+The certificates for B10, B11 and B12 are checked by `check/verify_rerouting.py`, which evaluates Definition 13.1 directly and also colours random gluings by the algorithm of the proof.
+
+**Corollary 13.5 (matroids of rank five).** Let $M$ be a matroid of rank at most 5, or of corank at most 5, or with at most eleven elements. If $M$ has no minor isomorphic to $M(K_4)$, $J$, one of F1 to F4, or one of the 19 matroids with the relations B1 to B9, then $M$ has the Kőnig property. If $M$ is base-orderable, it suffices to exclude the ten matroids with the relations B5 to B9.
+
+*Proof.* Every $N\in\mathfrak B(M)$ has rank at most 5. If its rank is at most 4, it has a universally valid pairing by Computation 6.1. If the rank is 5, then by Computation 12.1 its bases contain all bases of an identically self-dual matroid, or its relation is B10, B11 or B12. In all cases the valid splits contain a rerouting system, by Lemma 4.3, Proposition 13.2 and Computation 13.4, and Corollary 13.3 applies. Base-orderability is inherited by minors, and $M(K_4)$, $J$, F1 to F4 and the matroids with the relations B1 to B4 are not base-orderable. $\square$
+
+So the rank-5 blocks that are excluded minors for the Kőnig property are F1 to F4 and those of the 19 matroids that do not have the property. Matroids with the same relation either all have the property or all lack it, because their proper block minors are reducible. An excluded minor of rank 5 that is not a block would have one of the 19 matroids as a proper minor, and its failure would need gluings that combine different relations. The corollary depends on Computation 12.1. In the formal development the completeness of the list is a hypothesis of the corollary.
 
 **The matroid $N_{K_5}$ (B11).** Let $T=E(K_5)$. The 5-subsets of $T$ that contain no star $\delta(v)$ are the bases of the truncation to rank 5 of the bond matroid of $K_5$: the bonds are the five stars and the ten cuts with six edges. The complement of a 5-cycle in $K_5$ is a 5-cycle, and the twelve 5-cycles form two orbits under the alternating group $A_5$, each containing one cycle from every complementary pair. Let $\mathcal O$ be one of these orbits, and let $N_{K_5}$ be the matroid whose bases are the 5-subsets that contain no star and are not in $\mathcal O$. This is a matroid: if $C$ is a 5-cycle, $x\in C$ and $y\notin C$, then $C-x+y$ has a vertex of degree 3 or two vertices of degree 1, contains no star and is not a 5-cycle, so it stays a basis, and a basis all of whose neighbours $C-x+y$ are bases can be turned into a circuit-hyperplane. It is isomorphic to B11.
 
 A set of five edges is a valid split of $N_{K_5}$ if and only if every vertex is incident with an edge in the set and with an edge outside it, and the set is not a 5-cycle. Indeed a 5-set contains a star if and only if its complement misses a vertex, and one of each two complementary 5-cycles is in $\mathcal O$. So a proper colouring of a gluing of copies of this relation is a red-blue colouring in which every $K_5$ has five red and five blue edges, no monochromatic vertex, and is not decomposed into a red and a blue 5-cycle.
 
-**Theorem 14.** The matroid $N_{K_5}$ has the Kőnig property, is base-orderable and is not strongly base reorderable. Its valid splits contain no trail core, in particular it dominates no identically self-dual matroid. The matroid B10 has the same properties.
+**Theorem 14.** The matroid $N_{K_5}$ has the Kőnig property, is base-orderable and is not strongly base reorderable. Its valid splits contain no trail core, in particular it dominates no identically self-dual matroid. The matroids B10 and B12 have the same properties.
 
 *Proof.* The Kőnig property is Corollary 13.3 with Computation 13.4 and the reducibility of all proper block minors. Base-orderability is checked for all pairs of bases, and the absence of a trail core by the proofs of Computation 12.1. For $N_{K_5}$ irreducibility has a short proof. Suppose a pairing of $E(K_5)$ is universally valid. For every vertex $v$ some pair consists of two edges at $v$, since otherwise a transversal contains all four edges at $v$. Two adjacent edges have only one common vertex, so there is exactly one pair for each of the five vertices. Direct both edges of the pair of $v$ away from $v$. This gives an orientation of $K_5$ in which every vertex has out-degree 2, that is, a regular tournament. It is strongly connected and therefore has a directed Hamilton cycle $C$. The cycle contains one edge directed away from each vertex, so it is a transversal, and it is a 5-cycle, a contradiction. $\square$
 
@@ -402,7 +418,7 @@ So trail cores and identically self-dual matroids are sufficient for the Kőnig 
 
 For a relation on ten ports let two nodes be joined by $t$ links; there are $\binom{10}t^2t!$ labelled configurations.
 
-**Computation 14.3.** For each of B1 to B11, exhaustively:
+**Computation 14.3.** For each of B1 to B11, exhaustively (B12 has the property by Theorem 14 and was not included):
 
 1. No pairing is universally invalid. Two links from a node to itself always leave a reducible configuration. One such link does so as well, except for one class of links for B1 and one for B10.
 2. Two nodes joined by at least five links are always reducible. For B5 to B11 four links suffice, and for B9 and B11 three.
@@ -419,15 +435,15 @@ So if one of B1 to B9 lacks the Kőnig property, a typed graph that shows it has
 
 **Conjecture A (single-copy principle).** A connected matroid $M$ fails the Kőnig property if and only if some $N\in\mathfrak B(M)$ has a universally invalid pairing.
 
-"If" is Theorem 5. "Only if" is a local-to-global statement: failure for gluings of arbitrarily many copies would already be visible in one copy glued to itself. It holds for the classes in Theorem 6 and, by Theorem 14, for B10 and B11. It would make the Kőnig property decidable, which is not known at present. Any of B1 to B9 without the Kőnig property would refute it.
+"If" is Theorem 5. "Only if" is a local-to-global statement: failure for gluings of arbitrarily many copies would already be visible in one copy glued to itself. It holds for the classes in Theorem 6 and, by Theorem 14, for B10, B11 and B12. By Corollary 13.5 it can only fail in rank at most 5 if one of the 19 matroids with the relations B1 to B9 is a minor. It would make the Kőnig property decidable, which is not known at present. Any of B1 to B9 without the Kőnig property would refute it.
 
 **Computation 15.1 (matroid axioms are needed).** For abstract complement-closed relations the principle is false. On six ports there is, up to isomorphism, one relation with neither a universally valid nor a universally invalid pairing, and two copies of it have a gluing without a proper colouring (`experiments/checks_theory.py relations`).
 
-**Problem B (Davies–McDiarmid question, one-matroid form).** Does every base-orderable matroid have the Kőnig property? For a block, base-orderability of complementary pairs of bases is condition (H) for $\mathcal R_N$ itself, so the reachability part of the proof of Theorem 3 always works; the obstacle is (S). A negative answer would answer the question recorded in [BS23], whether base-orderability suffices in the theorem of [DM76], because a gluing without a proper colouring is a pair consisting of a direct sum of block minors of $M$ and a partition matroid, both base-orderable, both covered by two independent sets, and with no cover by two common independent sets. The converse implication fails by Computation 6.3. Among the known base-orderable blocks the open cases are B5 to B9.
+**Problem B (Davies–McDiarmid question, one-matroid form).** Does every base-orderable matroid have the Kőnig property? For a block, base-orderability of complementary pairs of bases is condition (H) for $\mathcal R_N$ itself, so the reachability part of the proof of Theorem 3 always works; the obstacle is (S). A negative answer would answer the question recorded in [BS23], whether base-orderability suffices in the theorem of [DM76], because a gluing without a proper colouring is a pair consisting of a direct sum of block minors of $M$ and a partition matroid, both base-orderable, both covered by two independent sets, and with no cover by two common independent sets. The converse implication fails by Computation 6.3. In rank at most 5 the only open cases are the relations B5 to B9 (Corollary 13.5).
 
-**Problem C.** Determine the excluded minors for the Kőnig property in rank 5. Is the number of excluded minors finite?
+**Problem C.** Which of the relations B1 to B9 have the Kőnig property? By Corollary 13.5 this determines the rank-5 blocks that are excluded minors. Is the number of excluded minors finite?
 
-**Problem D.** Is the Kőnig property closed under principal extension, so that the class is complete in the sense of [BS23]? All principal extensions by one element of $X_{10}$ (33 up to symmetry), B10 (94) and B11 (15) have the property by Corollary 13.3 (`experiments/e07_principal_extensions.py`).
+**Problem D.** Is the Kőnig property closed under principal extension, so that the class is complete in the sense of [BS23]? All principal extensions by one element of $X_{10}$ (33 up to symmetry), B10 (94), B11 (15) and B12 (53) have the property by Corollary 13.3 (`experiments/e07_principal_extensions.py`).
 
 **Problem E.** Is Theorem 15 true for all finite down-closed $D$ containing the unit vectors, without convexity: does $K_n$ for some $n\ge2$ imply that $D$ is the set of integer points of an integral polymatroid? The remaining case is a set $D$ with $|T|\ge3$ whose convex hull is a polymatroid, with all lattice points on the edges in $D$, and with a hole. The answer is positive for three types with entries at most two (Computation 10.5).
 

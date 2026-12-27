@@ -42,9 +42,10 @@ def save(name: str, record: dict[str, Any]) -> None:
 
 
 def critical_types() -> dict[str, tuple[int, Relation]]:
-    """The relations B1-B11 and their contractions along one self-link that contain no pairing cube."""
+    """The relations B1-B11 and their contractions along one self-link that contain no pairing cube.  B12, which has the
+    Koenig property, is not treated."""
     types: dict[str, tuple[int, Relation]] = {}
-    for name in CRITICAL:
+    for name in CRITICAL[:11]:
         relation = valid_splits(named(name))
         types[name] = (10, relation)
         for (a, b), rest in irreducible_self_links(relation, 10).values():

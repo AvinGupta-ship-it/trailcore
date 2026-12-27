@@ -47,7 +47,7 @@ def test_trail_cores_are_rerouting_systems():
     assert largest_rerouting_system(cube, 8) == cube
 
 
-@pytest.mark.parametrize("name", ["B10", "B11", "X10"])
+@pytest.mark.parametrize("name", ["B10", "B11", "B12", "X10"])
 def test_random_gluings_are_coloured(rng, name, monkeypatch):
     relation = valid_splits(named(name))
     system = ReroutingSystem(relation, 10)

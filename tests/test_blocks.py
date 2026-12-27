@@ -1,4 +1,6 @@
+import json
 from itertools import combinations, permutations
+from pathlib import Path
 
 import pytest
 
@@ -15,9 +17,11 @@ from trailcore import (
     valid_splits,
 )
 from trailcore.bits import mask, members, subsets_of_size, transversals
-from trailcore.blocks import contract_link, cube_pairing
+from trailcore.blocks import contract_link, cube_pairing, relation_form
 from trailcore.catalogue import matroids
 from trailcore.named import CRITICAL, FAILURES, SELF_DUAL, x10_core
+
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def test_valid_splits():
@@ -71,6 +75,22 @@ def test_self_dual_matroids_without_universally_valid_pairing():
     assert Matroid(10, x10_core()).is_isomorphic(d168)
 
 
+def test_list_of_critical_blocks():
+    """Computation 12.1: the stored matroids have the stated relations, and the list is closed under duality."""
+    rows = json.loads((ROOT / "data" / "critical_blocks.json").read_text(encoding="utf-8"))["matroids"]
+    relations = {name: relation_form(valid_splits(named(name)), 10) for name in CRITICAL}
+    listed = {}
+    for row in rows:
+        missing = {mask(b) for b in row["nonbases"]}
+        m = Matroid(10, (x for x in subsets_of_size(10, 5) if x not in missing))
+        assert relation_form(valid_splits(m), 10) == relations[row["relation"]]
+        assert is_base_orderable(m) == row["base_orderable"] == (int(row["relation"][1:]) > 4)
+        listed[m.canonical_form()] = m
+    assert len(listed) == len(rows) == 37
+    assert all(m.dual().canonical_form() in listed for m in listed.values())
+    assert all(named(name).canonical_form() in listed for name in CRITICAL)
+
+
 def test_orderability_hierarchy():
     for r in (2, 3):
         for m in matroids(2 * r, r):
@@ -79,7 +99,7 @@ def test_orderability_hierarchy():
             assert bo == sbro == sbo  # they agree in rank at most three on six elements
     assert is_base_orderable(named("X10")) and not is_sbro(named("X10"))
     orderable = [name for name in CRITICAL if is_base_orderable(named(name))]
-    assert orderable == [f"B{i}" for i in range(5, 12)]
+    assert orderable == [f"B{i}" for i in range(5, 13)]
 
 
 def test_sbro_is_closed_under_duality_and_minors():

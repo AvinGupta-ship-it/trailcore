@@ -23,7 +23,7 @@ All theorems have a written proof in `theory.md`. The text has not been refereed
 | Theorem 10 | Weight sets with a Kőnig theorem | Lean | 133 gadgets confirmed by SAT for two colours, 121 for three, `checks_theory.py weights` |
 | Theorem 11 | The two-colour problem of a matroid is trivial or NP-complete | reduction in Lean; NP-completeness of the source problem quoted | gadgets for M(K4), J and F1–F4, `checks_theory.py gadgets` |
 | Theorems 12, 16 | NP-completeness for weights and integer systems | reductions in Lean; NP-completeness of the source problems quoted | |
-| Theorem 14 | The K5 matroid (B11) and B10 have the property, are base-orderable, not SBRO, and contain no trail core | Lean | `check/verify_rerouting.py`, `check/verify_rank5.py`, `check/verify_unsat.py` |
+| Theorem 14 | The K5 matroid (B11), B10 and B12 have the property, are base-orderable, not SBRO, and contain no trail core | Lean | `check/verify_rerouting.py`, `check/verify_rank5.py`, `check/verify_unsat.py` |
 | Theorem 15 | Integer systems with Kₙ for some n ≥ 2 have a polymatroid as convex hull | Lean | 619 systems and 600 systems with gaps confirmed by SAT, `e09_integer_systems.py` |
 | Prop. 14.2 | Reducible configurations do not occur in smallest uncolourable gluings | Lean | |
 
@@ -37,12 +37,13 @@ All theorems have a written proof in `theory.md`. The text has not been refereed
 | Comp. 6.3 | Two reducible rank-4 blocks without M(K4) minor are not base-orderable | the two matroids: Lean; that there are no others: exhaustive | `checks_theory.py orderability` |
 | Comp. 7.1 | X10 is the only rank-5 sparse paving matroid on ten elements without M(K4) minor that is not SBRO | exhaustive search; second proof by a refutation verified by `lrat-check` | `e04_x10_uniqueness.py` |
 | Comp. 10.5 | Integer systems with small entries | exhaustive | `e09_integer_systems.py` |
-| Comp. 12.1 | 34 rank-5 blocks with no self-dual matroid below them; relations B1–B11 | search; the stated properties of F1–F4 and B1–B11: Lean | `check/verify_rank5.py` |
+| Comp. 12.1 | Exactly 41 rank-5 blocks without M(K4) and J minors have no self-dual matroid below them: F1–F4 and 37 with the relations B1–B12 | exhaustive, by proofs of unsatisfiability verified by `lrat-check`; the stated properties of F1–F4 and of the representatives of B1–B12: Lean | `e10_critical_blocks.py`, `check/verify_rank5.py` |
 | Comp. 12.2 | F1–F4 are the only rank-5 blocks without M(K4) and J minors that have a universally invalid pairing | Lean; proof-checked; positive control by enumeration | `check/verify_unsat.py`, `e06_rank5_failures.py` |
-| Comp. 13.4 | B1–B9 contain no rerouting system, B10 and B11 are rerouting systems | Lean; deletion procedure | `tests/test_rerouting.py` |
+| Cor. 13.5 | A matroid of rank or corank ≤ 5 or with ≤ 11 elements has the property if it has no minor among M(K4), J, F1–F4 and the 19 matroids with the relations B1–B9 | Lean, with the completeness of the list in Comp. 12.1 as hypothesis | |
+| Comp. 13.4 | B1–B9 contain no rerouting system, B10, B11 and B12 are rerouting systems | Lean; deletion procedure | `tests/test_rerouting.py` |
 | Comp. 14.3 | Every gluing of at most four copies of one of B1–B4, or five of one of B5–B11, has a proper colouring | exhaustive; the two-node part by two programs | `e03_critical.py`, `e03_explicit.py` |
 | Comp. 15.1 | Relations on six ports that do not come from matroids | Lean | `checks_theory.py relations` |
-| Problem D | All principal extensions of X10, B10 and B11 by one element have the property | certificates found for all 142 | `e07_principal_extensions.py` |
+| Problem D | All principal extensions of X10, B10, B11 and B12 by one element have the property | certificates found for all 195 | `e07_principal_extensions.py` |
 
 ## Criteria that do not settle B1 to B9
 
@@ -50,9 +51,9 @@ These attempts are recorded because each rules out a proof of a certain form.
 
 | Criterion | Outcome |
 |---|---|
-| Trail cores | none in B1–B11 |
+| Trail cores | none in B1–B12 |
 | Trail cores with a chosen subset of the possible exchanges | none in B1–B11; X10 has one |
-| Rerouting systems (words, forward shortcuts) | B10 and B11 only |
+| Rerouting systems (words, forward shortcuts) | B10, B11 and B12 only |
 | Rerouting with unordered passes and arbitrary order of the pieces | B10 only |
 | Search trees in which a new exit may be attached to any earlier entry | nothing beyond B10 and B11 |
 | Positivity in the Fourier basis: a function T on the valid splits with (−1)^{\|S\|/2} T̂(S) ≥ 0 for all even S and T̂(∅) > 0 would make every colouring count of a gluing a sum of nonnegative terms | infeasible for B1–B11, and also for X10, so it is weaker than the trail theorem there |
@@ -60,4 +61,4 @@ These attempts are recorded because each rules out a proof of a certain form.
 ## Open
 
 - Conjecture A (single-copy principle), Problems B to F and 4.6 of `theory.md`.
-- The Kőnig property of B1 to B9. By Theorem 11 each of them has a trivial or an NP-complete two-colour problem. A negative answer for one of B5 to B9 would answer the question of Davies and McDiarmid on base-orderable matroids negatively.
+- The Kőnig property of B1 to B9, which are the only open cases among rank-5 blocks. By Theorem 11 each of them has a trivial or an NP-complete two-colour problem. A negative answer for one of B5 to B9 would answer the question of Davies and McDiarmid on base-orderable matroids negatively.

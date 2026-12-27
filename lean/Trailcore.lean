@@ -40,9 +40,11 @@ import Trailcore.Cores
 import Trailcore.BOneToFour
 import Trailcore.BFiveToNine
 import Trailcore.BTen
+import Trailcore.BTwelve
 import Trailcore.BEleven
 import Trailcore.Clause
 import Trailcore.Systems
+import Trailcore.RankFive
 import Trailcore.Realise
 import Trailcore.Dichotomy
 import Trailcore.TwoColour

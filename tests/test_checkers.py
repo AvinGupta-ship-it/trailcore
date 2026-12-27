@@ -28,6 +28,7 @@ ALL = [
     ("verify_core.py", "X10_core.json"),
     ("verify_rerouting.py", "B10_rerouting.json"),
     ("verify_rerouting.py", "B11_rerouting.json"),
+    ("verify_rerouting.py", "B12_rerouting.json"),
 ]
 
 

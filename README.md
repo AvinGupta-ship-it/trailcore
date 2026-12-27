@@ -31,6 +31,7 @@ $ trailcore names
 | Two colours decide the property; it forces a matroid; it is closed under minors, duals, direct sums | `docs/theory.md`, Theorems 1 and 2, Proposition 3.4 |
 | Rerouting theorem: a local condition under which augmenting trails can always be repaired | Theorem 13 |
 | For rank or corank at most 4, at most 9 elements, binary, or ternary: Kőnig property ⇔ strongly base reorderable ⇔ no M(K4) or J minor | Theorem 6 |
+| In rank at most 5 the property is decided except for matroids with a minor among 19 listed ones, which have nine types | Corollary 13.5 |
 | X10 and a matroid on the edges of K5 have the property without being strongly base reorderable | Theorems 7 and 14 |
 | Strongly base reorderable matroids have infinitely many excluded minors | Theorem 8 |
 | For every matroid without the property, the problem whether two colours suffice is NP-complete | Theorem 11 |
@@ -49,7 +50,7 @@ pip install .            # the package; depends on python-sat
 pip install '.[dev]'     # tests, type checks and linting
 ```
 
-Some experiments compile C++20 programs with `g++`. New refutations need CaDiCaL, and the second proof of the uniqueness of X10 also needs `lrat-check`; checking the stored proofs needs neither. The classification experiments read the package `matroid-database` (GPL-3.0-or-later), which is not included.
+Some experiments compile C++20 programs with `g++`. The list of critical blocks and new refutations need CaDiCaL, and the verification of the proofs that are too large to be stored needs `lrat-check`; checking the stored proofs needs neither. The classification experiments read the package `matroid-database` (GPL-3.0-or-later), which is not included.
 
 ## Verification
 
@@ -58,6 +59,7 @@ make lean         # formal proofs: needs elan, 5 GB of memory; about 25 minutes
 make check        # standalone checkers, Python standard library only: about one minute
 make test         # test suite: about one minute
 make experiments  # all computations; about two hours
+make critical     # the complete list of critical blocks (Computation 12.1): needs CaDiCaL; about 40 minutes on two cores
 make paper        # manuscripts (needs LaTeX)
 ```
 

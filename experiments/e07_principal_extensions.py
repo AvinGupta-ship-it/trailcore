@@ -1,8 +1,8 @@
 """E07.  Principal extensions of matroids that have the Koenig property without being strongly base reorderable.
 
-A class of matroids is complete if it is closed under principal extension, direct sums, minors and duals.  For X10, B10 and B11
-every principal extension by one element (one flat from each orbit of the automorphism group) is formed and its status decided as
-far as the certificates reach.  A negative answer would show that the class with the Koenig property is not complete.
+A class of matroids is complete if it is closed under principal extension, direct sums, minors and duals.  For X10, B10, B11
+and B12 every principal extension by one element (one flat from each orbit of the automorphism group) is formed and its status
+decided as far as the certificates reach.  A negative answer would show that the class with the Koenig property is not complete.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from trailcore.bits import members
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("names", nargs="*", default=["X10", "B10", "B11"])
+    parser.add_argument("names", nargs="*", default=["X10", "B10", "B11", "B12"])
     args = parser.parse_args()
     rows = []
     for name in args.names:

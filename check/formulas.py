@@ -275,7 +275,7 @@ STATEMENTS = {
     "fifth_failure": (fifth_failure, (), "a fifth rank-5 block without M(K4) and J minors with a universally invalid pairing"),
     **{
         f"trail_core_B{i}": (trail_core, (f"B{i}",), f"a trail core or identically self-dual matroid in B{i}")
-        for i in range(1, 12)
+        for i in range(1, 13)
     },
     **{
         f"core_exchange_{r}_{d}": (core_without_exchange, (r, d), f"a trail core of rank {r} violating exchange at distance {d}")

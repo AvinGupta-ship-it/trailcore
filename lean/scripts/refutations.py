@@ -483,7 +483,7 @@ STATEMENTS: dict[str, Callable[[str], list[Item]]] = {
     "failure1": lambda _: failure(1)[0],
     "failure2": lambda _: failure(2)[0],
     **{f"core{r}_{d}": (lambda _, r=r, d=d: core_exchange(r, d)) for r in (3, 4, 5, 6) for d in range(2, r)},
-    **{f"nocoreB{i}": (lambda _, i=i: no_core(f"B{i}")) for i in range(1, 12)},
+    **{f"nocoreB{i}": (lambda _, i=i: no_core(f"B{i}")) for i in range(1, 13)},
 }
 
 

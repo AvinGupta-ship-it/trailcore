@@ -1,8 +1,8 @@
-"""Checker for the matroids F1-F4, B1-B11 and the four matroids of Proposition 4.7.  Standard library only.
+"""Checker for the matroids F1-F4, B1-B12 and the four matroids of Proposition 4.7.  Standard library only.
 
 For every case: basis exchange; the stated base-orderability; no universally valid pairing; every proper block minor has one
 (so the matroid is an excluded minor for strong base reorderability).  For F1-F4 the stated pairing is universally invalid and
-the matroid is connected (so it is an excluded minor for the Koenig property).  For B1-B11 no pairing is universally invalid.
+the matroid is connected (so it is an excluded minor for the Koenig property).  For B1-B12 no pairing is universally invalid.
 For the matroids of Proposition 4.7: basis exchange; the stated base-orderability; the bases are closed under complement; no
 pairing is universally valid or universally invalid.  Nothing is stated about their minors.
 

@@ -19,8 +19,9 @@ lake build
 | `Sat`, `Masks`, `Blocks`, `Rules` | checker for refutations and the descriptions of clauses |
 | `SmallRank`, `ListBlock`, `Proper`, `Excluded`, `Reroute`, `Tests`, `XTen`, `Orderable`, `Examples` | classification in small rank and named matroids |
 | `Cores`, `CoresSix`, `SelfDual` | trail cores and identically self-dual matroids of small rank |
-| `BOneToFour`, `BFiveToNine`, `BTen`, `BEleven`, `NoRerouting`, `NoReroutingB` | the matroids B1 to B11 |
+| `BOneToFour`, `BFiveToNine`, `BTen`, `BEleven`, `BTwelve`, `NoRerouting`, `NoReroutingB` | the matroids B1 to B12 |
 | `FailRules`, `FailureOne`, `FailureTwo`, `Failures` | universally invalid pairings in rank five |
+| `RankFive` | matroids of rank at most five |
 | `Configurations` | reducible configurations |
 | `Audit` | check of the axioms used by the main statements |
 

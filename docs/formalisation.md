@@ -49,13 +49,14 @@ All names are in the namespace `Trailcore`.
 | Theorem 11, Corollary 11.3 | `two_colour_dichotomy` | the reduction; see below |
 | Theorem 16 | `graph_reduction`, `triple_reduction`, `not_rigidBound` | the reductions; see below |
 | Theorem 12 | `weight_reduction` | the reduction; see below |
-| Computation 12.1 | `F1_excluded` to `F4_excluded`, `B1_excluded` to `B11_excluded`, `B1_no_invalid` to `B9_no_invalid`, `B1_no_core` to `B9_no_core`, `B5_baseOrderable` to `B9_baseOrderable` | the stated properties of the matroids F1–F4 and B1–B11, not the search that found them |
+| Computation 12.1 | `F1_excluded` to `F4_excluded`, `B1_excluded` to `B12_excluded`, `B1_no_invalid` to `B9_no_invalid`, `B1_no_core` to `B9_no_core`, `B5_baseOrderable` to `B9_baseOrderable` | the stated properties of F1–F4 and of the representatives of B1–B12; that the list is complete is stated as `CriticalList` and not proved |
 | Computation 12.2 | `exists_split_transversal`, `BaseOrderable.split_transversal` | complete |
 | Theorem 13 | `gluing_colourable`, `IsRerouting.prod`, `IsRerouting.exists_proper` |  |
 | Proposition 13.2 | `isTrailCore_of_selfDual`, `IsTrailCore.isRerouting`, `IsRerouting.sUnion`, `exists_largest_rerouting` |  |
 | Corollary 13.3 | `Reroutable.konig`, `Reroutable.common_cover` |  |
-| Computation 13.4 | `B1_no_rerouting` to `B9_no_rerouting`, `B10_properties`, `B11_properties` | B1–B9 contain none, B10 and B11 are rerouting systems |
-| Theorem 14 | `B10_properties`, `B11_properties`, `B10_no_core`, `B11_no_core`, `basesB11_eq`, `splitsB11_eq` |  |
+| Corollary 13.5 | `konig_of_criticalList` | with the completeness of the list in Computation 12.1, stated as `CriticalList`, as a hypothesis |
+| Computation 13.4 | `B1_no_rerouting` to `B9_no_rerouting`, `B10_properties`, `B11_properties`, `B12_properties` | B1–B9 contain none, B10, B11 and B12 are rerouting systems |
+| Theorem 14 | `B10_properties`, `B11_properties`, `B12_properties`, `B10_no_core`, `B11_no_core`, `B12_no_core`, `basesB11_eq`, `splitsB11_eq` |  |
 | Proposition 14.2 | `exists_smaller_gluing` |  |
 | Computation 15.1 | `relation_unique`, `relationImages_spec`, `relation_gluing` | complete |
 
@@ -65,7 +66,8 @@ The text of the proofs in `theory.md` and the formal proofs differ in some place
 
 - **Complexity.** The reductions behind Theorems 11, 12 and 16 are verified: a graph is constructed that satisfies the local condition, that has a proper colouring if and only if the instance of the classical problem has a solution, and whose size is bounded by a polynomial. That *n*-colourability of graphs for *n* ≥ 3 and 2-colourability of 3-uniform hypergraphs are NP-complete, that the problems are in NP, and that the constructions can be carried out in polynomial time is not formalised.
 - **Quoted theorem.** For binary and ternary matroids Theorem 6 uses Theorem 7 of [BS23], which appears as the hypothesis of `classification_of_exclusion`.
-- **Numbers from enumerations.** The numbers of blocks in Computation 6.1, the comparison on nine elements in Computation 6.1a, the number 482 in Computation 6.3, the search in Computation 12.1, and the count of principal extensions in Problem D were obtained by programs, as described in `results.md`. No theorem depends on them.
+- **Numbers from enumerations.** The numbers of blocks in Computation 6.1, the comparison on nine elements in Computation 6.1a, the number 482 in Computation 6.3, and the count of principal extensions in Problem D were obtained by programs, as described in `results.md`. No theorem depends on them.
+- **Computation 12.1.** That the list of 41 matroids is complete rests on proofs of unsatisfiability of 10 GB in total, which were verified by the external program `lrat-check`. In Corollary 13.5, the only statement that depends on it, it is a hypothesis.
 - **Computation 7.1** (uniqueness of X10) and **Computation 14.3** (reducible configurations for B1 to B11) are exhaustive computations by programs, each carried out in two ways. No theorem depends on them.
 - **Tests.** Computations 2.2, 9.2, 10.1 and 10.5 are tests of theorems that are verified in general.
 - **Running times** of algorithms.

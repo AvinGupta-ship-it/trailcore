@@ -67,7 +67,7 @@ def test_canonical_form_is_invariant_and_separates(rng):
             order = list(range(m.ground))
             rng.shuffle(order)
             assert m.relabel(order).is_isomorphic(m)
-    names = [f"B{i}" for i in range(1, 12)] + ["F1", "F2", "F3", "F4", "X10"]
+    names = [f"B{i}" for i in range(1, 13)] + ["F1", "F2", "F3", "F4", "X10"]
     assert len({named(x).canonical_form() for x in names}) == len(names)
 
 

@@ -1,7 +1,8 @@
 PYTHON ?= python3
+CADICAL ?= cadical
 CERT = data/certificates
 
-.PHONY: check test lint lean experiments quick paper dist manifest clean
+.PHONY: check test lint lean experiments critical quick paper dist manifest clean
 
 check:
 	$(PYTHON) check/verify_obstruction.py $(CERT)/*_obstruction.json
@@ -35,6 +36,9 @@ experiments: quick
 	cd experiments && $(PYTHON) e04_x10_uniqueness.py
 	cd experiments && $(PYTHON) e05_self_dual.py
 	cd experiments && $(PYTHON) e07_principal_extensions.py
+
+critical:
+	cd experiments && $(PYTHON) e10_critical_blocks.py $(CADICAL)
 
 paper:
 	cd paper && for f in koenig_matroids integer_systems application_note research_summary; do \

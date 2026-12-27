@@ -3,6 +3,7 @@ import Trailcore.BEleven
 import Trailcore.BFiveToNine
 import Trailcore.BOneToFour
 import Trailcore.BTen
+import Trailcore.BTwelve
 import Trailcore.Blocks
 import Trailcore.Broadcast
 import Trailcore.Clause
@@ -41,6 +42,7 @@ import Trailcore.Path
 import Trailcore.Polymatroid
 import Trailcore.Product
 import Trailcore.Proper
+import Trailcore.RankFive
 import Trailcore.Realise
 import Trailcore.Reductions
 import Trailcore.Reroute
@@ -109,13 +111,13 @@ namespace Trailcore
   konigN_box holeSystem_not_konigN exists_lift konig_of_lift exists_broadcaster IsSplitFamily.exists_clause
   isSplitFamily_splits two_colour_dichotomy graph_reduction triple_reduction not_rigidBound weight_reduction
   F1_excluded F2_excluded F3_excluded F4_excluded B1_excluded B2_excluded B3_excluded B4_excluded B5_excluded
-  B6_excluded B7_excluded B8_excluded B9_excluded B10_excluded B11_excluded B1_no_invalid B2_no_invalid
+  B6_excluded B7_excluded B8_excluded B9_excluded B10_excluded B11_excluded B12_excluded B1_no_invalid B2_no_invalid
   B3_no_invalid B4_no_invalid B5_no_invalid B6_no_invalid B7_no_invalid B8_no_invalid B9_no_invalid B1_no_core
   B2_no_core B3_no_core B4_no_core B5_no_core B6_no_core B7_no_core B8_no_core B9_no_core B5_baseOrderable
   B6_baseOrderable B7_baseOrderable B8_baseOrderable B9_baseOrderable exists_split_transversal
   BaseOrderable.split_transversal IsRerouting.prod IsRerouting.exists_proper IsRerouting.sUnion
   exists_largest_rerouting B1_no_rerouting B2_no_rerouting B3_no_rerouting B4_no_rerouting B5_no_rerouting
-  B6_no_rerouting B7_no_rerouting B8_no_rerouting B9_no_rerouting B10_properties B11_properties B10_no_core
-  B11_no_core basesB11_eq splitsB11_eq exists_smaller_gluing relation_unique relationImages_spec relation_gluing
+  B6_no_rerouting B7_no_rerouting B8_no_rerouting B9_no_rerouting B10_properties B11_properties B12_properties
+  B10_no_core B11_no_core B12_no_core basesB11_eq splitsB11_eq konig_of_criticalList exists_smaller_gluing relation_unique relationImages_spec relation_gluing
 
 end Trailcore

@@ -1,14 +1,20 @@
-"""Writes the lists used in NoReroutingB.lean.
+"""Writes NoReroutingB.lean, and with the argument --exits the lists in BTen.lean, BEleven.lean and BTwelve.lean.
 
 For each of the matroids B1, ..., B9 the valid splits are removed one after another: a valid split X can be removed if the
 player who chooses the entries has a strategy that leads to a word which is not tame for the remaining family.  A strategy is
 a list of pairs (number of a word, next entry).
+
+For B10, B11 and B12 the family of all valid splits is a rerouting system.  For every valid split X and every first entry there is
+a bijection from X to its complement such that all words that begin with this entry, or do not contain it, and leave through the
+images of the entries are tame.  The bijections with the smallest number of exchanges outside the family are written.
 """
 
 from __future__ import annotations
 
 import json
+import sys
 from functools import lru_cache
+from itertools import permutations
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -96,6 +102,31 @@ def removal(name: str) -> list[tuple[int, list[tuple[int, int]]]]:
     return out
 
 
+def exits(family: set[int], x: int) -> list[list[int]]:
+    """For every first entry the exits that belong to the members of x."""
+    inside = [e for e in range(10) if x >> e & 1]
+    outside = [e for e in range(10) if not x >> e & 1]
+
+    @lru_cache(None)
+    def tame(s: Word) -> bool:
+        return all(tame(s[:i] + s[i + 1 :]) for i in range(len(s))) and (exchange(x, s) in family or any(map(tame, jumps(s))))
+
+    rows = []
+    for first in range(5):
+        words = [w for m in range(1, 6) for w in permutations(range(5), m) if w[0] == first or first not in w]
+        best: tuple[int, list[int]] | None = None
+        for images in permutations(outside):
+            chosen = [tuple((inside[i], images[i]) for i in w) for w in words]
+            if all(map(tame, chosen)):
+                count = sum(exchange(x, w) not in family for w in chosen)
+                if best is None or count < best[0]:
+                    best = count, list(images)
+        if best is None:
+            raise RuntimeError(f"no bijection for {x}")
+        rows.append(best[1])
+    return rows
+
+
 def wrap(items: list[str], width: int = 118) -> str:
     lines, line = [], "  ["
     for i, t in enumerate(items):
@@ -125,6 +156,12 @@ open Masks Trailcore.Sat Finset
 
 
 def main() -> None:
+    if sys.argv[1:2] == ["--exits"]:
+        for name in sys.argv[2:]:
+            family = valid_splits(name)
+            print(f"def rerouting{name} : List (ℕ × List (List ℕ)) := [")
+            print(",\n".join(f"  ({x}, {exits(family, x)})" for x in sorted(family)) + "]")
+        return
     text = HEADER
     for i in range(1, 10):
         name = f"B{i}"
