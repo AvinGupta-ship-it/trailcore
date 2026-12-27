@@ -44,6 +44,13 @@ def drop_pair(data):
     data["core_bases"] = [b for b in core if b != first and set(b) != full - set(first)]
 
 
+def detach(data):
+    """Give every edge at the central vertex its own right end, so that nothing links the ports."""
+    for i, edge in enumerate(data["left_right_type_edges"]):
+        if edge[0] == "L0":
+            edge[1] = f"free{i}"
+
+
 @pytest.mark.parametrize(
     ("checker", "name", "change"),
     [
@@ -55,7 +62,8 @@ def drop_pair(data):
         ("verify_rerouting.py", "B10_rerouting.json", lambda d: d["bases"].pop(3)),
         ("verify_obstruction.py", "MK4_obstruction.json", lambda d: d["left_right_type_edges"].pop(0)),
         ("verify_obstruction.py", "J_obstruction.json", lambda d: d["bases"].pop(5)),
-        ("verify_obstruction.py", "F1_obstruction.json", lambda d: d["left_right_type_edges"][0].__setitem__(1, "R99")),
+        ("verify_obstruction.py", "F1_obstruction.json", detach),
+        ("verify_obstruction.py", "F1_obstruction.json", lambda d: d["bases"].pop(9)),
     ],
 )
 def test_altered_certificates_are_rejected(tmp_path, checker, name, change):

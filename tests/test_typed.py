@@ -5,9 +5,7 @@ from trailcore.typed import colour_exact, partition_star
 
 
 def random_graph(rng, types, left, right, edges):
-    return TypedGraph.of(
-        (f"u{rng.randrange(left)}", f"v{rng.randrange(right)}", rng.choice(types)) for _ in range(edges)
-    )
+    return TypedGraph.of((f"u{rng.randrange(left)}", f"v{rng.randrange(right)}", rng.choice(types)) for _ in range(edges))
 
 
 def test_partition_star_matches_edmonds_formula(rng):

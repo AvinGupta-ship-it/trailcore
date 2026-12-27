@@ -194,9 +194,7 @@ def _two_colour(
         red = colour_by_trails(gluing, [family for _, family in found])
     else:
         # every trail core is a rerouting system, so the two kinds can be mixed
-        red = colour_by_rerouting(
-            gluing, [_system(family, b.ground) for (_, family), b in zip(found, blocks, strict=True)]
-        )
+        red = colour_by_rerouting(gluing, [_system(family, b.ground) for (_, family), b in zip(found, blocks, strict=True)])
     return [(red[v] >> p & 1) ^ flip for (v, p), flip in ports]
 
 

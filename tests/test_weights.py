@@ -68,12 +68,7 @@ def test_koenig_edge_colouring(rng):
         edges = [(rng.randrange(5), rng.randrange(5)) for _ in range(30)]
         n = max(sum(e[s] == v for e in edges) for s in (0, 1) for v in range(5))
         c = koenig_edge_colouring(edges, n)
-        assert all(
-            c[i] != c[j]
-            for i in range(30)
-            for j in range(i)
-            if edges[i][0] == edges[j][0] or edges[i][1] == edges[j][1]
-        )
+        assert all(c[i] != c[j] for i in range(30) for j in range(i) if edges[i][0] == edges[j][0] or edges[i][1] == edges[j][1])
 
 
 def test_boundary_cases():

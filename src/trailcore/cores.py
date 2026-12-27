@@ -68,9 +68,7 @@ def verify_core(splits: Collection[int], core: Collection[int], r: int) -> CoreR
             if len(seq) >= 2:
                 count += 1
                 if y not in fam:
-                    return CoreReport(
-                        False, "shortcut-free sequence", tuple(members(x)), sequence=seq, sequences_checked=count
-                    )
+                    return CoreReport(False, "shortcut-free sequence", tuple(members(x)), sequence=seq, sequences_checked=count)
             for p in arcs:
                 if any(p == a for a, _ in seq):
                     continue

@@ -107,9 +107,7 @@ def main(path):
                         minors += 1
                         assert reducible(rest, local), (name, "irreducible proper block minor", z, d)
         kind = "base-orderable" if case["base_orderable"] else "not base-orderable"
-        pairing = (
-            "universally invalid pairing, connected" if "invalid_pairing" in case else "no universally invalid pairing"
-        )
+        pairing = "universally invalid pairing, connected" if "invalid_pairing" in case else "no universally invalid pairing"
         print(
             f"{name}: {len(bases)} bases, {len(splits) // 2} pairs of valid splits, {kind}, irreducible, {pairing},",
             f"{minors} proper block minors reducible",

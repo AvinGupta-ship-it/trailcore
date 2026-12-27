@@ -116,9 +116,7 @@ def components(matroid: Matroid) -> list[int]:
         sub = rest
         while True:
             x = sub | low
-            if x.bit_count() < best.bit_count() and matroid.rank_of(x) + matroid.rank_of(left ^ x) == matroid.rank_of(
-                left
-            ):
+            if x.bit_count() < best.bit_count() and matroid.rank_of(x) + matroid.rank_of(left ^ x) == matroid.rank_of(left):
                 best = x
             if sub == 0:
                 break

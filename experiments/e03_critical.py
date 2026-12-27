@@ -90,9 +90,7 @@ def contains(pattern: Pattern, triple: Pattern) -> bool:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--skip-large", action="store_true", help="omit the triangle runs with more than 10^7 configurations"
-    )
+    parser.add_argument("--skip-large", action="store_true", help="omit the triangle runs with more than 10^7 configurations")
     args = parser.parse_args()
     types = critical_types()
     write_types(types)

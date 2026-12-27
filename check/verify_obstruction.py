@@ -21,9 +21,7 @@ def main(path):
     bases = {frozenset(b) for b in data["bases"]}
     r = len(next(iter(bases)))
     assert all(len(b) == r for b in bases)
-    assert all(any((a - {x}) | {y} in bases for y in b - a) for a in bases for b in bases for x in a - b), (
-        "not a matroid"
-    )
+    assert all(any((a - {x}) | {y} in bases for y in b - a) for a in bases for b in bases for x in a - b), "not a matroid"
     independent = {frozenset(s) for b in bases for k in range(r + 1) for s in combinations(sorted(b), k)}
     edges = [tuple(e) for e in data["left_right_type_edges"]]
     left, right = {e[0] for e in edges}, {e[1] for e in edges}

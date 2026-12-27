@@ -53,9 +53,7 @@ def main() -> None:
             rows.append({**row, "same_as_own_enumeration": bijection})
             print(text, flush=True)
             path.unlink()
-    save(
-        "classification", {"rows": rows, "source": "matroid-database 0.3", "scope": "exhaustive for the listed n and r"}
-    )
+    save("classification", {"rows": rows, "source": "matroid-database 0.3", "scope": "exhaustive for the listed n and r"})
 
 
 if __name__ == "__main__":
