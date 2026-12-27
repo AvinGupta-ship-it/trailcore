@@ -1,0 +1,10 @@
+{
+ "complete": true,
+ "proof": "data/proofs/fifth_failure.lrat.xz",
+ "solutions_by_class": {
+  "F1": 1,
+  "F2": 3,
+  "F3": 1,
+  "F4": 1
+ }
+}

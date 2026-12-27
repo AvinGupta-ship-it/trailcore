@@ -1,0 +1,10 @@
+{
+ "rank 2": {
+  "families": 7,
+  "trail_cores": 4
+ },
+ "rank 3": {
+  "families": 1023,
+  "trail_cores": 41
+ }
+}

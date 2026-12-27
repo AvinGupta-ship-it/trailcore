@@ -8,6 +8,7 @@ check:
 	$(PYTHON) check/verify_core.py $(CERT)/X10_core.json
 	$(PYTHON) check/verify_rerouting.py $(CERT)/*_rerouting.json
 	$(PYTHON) check/verify_rank5.py src/trailcore/data/named.json
+	$(PYTHON) check/verify_unsat.py data/proofs
 
 test:
 	$(PYTHON) -m pytest -q
@@ -19,14 +20,14 @@ lint:
 
 quick:
 	cd experiments && $(PYTHON) checks_theory.py nonmatroids gadgets relations separated
-	cd experiments && $(PYTHON) e08_cores_are_matroids.py --rank 5
+	cd experiments && $(PYTHON) e08_cores_are_matroids.py
+	cd experiments && $(PYTHON) e06_rank5_failures.py
 	cd experiments && $(PYTHON) e09_integer_systems.py
 
 experiments: quick
 	cd experiments && $(PYTHON) checks_theory.py orderability critical weights
 	cd experiments && $(PYTHON) e01_e02_classification.py
 	cd experiments && $(PYTHON) e03_critical.py
-	cd experiments && $(PYTHON) e06_rank5_failures.py --seconds 20000
 	cd experiments && $(PYTHON) e07_principal_extensions.py
 
 paper:

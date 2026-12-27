@@ -53,9 +53,9 @@ Some experiments compile C++17 programs with `g++`. The classification experimen
 ## Verification
 
 ```
-make check        # standalone checkers, Python standard library only: about ten seconds
+make check        # standalone checkers, Python standard library only: about one minute
 make test         # test suite: about one minute
-make experiments  # all computations; several hours, see docs/results.md
+make experiments  # all computations; about two hours
 make paper        # manuscripts (needs LaTeX)
 ```
 

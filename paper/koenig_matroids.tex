@@ -101,7 +101,7 @@ Let $M$ be a matroid with a minor isomorphic to $M(K_4)$ or $J$. It is NP-comple
 So for the matroids covered by \cref{thm:class} the problem is either trivial, every instance having a colouring, or NP-complete.
 
 \subsection*{Computations}
-\cref{thm:class,thm:sep,thm:rank5} depend on finite computations. Positive and negative statements about single matroids have certificates that are checked by short independent programs. Exhaustive statements were computed twice by programs that share no code, or, for \cref{thm:rank5} and the absence of self-dual matroids in \cref{thm:sep}(b), rest on the unsatisfiability of explicit formulas reported by a SAT solver. The programs, data and certificates are available as the package \cite{trailcore}. \Cref{sec:comp} states what was computed and how it was checked.
+\cref{thm:class,thm:sep,thm:rank5} depend on finite computations. Positive and negative statements about single matroids have certificates that are checked by short independent programs. Exhaustive enumerations were carried out twice by programs that share no code. For \cref{thm:rank5} and the absence of self-dual matroids in \cref{thm:sep}(b) there are stored proofs of unsatisfiability of explicit formulas, which are also checked by an independent program. The programs, data and certificates are available as the package \cite{trailcore}. \Cref{sec:comp} states what was computed and how it was checked.
 
 \subsection*{Notation}
 All matroids and graphs are finite; graphs may have parallel edges. We follow \cite{Oxley}. We write $X-p+q$ for $(X\setminus\{p\})\cup\{q\}$.
@@ -329,12 +329,12 @@ There are $90$ complementary pairs of such sets.
 
 \emph{K\H{o}nig property.} \cref{def:rerouting} was evaluated for the family of all valid splits. The empty word is extendable at each of the $180$ members, so the family is a rerouting system. All proper block minors have universally valid pairings. Now apply \cref{thm:main}.
 
-\emph{Remaining claims.} Base-orderability was checked for all pairs of bases. The conditions for an identically self-dual matroid with bases among the valid splits form an unsatisfiable propositional formula.
+\emph{Remaining claims.} Base-orderability was checked for all pairs of bases. By \cref{prop:cores}(b) the bases of an identically self-dual matroid below $\Kfive$ would form a trail core inside the family of valid splits. The conditions for such a core form an unsatisfiable propositional formula, see \cref{sec:comp}.
 \end{proof}
 
 \cref{thm:sep}(b) has a formulation without matroids. Take any number of copies of $K_5$ and any perfect matching on the set of all their edges. Then the edges can be coloured red and blue such that matched edges have different colours, each $K_5$ has five edges of each colour, no vertex is incident with edges of one colour only, and no $K_5$ is decomposed into a red and a blue $5$-cycle.
 
-The formula used for the last claim of the proof was also run for trail cores, with the same result. For $r\le5$ it makes no difference: trail cores of sets of size at most five are exactly the families of bases of identically self-dual matroids (\cref{sec:comp}).
+So the valid splits of $\Kfive$ contain no trail core either. For $r\le6$ it makes no difference: the trail cores are then exactly the families of bases of identically self-dual matroids (\cref{sec:comp}).
 
 \begin{problem}
 Is every trail core the family of bases of an identically self-dual matroid?
@@ -396,7 +396,7 @@ The package \cite{trailcore} contains the programs, results and certificates.
 
 \emph{\cref{comp:rank4}.} The matroids on at most eight elements were enumerated by single-element extensions. The resulting list agrees, by canonical forms, with the published database \cite{Matsumoto}, and the numbers agree with \cite{MayhewRoyle}. The classification was then repeated by a separate program that starts from the database and works from the definitions. As a test of \cref{thm:class} on data that its proof does not use, strong base reorderability and the absence of $M(K_4)$ and $J$ minors were compared for all $191585$ matroids of rank one to four on nine elements. There was no disagreement. The other matroids on nine elements are duals of these or have rank zero or nine.
 
-\emph{Satisfiability.} The following statements rest on the unsatisfiability of formulas reported by a SAT solver: the completeness in \cref{thm:rank5}; the absence of identically self-dual matroids and of trail cores inside B1 to B11; and the statement that for $r\le5$ every trail core is the family of bases of an identically self-dual matroid. For the last statement, conditions (H) and (S) with $m=2$ were combined with one violated instance of basis exchange for each value of $|A\setminus B|$. @@SOLVERS@@
+\emph{Unsatisfiability.} Three statements rest on the unsatisfiability of propositional formulas: the completeness in \cref{thm:rank5}; the absence of trail cores, and hence of identically self-dual matroids, inside B1 to B11; and the statement that for $r\le6$ every trail core is the family of bases of an identically self-dual matroid. For the last statement, conditions (H) and (S) with $m=2$ were combined with one violated instance of basis exchange for each value of $|A\setminus B|$. In the first formula the symmetry was reduced by requiring that the vector of bases is lexicographically at most its images under the $3840$ symmetries, compared on initial segments. Without the exclusion of F1 to F4 this formula has exactly these four solutions up to isomorphism. For every formula a proof of unsatisfiability is stored. The proofs were found by a SAT solver and are verified by a short program that generates the formulas itself and checks each step by unit propagation.
 
 \emph{\cref{comp:reducible}.} The configurations were enumerated exhaustively. The runs for two nodes were repeated without use of symmetry by an independent program that computes the composite relations explicitly.
 
