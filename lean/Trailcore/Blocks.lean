@@ -178,9 +178,8 @@ theorem fam_exchange {M : Matroid T} {Z : Finset T} (h : Labels e m S) (hZ : Dis
     · exact .inr ⟨i, hi, .inl ⟨h2, fun h' => h3 (h' ▸ rfl)⟩, rfl⟩
 
 /-- Relabelling. -/
-theorem fam_comp {M : Matroid T} {Z : Finset T} (h : Labels e m S) {g : List ℕ} (hg : permOk m g = true) :
-    Labels (fun i => e (g.getD i 0)) m S ∧
-      fam M Z (fun i => e (g.getD i 0)) m = fun X => fam M Z e m (img g X) := by
+theorem labels_comp (h : Labels e m S) {g : List ℕ} (hg : permOk m g = true) :
+    Labels (fun i => e (g.getD i 0)) m S ∧ ∀ X, mset (fun i => e (g.getD i 0)) m X = mset e m (img g X) := by
   obtain ⟨hl, hnd, hmem⟩ := permOk_iff hg
   have hget : ∀ (i : ℕ) (hi : i < m), g.getD i 0 = g[i]'(by rw [hl]; exact hi) := fun i hi => by
     rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by rw [hl]; exact hi)]; rfl
@@ -198,22 +197,43 @@ theorem fam_comp {M : Matroid T} {Z : Finset T} (h : Labels e m S) {g : List ℕ
     · rintro ⟨i, hi, rfl⟩
       obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.1 ((hmem i).2 hi)
       exact ⟨j, by rw [← hl]; exact hj, by rw [hget j (by rw [← hl]; exact hj)]⟩
-  refine ⟨hL, ?_⟩
-  funext X
-  unfold fam
-  have : mset (fun i => e (g.getD i 0)) m X = mset e m (img g X) := by
-    ext t
-    rw [mem_mset, mem_mset]
-    constructor
-    · rintro ⟨i, hi, h1, rfl⟩
-      refine ⟨_, hlt i hi, (testBit_img _ _ _).2 ⟨i, h1, ?_⟩, rfl⟩
-      rw [hget i hi]; exact List.getElem?_eq_getElem _
-    · rintro ⟨j, _, h1, rfl⟩
-      obtain ⟨i, h2, h3⟩ := (testBit_img _ _ _).1 h1
-      obtain ⟨hi, h4⟩ := List.getElem?_eq_some_iff.1 h3
-      have hi : i < m := by rw [← hl]; exact hi
-      exact ⟨i, hi, h2, by rw [hget i hi, h4]⟩
-  rw [this]
+  refine ⟨hL, fun X => ?_⟩
+  ext t
+  rw [mem_mset, mem_mset]
+  constructor
+  · rintro ⟨i, hi, h1, rfl⟩
+    refine ⟨_, hlt i hi, (testBit_img _ _ _).2 ⟨i, h1, ?_⟩, rfl⟩
+    rw [hget i hi]; exact List.getElem?_eq_getElem _
+  · rintro ⟨j, _, h1, rfl⟩
+    obtain ⟨i, h2, h3⟩ := (testBit_img _ _ _).1 h1
+    obtain ⟨hi, h4⟩ := List.getElem?_eq_some_iff.1 h3
+    have hi : i < m := by rw [← hl]; exact hi
+    exact ⟨i, hi, h2, by rw [hget i hi, h4]⟩
+
+theorem mset_comp (h : Labels e m S) {g : List ℕ} (hg : permOk m g = true) (X : ℕ) :
+    mset (fun i => e (g.getD i 0)) m X = mset e m (img g X) := (labels_comp h hg).2 X
+
+theorem fam_comp {M : Matroid T} {Z : Finset T} (h : Labels e m S) {g : List ℕ} (hg : permOk m g = true) :
+    Labels (fun i => e (g.getD i 0)) m S ∧
+      fam M Z (fun i => e (g.getD i 0)) m = fun X => fam M Z e m (img g X) := by
+  refine ⟨(labels_comp h hg).1, funext fun X => ?_⟩
+  unfold fam; rw [mset_comp h hg]
+
+theorem mset_xor_full (h : Labels e m S) (X : ℕ) : mset e m (((1 <<< m) - 1) ^^^ X) = S \ mset e m X := by
+  have hb : ∀ i < m, (((1 <<< m) - 1) ^^^ X).testBit i = !X.testBit i := fun i hi => by
+    rw [Nat.testBit_xor, testBit_full, decide_eq_true hi, Bool.true_xor]
+  ext t
+  constructor
+  · intro ht
+    obtain ⟨i, hi, h1, rfl⟩ := mem_mset.1 ht
+    rw [hb i hi] at h1
+    refine mem_sdiff.2 ⟨h.mem hi, fun h2 => ?_⟩
+    rw [h.mem_mset_apply hi] at h2; rw [h2] at h1; cases h1
+  · intro ht
+    obtain ⟨h1, h2⟩ := mem_sdiff.1 ht
+    obtain ⟨i, hi, rfl⟩ := h.exists_lt h1
+    rw [h.mem_mset_apply hi] at h2 ⊢
+    rw [hb i hi]; simpa using h2
 
 /-- The partner map of a list of pairs is an involution without fixed points. -/
 theorem partner_involution (l : List ℕ) : l.Nodup → l.length % 2 = 0 →

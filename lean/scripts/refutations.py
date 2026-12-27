@@ -222,7 +222,10 @@ def number(x: int) -> str:
     return s
 
 
-def write(name: str, items: list[Item], cadical: str, tries: int = 6) -> None:
+def write(name: str, items: list[Item], cadical: str, tries: int = 6, shrink: int = 0) -> None:
+    """Writes the best of several refutations.  Before that the axioms are replaced `shrink` times by those that were used."""
+    for seed in range(shrink):
+        items = [items[i] for i in solve(items, cadical, [f"--seed={seed}"])[0]]
     best = None
     for seed in range(tries):
         axioms, steps = solve(items, cadical, [f"--seed={seed}"])
@@ -324,11 +327,47 @@ def small_rank(rho: int, depth: int = 9) -> list[Item]:
     return [*items, *lexicographic(order, group, depth)] if rho == 4 else items
 
 
+def failure(k: int, depth: int = 9) -> tuple[list[Item], list[int]]:
+    """A block of rank five for which the pairing {0,1}, ..., {8,9} is universally invalid, with a valid split that contains k of
+    the pairs, and without minors M(K4), J, F1, ..., F4.  Also returns the order of the sets."""
+    m, r = 10, 5
+    crossing = transversals(list(range(m)))
+    first = mask(range(2 * k)) | mask(range(4 * k, m, 2))
+    known = [first, 1023 ^ first]
+    items = [*facts(known), *exchange(subsets(m, r)), *avoid(m, r, MK4, 0), *avoid(m, r, J, 1)]
+    items += [((0, 1 << x | 1 << (1023 ^ x)), [5, x]) for x in crossing if x & 1]
+    group = []
+    for order in permutations(range(5)):
+        for flips in product((0, 1), repeat=5):
+            group.append(tuple(2 * i + (f ^ b) for i, f in zip(order, flips, strict=True) for b in (0, 1)))
+    # copies of F1, ..., F4 for which the pairing is universally invalid; the clauses above exclude the others
+    for i in range(1, 5):
+        bases = named(f"F{i}")
+        pattern = Pattern(m, r, [x for x in subsets(m, r) if x not in bases])
+        seen = set()
+        for p in pairings(list(range(m))):
+            if any(x in bases and 1023 ^ x in bases for x in transversals(p)):
+                continue
+            place = [p.index(e) for e in range(m)]
+            for g in group:
+                l = [g[e] for e in place]
+                copy = frozenset(image(l, x) for x in pattern.outs)
+                if copy not in seen and not any(x in copy for x in known):
+                    seen.add(copy)
+                    items.append(((mask(copy), mask(image(l, x) for x in pattern.ins)), [2, i + 1, 0, *l]))
+    symmetric = [g for g in group if {image(g, x) for x in known} == set(known)]
+    split = {x: sum(x >> 2 * i & 3 in (1, 2) for i in range(5)) for x in subsets(m, r)}
+    ordered = sorted(split, key=lambda x: (split[x] != 5, -split[x], x))
+    return [*items, *lexicographic(ordered, symmetric, depth)], ordered
+
+
 STATEMENTS = {
     "rank1": lambda: small_rank(1),
     "rank2": lambda: small_rank(2),
     "rank3": lambda: small_rank(3),
     "rank4": lambda: small_rank(4),
+    "failure1": lambda: failure(1)[0],
+    "failure2": lambda: failure(2)[0],
     **{f"core{r}_{d}": (lambda r=r, d=d: core_exchange(r, d)) for r in (3, 4, 5, 6) for d in range(2, r)},
     **{f"nocoreB{i}": (lambda i=i: no_core(f"B{i}")) for i in range(1, 12)},
 }
@@ -340,7 +379,7 @@ def main() -> None:
     parser.add_argument("names", nargs="*")
     args = parser.parse_args()
     for name in args.names or STATEMENTS:
-        write(name, STATEMENTS[name](), args.cadical, 1 if name.startswith("core6") else 6)
+        write(name, STATEMENTS[name](), args.cadical, *{"core6": (1, 0), "failu": (6, 40)}.get(name[:5], (6, 0)))
 
 
 if __name__ == "__main__":
