@@ -13,3 +13,4 @@ import Trailcore.Separated
 import Trailcore.Hitting
 import Trailcore.Minors
 import Trailcore.Infinite
+import Trailcore.Transducer
