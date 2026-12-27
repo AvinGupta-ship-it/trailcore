@@ -1,0 +1,2123 @@
+{
+ "relations": {
+  "B1": {
+   "automorphisms": 8,
+   "every_gluing_colourable_up_to_copies": 4,
+   "irreducible_self_link_classes": [
+    "B1/24"
+   ],
+   "pairs": [
+    {
+     "configurations": 156,
+     "irreducible": 156,
+     "links": 2,
+     "nodes": [
+      "B1",
+      "B1"
+     ]
+    },
+    {
+     "configurations": 1656,
+     "irreducible": 157,
+     "links": 3,
+     "nodes": [
+      "B1",
+      "B1"
+     ]
+    },
+    {
+     "configurations": 20664,
+     "irreducible": 17,
+     "links": 4,
+     "nodes": [
+      "B1",
+      "B1"
+     ]
+    },
+    {
+     "configurations": 118800,
+     "irreducible": 0,
+     "links": 5,
+     "nodes": [
+      "B1",
+      "B1"
+     ]
+    },
+    {
+     "configurations": 192,
+     "irreducible": 192,
+     "links": 2,
+     "nodes": [
+      "B1",
+      "B1/24"
+     ]
+    },
+    {
+     "configurations": 1656,
+     "irreducible": 37,
+     "links": 3,
+     "nodes": [
+      "B1",
+      "B1/24"
+     ]
+    },
+    {
+     "configurations": 15744,
+     "irreducible": 0,
+     "links": 4,
+     "nodes": [
+      "B1",
+      "B1/24"
+     ]
+    },
+    {
+     "configurations": 72,
+     "irreducible": 72,
+     "links": 2,
+     "nodes": [
+      "B1/24",
+      "B1/24"
+     ]
+    },
+    {
+     "configurations": 468,
+     "irreducible": 0,
+     "links": 3,
+     "nodes": [
+      "B1/24",
+      "B1/24"
+     ]
+    }
+   ],
+   "surviving_patterns": {
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [
+     [
+      [
+       "B1",
+       "B1",
+       "B1",
+       "B1",
+       "B1"
+      ],
+      [
+       0,
+       2,
+       4,
+       4,
+       3,
+       3,
+       4,
+       3,
+       2,
+       0
+      ]
+     ],
+     [
+      [
+       "B1",
+       "B1",
+       "B1",
+       "B1",
+       "B1"
+      ],
+      [
+       0,
+       2,
+       4,
+       4,
+       3,
+       4,
+       3,
+       2,
+       3,
+       0
+      ]
+     ],
+     [
+      [
+       "B1",
+       "B1",
+       "B1",
+       "B1",
+       "B1"
+      ],
+      [
+       0,
+       2,
+       4,
+       4,
+       4,
+       2,
+       4,
+       3,
+       1,
+       1
+      ]
+     ],
+     [
+      [
+       "B1",
+       "B1",
+       "B1",
+       "B1",
+       "B1"
+      ],
+      [
+       0,
+       2,
+       4,
+       4,
+       4,
+       3,
+       3,
+       2,
+       2,
+       1
+      ]
+     ],
+     [
+      [
+       "B1",
+       "B1",
+       "B1",
+       "B1",
+       "B1"
+      ],
+      [
+       0,
+       2,
+       4,
+       4,
+       4,
+       4,
+       2,
+       1,
+       3,
+       1
+      ]
+     ],
+     [
+      [
+       "B1",
+       "B1",
+       "B1",
+       "B1",
+       "B1"
+      ],
+      [
+       0,
+       3,
+       3,
+       4,
+       2,
+       4,
+       4,
+       3,
+       2,
+       0
+      ]
+     ]
+    ]
+   },
+   "triangles": [
+    {
+     "configurations": 32400,
+     "irreducible": 0,
+     "links": [
+      4,
+      4,
+      2
+     ],
+     "nodes": [
+      "B1",
+      "B1",
+      "B1"
+     ]
+    },
+    {
+     "configurations": 5095264,
+     "irreducible": 0,
+     "links": [
+      4,
+      3,
+      3
+     ],
+     "nodes": [
+      "B1",
+      "B1",
+      "B1"
+     ]
+    },
+    {
+     "configurations": 7168,
+     "irreducible": 0,
+     "links": [
+      4,
+      3,
+      3
+     ],
+     "nodes": [
+      "B1",
+      "B1",
+      "B1/24"
+     ]
+    }
+   ],
+   "valid_splits": 56
+  },
+  "B10": {
+   "automorphisms": 4,
+   "every_gluing_colourable_up_to_copies": 5,
+   "irreducible_self_link_classes": [
+    "B10/67"
+   ],
+   "pairs": [
+    {
+     "configurations": 342,
+     "irreducible": 342,
+     "links": 2,
+     "nodes": [
+      "B10",
+      "B10"
+     ]
+    },
+    {
+     "configurations": 5418,
+     "irreducible": 24,
+     "links": 3,
+     "nodes": [
+      "B10",
+      "B10"
+     ]
+    },
+    {
+     "configurations": 57960,
+     "irreducible": 0,
+     "links": 4,
+     "nodes": [
+      "B10",
+      "B10"
+     ]
+    },
+    {
+     "configurations": 108,
+     "irreducible": 108,
+     "links": 2,
+     "nodes": [
+      "B10",
+      "B10/67"
+     ]
+    },
+    {
+     "configurations": 756,
+     "irreducible": 0,
+     "links": 3,
+     "nodes": [
+      "B10",
+      "B10/67"
+     ]
+    },
+    {
+     "configurations": 12,
+     "irreducible": 12,
+     "links": 2,
+     "nodes": [
+      "B10/67",
+      "B10/67"
+     ]
+    },
+    {
+     "configurations": 36,
+     "irreducible": 0,
+     "links": 3,
+     "nodes": [
+      "B10/67",
+      "B10/67"
+     ]
+    }
+   ],
+   "surviving_patterns": {
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [],
+    "6": [
+     [
+      [
+       "B10",
+       "B10",
+       "B10",
+       "B10",
+       "B10",
+       "B10"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       1,
+       3,
+       3,
+       3,
+       2,
+       3,
+       3,
+       1,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       "B10",
+       "B10",
+       "B10",
+       "B10",
+       "B10",
+       "B10"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       1,
+       3,
+       3,
+       3,
+       3,
+       2,
+       3,
+       1,
+       0,
+       1
+      ]
+     ],
+     [
+      [
+       "B10",
+       "B10",
+       "B10",
+       "B10",
+       "B10",
+       "B10"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       1,
+       3,
+       3,
+       3,
+       3,
+       3,
+       2,
+       0,
+       1,
+       1
+      ]
+     ],
+     [
+      [
+       "B10",
+       "B10",
+       "B10",
+       "B10",
+       "B10",
+       "B10"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       2,
+       2,
+       3,
+       3,
+       3,
+       2,
+       2,
+       1,
+       1,
+       1
+      ]
+     ],
+     [
+      [
+       "B10",
+       "B10",
+       "B10",
+       "B10",
+       "B10",
+       "B10"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       2,
+       3,
+       2,
+       3,
+       2,
+       3,
+       2,
+       1,
+       1,
+       1
+      ]
+     ],
+     [
+      [
+       "B10",
+       "B10",
+       "B10",
+       "B10",
+       "B10",
+       "B10"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       2,
+       3,
+       3,
+       2,
+       2,
+       2,
+       3,
+       1,
+       1,
+       1
+      ]
+     ]
+    ]
+   },
+   "triangles": [
+    {
+     "configurations": 0,
+     "irreducible": 0,
+     "links": [
+      3,
+      3,
+      2
+     ],
+     "nodes": [
+      "B10",
+      "B10",
+      "B10"
+     ]
+    },
+    {
+     "configurations": 4536000,
+     "irreducible": 0,
+     "links": [
+      2,
+      2,
+      2
+     ],
+     "nodes": [
+      "B10/67",
+      "B10/67",
+      "B10/67"
+     ]
+    }
+   ],
+   "valid_splits": 88
+  },
+  "B11": {
+   "automorphisms": 120,
+   "every_gluing_colourable_up_to_copies": 5,
+   "irreducible_self_link_classes": [],
+   "pairs": [
+    {
+     "configurations": 6,
+     "irreducible": 6,
+     "links": 2,
+     "nodes": [
+      "B11",
+      "B11"
+     ]
+    },
+    {
+     "configurations": 60,
+     "irreducible": 0,
+     "links": 3,
+     "nodes": [
+      "B11",
+      "B11"
+     ]
+    }
+   ],
+   "surviving_patterns": {
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [],
+    "6": [
+     [
+      [
+       "B11",
+       "B11",
+       "B11",
+       "B11",
+       "B11",
+       "B11"
+      ],
+      [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ]
+     ]
+    ]
+   },
+   "triangles": [],
+   "valid_splits": 90
+  },
+  "B2": {
+   "automorphisms": 2,
+   "every_gluing_colourable_up_to_copies": 4,
+   "irreducible_self_link_classes": [],
+   "pairs": [
+    {
+     "configurations": 650,
+     "irreducible": 650,
+     "links": 2,
+     "nodes": [
+      "B2",
+      "B2"
+     ]
+    },
+    {
+     "configurations": 12480,
+     "irreducible": 726,
+     "links": 3,
+     "nodes": [
+      "B2",
+      "B2"
+     ]
+    },
+    {
+     "configurations": 146520,
+     "irreducible": 4,
+     "links": 4,
+     "nodes": [
+      "B2",
+      "B2"
+     ]
+    },
+    {
+     "configurations": 1053360,
+     "irreducible": 0,
+     "links": 5,
+     "nodes": [
+      "B2",
+      "B2"
+     ]
+    }
+   ],
+   "surviving_patterns": {
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [
+     [
+      [
+       "B2",
+       "B2",
+       "B2",
+       "B2",
+       "B2"
+      ],
+      [
+       0,
+       2,
+       4,
+       4,
+       3,
+       3,
+       4,
+       3,
+       2,
+       0
+      ]
+     ],
+     [
+      [
+       "B2",
+       "B2",
+       "B2",
+       "B2",
+       "B2"
+      ],
+      [
+       0,
+       2,
+       4,
+       4,
+       3,
+       4,
+       3,
+       2,
+       3,
+       0
+      ]
+     ],
+     [
+      [
+       "B2",
+       "B2",
+       "B2",
+       "B2",
+       "B2"
+      ],
+      [
+       0,
+       2,
+       4,
+       4,
+       4,
+       2,
+       4,
+       3,
+       1,
+       1
+      ]
+     ],
+     [
+      [
+       "B2",
+       "B2",
+       "B2",
+       "B2",
+       "B2"
+      ],
+      [
+       0,
+       2,
+       4,
+       4,
+       4,
+       3,
+       3,
+       2,
+       2,
+       1
+      ]
+     ],
+     [
+      [
+       "B2",
+       "B2",
+       "B2",
+       "B2",
+       "B2"
+      ],
+      [
+       0,
+       2,
+       4,
+       4,
+       4,
+       4,
+       2,
+       1,
+       3,
+       1
+      ]
+     ],
+     [
+      [
+       "B2",
+       "B2",
+       "B2",
+       "B2",
+       "B2"
+      ],
+      [
+       0,
+       3,
+       3,
+       4,
+       2,
+       4,
+       4,
+       3,
+       2,
+       0
+      ]
+     ]
+    ]
+   },
+   "triangles": [
+    {
+     "configurations": 0,
+     "irreducible": 0,
+     "links": [
+      4,
+      4,
+      2
+     ],
+     "nodes": [
+      "B2",
+      "B2",
+      "B2"
+     ]
+    },
+    {
+     "configurations": 46240,
+     "irreducible": 0,
+     "links": [
+      4,
+      3,
+      3
+     ],
+     "nodes": [
+      "B2",
+      "B2",
+      "B2"
+     ]
+    }
+   ],
+   "valid_splits": 58
+  },
+  "B3": {
+   "automorphisms": 2,
+   "every_gluing_colourable_up_to_copies": 4,
+   "irreducible_self_link_classes": [],
+   "pairs": [
+    {
+     "configurations": 650,
+     "irreducible": 650,
+     "links": 2,
+     "nodes": [
+      "B3",
+      "B3"
+     ]
+    },
+    {
+     "configurations": 12480,
+     "irreducible": 1760,
+     "links": 3,
+     "nodes": [
+      "B3",
+      "B3"
+     ]
+    },
+    {
+     "configurations": 146520,
+     "irreducible": 23,
+     "links": 4,
+     "nodes": [
+      "B3",
+      "B3"
+     ]
+    },
+    {
+     "configurations": 1053360,
+     "irreducible": 0,
+     "links": 5,
+     "nodes": [
+      "B3",
+      "B3"
+     ]
+    }
+   ],
+   "surviving_patterns": {
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [
+     [
+      [
+       "B3",
+       "B3",
+       "B3",
+       "B3",
+       "B3"
+      ],
+      [
+       0,
+       2,
+       4,
+       4,
+       3,
+       3,
+       4,
+       3,
+       2,
+       0
+      ]
+     ],
+     [
+      [
+       "B3",
+       "B3",
+       "B3",
+       "B3",
+       "B3"
+      ],
+      [
+       0,
+       2,
+       4,
+       4,
+       3,
+       4,
+       3,
+       2,
+       3,
+       0
+      ]
+     ],
+     [
+      [
+       "B3",
+       "B3",
+       "B3",
+       "B3",
+       "B3"
+      ],
+      [
+       0,
+       2,
+       4,
+       4,
+       4,
+       2,
+       4,
+       3,
+       1,
+       1
+      ]
+     ],
+     [
+      [
+       "B3",
+       "B3",
+       "B3",
+       "B3",
+       "B3"
+      ],
+      [
+       0,
+       2,
+       4,
+       4,
+       4,
+       3,
+       3,
+       2,
+       2,
+       1
+      ]
+     ],
+     [
+      [
+       "B3",
+       "B3",
+       "B3",
+       "B3",
+       "B3"
+      ],
+      [
+       0,
+       2,
+       4,
+       4,
+       4,
+       4,
+       2,
+       1,
+       3,
+       1
+      ]
+     ],
+     [
+      [
+       "B3",
+       "B3",
+       "B3",
+       "B3",
+       "B3"
+      ],
+      [
+       0,
+       3,
+       3,
+       4,
+       2,
+       4,
+       4,
+       3,
+       2,
+       0
+      ]
+     ]
+    ]
+   },
+   "triangles": [
+    {
+     "configurations": 112500,
+     "irreducible": 0,
+     "links": [
+      4,
+      4,
+      2
+     ],
+     "nodes": [
+      "B3",
+      "B3",
+      "B3"
+     ]
+    },
+    {
+     "configurations": 13825580,
+     "irreducible": 0,
+     "links": [
+      4,
+      3,
+      3
+     ],
+     "nodes": [
+      "B3",
+      "B3",
+      "B3"
+     ]
+    }
+   ],
+   "valid_splits": 59
+  },
+  "B4": {
+   "automorphisms": 6,
+   "every_gluing_colourable_up_to_copies": 4,
+   "irreducible_self_link_classes": [],
+   "pairs": [
+    {
+     "configurations": 110,
+     "irreducible": 110,
+     "links": 2,
+     "nodes": [
+      "B4",
+      "B4"
+     ]
+    },
+    {
+     "configurations": 1950,
+     "irreducible": 586,
+     "links": 3,
+     "nodes": [
+      "B4",
+      "B4"
+     ]
+    },
+    {
+     "configurations": 20664,
+     "irreducible": 2,
+     "links": 4,
+     "nodes": [
+      "B4",
+      "B4"
+     ]
+    },
+    {
+     "configurations": 141120,
+     "irreducible": 0,
+     "links": 5,
+     "nodes": [
+      "B4",
+      "B4"
+     ]
+    }
+   ],
+   "surviving_patterns": {
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [
+     [
+      [
+       "B4",
+       "B4",
+       "B4",
+       "B4",
+       "B4"
+      ],
+      [
+       0,
+       2,
+       4,
+       4,
+       3,
+       3,
+       4,
+       3,
+       2,
+       0
+      ]
+     ],
+     [
+      [
+       "B4",
+       "B4",
+       "B4",
+       "B4",
+       "B4"
+      ],
+      [
+       0,
+       2,
+       4,
+       4,
+       3,
+       4,
+       3,
+       2,
+       3,
+       0
+      ]
+     ],
+     [
+      [
+       "B4",
+       "B4",
+       "B4",
+       "B4",
+       "B4"
+      ],
+      [
+       0,
+       2,
+       4,
+       4,
+       4,
+       2,
+       4,
+       3,
+       1,
+       1
+      ]
+     ],
+     [
+      [
+       "B4",
+       "B4",
+       "B4",
+       "B4",
+       "B4"
+      ],
+      [
+       0,
+       2,
+       4,
+       4,
+       4,
+       3,
+       3,
+       2,
+       2,
+       1
+      ]
+     ],
+     [
+      [
+       "B4",
+       "B4",
+       "B4",
+       "B4",
+       "B4"
+      ],
+      [
+       0,
+       2,
+       4,
+       4,
+       4,
+       4,
+       2,
+       1,
+       3,
+       1
+      ]
+     ],
+     [
+      [
+       "B4",
+       "B4",
+       "B4",
+       "B4",
+       "B4"
+      ],
+      [
+       0,
+       3,
+       3,
+       4,
+       2,
+       4,
+       4,
+       3,
+       2,
+       0
+      ]
+     ]
+    ]
+   },
+   "triangles": [
+    {
+     "configurations": 0,
+     "irreducible": 0,
+     "links": [
+      4,
+      4,
+      2
+     ],
+     "nodes": [
+      "B4",
+      "B4",
+      "B4"
+     ]
+    },
+    {
+     "configurations": 4338000,
+     "irreducible": 0,
+     "links": [
+      4,
+      3,
+      3
+     ],
+     "nodes": [
+      "B4",
+      "B4",
+      "B4"
+     ]
+    }
+   ],
+   "valid_splits": 63
+  },
+  "B5": {
+   "automorphisms": 2,
+   "every_gluing_colourable_up_to_copies": 4,
+   "irreducible_self_link_classes": [],
+   "pairs": [
+    {
+     "configurations": 650,
+     "irreducible": 650,
+     "links": 2,
+     "nodes": [
+      "B5",
+      "B5"
+     ]
+    },
+    {
+     "configurations": 12480,
+     "irreducible": 159,
+     "links": 3,
+     "nodes": [
+      "B5",
+      "B5"
+     ]
+    },
+    {
+     "configurations": 146520,
+     "irreducible": 0,
+     "links": 4,
+     "nodes": [
+      "B5",
+      "B5"
+     ]
+    }
+   ],
+   "surviving_patterns": {
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [
+     [
+      [
+       "B5",
+       "B5",
+       "B5",
+       "B5",
+       "B5"
+      ],
+      [
+       1,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       2,
+       2,
+       2
+      ]
+     ],
+     [
+      [
+       "B5",
+       "B5",
+       "B5",
+       "B5",
+       "B5"
+      ],
+      [
+       2,
+       2,
+       3,
+       3,
+       2,
+       3,
+       3,
+       3,
+       3,
+       1
+      ]
+     ],
+     [
+      [
+       "B5",
+       "B5",
+       "B5",
+       "B5",
+       "B5"
+      ],
+      [
+       2,
+       2,
+       3,
+       3,
+       3,
+       2,
+       3,
+       3,
+       2,
+       2
+      ]
+     ],
+     [
+      [
+       "B5",
+       "B5",
+       "B5",
+       "B5",
+       "B5"
+      ],
+      [
+       2,
+       2,
+       3,
+       3,
+       3,
+       3,
+       2,
+       2,
+       3,
+       2
+      ]
+     ],
+     [
+      [
+       "B5",
+       "B5",
+       "B5",
+       "B5",
+       "B5"
+      ],
+      [
+       2,
+       3,
+       2,
+       3,
+       2,
+       3,
+       3,
+       3,
+       2,
+       2
+      ]
+     ],
+     [
+      [
+       "B5",
+       "B5",
+       "B5",
+       "B5",
+       "B5"
+      ],
+      [
+       2,
+       3,
+       2,
+       3,
+       3,
+       2,
+       3,
+       3,
+       1,
+       3
+      ]
+     ]
+    ]
+   },
+   "triangles": [],
+   "valid_splits": 63
+  },
+  "B6": {
+   "automorphisms": 2,
+   "every_gluing_colourable_up_to_copies": 5,
+   "irreducible_self_link_classes": [],
+   "pairs": [
+    {
+     "configurations": 650,
+     "irreducible": 650,
+     "links": 2,
+     "nodes": [
+      "B6",
+      "B6"
+     ]
+    },
+    {
+     "configurations": 10980,
+     "irreducible": 12,
+     "links": 3,
+     "nodes": [
+      "B6",
+      "B6"
+     ]
+    },
+    {
+     "configurations": 146520,
+     "irreducible": 0,
+     "links": 4,
+     "nodes": [
+      "B6",
+      "B6"
+     ]
+    }
+   ],
+   "surviving_patterns": {
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [],
+    "6": [
+     [
+      [
+       "B6",
+       "B6",
+       "B6",
+       "B6",
+       "B6",
+       "B6"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       1,
+       3,
+       3,
+       3,
+       2,
+       3,
+       3,
+       1,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       "B6",
+       "B6",
+       "B6",
+       "B6",
+       "B6",
+       "B6"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       1,
+       3,
+       3,
+       3,
+       3,
+       2,
+       3,
+       1,
+       0,
+       1
+      ]
+     ],
+     [
+      [
+       "B6",
+       "B6",
+       "B6",
+       "B6",
+       "B6",
+       "B6"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       1,
+       3,
+       3,
+       3,
+       3,
+       3,
+       2,
+       0,
+       1,
+       1
+      ]
+     ],
+     [
+      [
+       "B6",
+       "B6",
+       "B6",
+       "B6",
+       "B6",
+       "B6"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       2,
+       2,
+       3,
+       3,
+       3,
+       2,
+       2,
+       1,
+       1,
+       1
+      ]
+     ],
+     [
+      [
+       "B6",
+       "B6",
+       "B6",
+       "B6",
+       "B6",
+       "B6"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       2,
+       3,
+       2,
+       3,
+       2,
+       3,
+       2,
+       1,
+       1,
+       1
+      ]
+     ],
+     [
+      [
+       "B6",
+       "B6",
+       "B6",
+       "B6",
+       "B6",
+       "B6"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       2,
+       3,
+       3,
+       2,
+       2,
+       2,
+       3,
+       1,
+       1,
+       1
+      ]
+     ]
+    ]
+   },
+   "triangles": [
+    {
+     "configurations": 381024,
+     "irreducible": 0,
+     "links": [
+      3,
+      3,
+      2
+     ],
+     "nodes": [
+      "B6",
+      "B6",
+      "B6"
+     ]
+    }
+   ],
+   "valid_splits": 64
+  },
+  "B7": {
+   "automorphisms": 4,
+   "every_gluing_colourable_up_to_copies": 5,
+   "irreducible_self_link_classes": [],
+   "pairs": [
+    {
+     "configurations": 182,
+     "irreducible": 182,
+     "links": 2,
+     "nodes": [
+      "B7",
+      "B7"
+     ]
+    },
+    {
+     "configurations": 3168,
+     "irreducible": 10,
+     "links": 3,
+     "nodes": [
+      "B7",
+      "B7"
+     ]
+    },
+    {
+     "configurations": 38304,
+     "irreducible": 0,
+     "links": 4,
+     "nodes": [
+      "B7",
+      "B7"
+     ]
+    }
+   ],
+   "surviving_patterns": {
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [],
+    "6": [
+     [
+      [
+       "B7",
+       "B7",
+       "B7",
+       "B7",
+       "B7",
+       "B7"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       1,
+       3,
+       3,
+       3,
+       2,
+       3,
+       3,
+       1,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       "B7",
+       "B7",
+       "B7",
+       "B7",
+       "B7",
+       "B7"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       1,
+       3,
+       3,
+       3,
+       3,
+       2,
+       3,
+       1,
+       0,
+       1
+      ]
+     ],
+     [
+      [
+       "B7",
+       "B7",
+       "B7",
+       "B7",
+       "B7",
+       "B7"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       1,
+       3,
+       3,
+       3,
+       3,
+       3,
+       2,
+       0,
+       1,
+       1
+      ]
+     ],
+     [
+      [
+       "B7",
+       "B7",
+       "B7",
+       "B7",
+       "B7",
+       "B7"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       2,
+       2,
+       3,
+       3,
+       3,
+       2,
+       2,
+       1,
+       1,
+       1
+      ]
+     ],
+     [
+      [
+       "B7",
+       "B7",
+       "B7",
+       "B7",
+       "B7",
+       "B7"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       2,
+       3,
+       2,
+       3,
+       2,
+       3,
+       2,
+       1,
+       1,
+       1
+      ]
+     ],
+     [
+      [
+       "B7",
+       "B7",
+       "B7",
+       "B7",
+       "B7",
+       "B7"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       2,
+       3,
+       3,
+       2,
+       2,
+       2,
+       3,
+       1,
+       1,
+       1
+      ]
+     ]
+    ]
+   },
+   "triangles": [
+    {
+     "configurations": 162288,
+     "irreducible": 0,
+     "links": [
+      3,
+      3,
+      2
+     ],
+     "nodes": [
+      "B7",
+      "B7",
+      "B7"
+     ]
+    }
+   ],
+   "valid_splits": 64
+  },
+  "B8": {
+   "automorphisms": 2,
+   "every_gluing_colourable_up_to_copies": 5,
+   "irreducible_self_link_classes": [],
+   "pairs": [
+    {
+     "configurations": 756,
+     "irreducible": 756,
+     "links": 2,
+     "nodes": [
+      "B8",
+      "B8"
+     ]
+    },
+    {
+     "configurations": 14076,
+     "irreducible": 30,
+     "links": 3,
+     "nodes": [
+      "B8",
+      "B8"
+     ]
+    },
+    {
+     "configurations": 162864,
+     "irreducible": 0,
+     "links": 4,
+     "nodes": [
+      "B8",
+      "B8"
+     ]
+    }
+   ],
+   "surviving_patterns": {
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [],
+    "6": [
+     [
+      [
+       "B8",
+       "B8",
+       "B8",
+       "B8",
+       "B8",
+       "B8"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       1,
+       3,
+       3,
+       3,
+       2,
+       3,
+       3,
+       1,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       "B8",
+       "B8",
+       "B8",
+       "B8",
+       "B8",
+       "B8"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       1,
+       3,
+       3,
+       3,
+       3,
+       2,
+       3,
+       1,
+       0,
+       1
+      ]
+     ],
+     [
+      [
+       "B8",
+       "B8",
+       "B8",
+       "B8",
+       "B8",
+       "B8"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       1,
+       3,
+       3,
+       3,
+       3,
+       3,
+       2,
+       0,
+       1,
+       1
+      ]
+     ],
+     [
+      [
+       "B8",
+       "B8",
+       "B8",
+       "B8",
+       "B8",
+       "B8"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       2,
+       2,
+       3,
+       3,
+       3,
+       2,
+       2,
+       1,
+       1,
+       1
+      ]
+     ],
+     [
+      [
+       "B8",
+       "B8",
+       "B8",
+       "B8",
+       "B8",
+       "B8"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       2,
+       3,
+       2,
+       3,
+       2,
+       3,
+       2,
+       1,
+       1,
+       1
+      ]
+     ],
+     [
+      [
+       "B8",
+       "B8",
+       "B8",
+       "B8",
+       "B8",
+       "B8"
+      ],
+      [
+       0,
+       1,
+       3,
+       3,
+       3,
+       2,
+       3,
+       3,
+       2,
+       2,
+       2,
+       3,
+       1,
+       1,
+       1
+      ]
+     ]
+    ]
+   },
+   "triangles": [
+    {
+     "configurations": 924336,
+     "irreducible": 0,
+     "links": [
+      3,
+      3,
+      2
+     ],
+     "nodes": [
+      "B8",
+      "B8",
+      "B8"
+     ]
+    }
+   ],
+   "valid_splits": 64
+  },
+  "B9": {
+   "automorphisms": 12,
+   "every_gluing_colourable_up_to_copies": 5,
+   "irreducible_self_link_classes": [],
+   "pairs": [
+    {
+     "configurations": 72,
+     "irreducible": 72,
+     "links": 2,
+     "nodes": [
+      "B9",
+      "B9"
+     ]
+    },
+    {
+     "configurations": 1026,
+     "irreducible": 0,
+     "links": 3,
+     "nodes": [
+      "B9",
+      "B9"
+     ]
+    }
+   ],
+   "surviving_patterns": {
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [],
+    "6": [
+     [
+      [
+       "B9",
+       "B9",
+       "B9",
+       "B9",
+       "B9",
+       "B9"
+      ],
+      [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ]
+     ]
+    ]
+   },
+   "triangles": [],
+   "valid_splits": 81
+  }
+ },
+ "scope": "exhaustive over the stated configurations"
+}

@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trailcore"
+version = "0.1.0"
+description = "Kőnig's edge-colouring theorem under matroidal local constraints: exchange structure, certificates and colouring algorithms"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Avin Gupta" }]
+keywords = ["matroid", "edge colouring", "base orderability", "bin packing", "combinatorics"]
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Typing :: Typed",
+]
+dependencies = ["python-sat>=1.8.dev13"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy>=1.10", "ruff>=0.6"]
+experiments = ["scipy>=1.11"]
+
+[project.scripts]
+trailcore = "trailcore.cli:main"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "check", "docs", "data", "experiments", "Makefile", "CITATION.cff", "CHANGELOG.md", "LICENSE", "README.md"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trailcore"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+strict = true
+packages = ["trailcore"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = "pysat.*"
+ignore_missing_imports = true
