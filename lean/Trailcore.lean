@@ -1,3 +1,9 @@
 import Trailcore.Rerouting
 import Trailcore.Core
 import Trailcore.Product
+import Trailcore.Map
+import Trailcore.Typed
+import Trailcore.Konig
+import Trailcore.Criteria
+import Trailcore.Slots
+import Trailcore.Necessity
