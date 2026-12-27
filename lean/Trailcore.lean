@@ -25,3 +25,11 @@ import Trailcore.Weights
 import Trailcore.Lift
 import Trailcore.Broadcast
 import Trailcore.Reductions
+import Trailcore.Sat
+import Trailcore.Masks
+import Trailcore.Blocks
+import Trailcore.Rules
+import Trailcore.SmallRank
+import Trailcore.ListBlock
+import Trailcore.Proper
+import Trailcore.Excluded

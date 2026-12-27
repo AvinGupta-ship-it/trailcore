@@ -260,87 +260,97 @@ theorem mset_lab_inj {k : ℕ} [NeZero k] {X Y : ℕ} (hX : X < 2 ^ k) (hY : Y <
   · have : 2 ^ k ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) (not_lt.1 hi)
     rw [Nat.testBit_lt_two_pow (hX.trans_le this), Nat.testBit_lt_two_pow (hY.trans_le this)]
 
-/-- Exchange of single elements between two members of a family; `T` is the characteristic number of the
-family. -/
-noncomputable def exchangeOk (k T A B : ℕ) : Bool :=
-  fold (fun a r => sel (sel (bit A a) (!bit B a) false)
-    (sel (fold (fun b s => sel (sel (bit B b) (!bit A b) false)
-      (sel (bit T ((A ^^^ (1 <<< a)) ||| (1 <<< b))) true s) s) false (List.range k)) r false) r) true (List.range k)
+/-- The elements that can replace `a` in the member `A` of the family with characteristic number `T`, together
+with `a`. -/
+noncomputable def replacements (k T A a : ℕ) : ℕ :=
+  force (A ^^^ (1 <<< a)) fun D =>
+    Masks.fold (fun b s => sel (sel (bit D b) false (bit T (D ||| (1 <<< b)))) (s ||| (1 <<< b)) s) 0 (List.range k)
+
+theorem testBit_replacements {k T A a b : ℕ} : (replacements k T A a).testBit b = true ↔
+    b < k ∧ (A ^^^ (1 <<< a)).testBit b = false ∧ T.testBit ((A ^^^ (1 <<< a)) ||| (1 <<< b)) = true := by
+  unfold replacements
+  rw [force_eq, testBit_fold (fun b => b) (fun b => sel (bit (A ^^^ (1 <<< a)) b) false (bit T ((A ^^^ (1 <<< a)) ||| (1 <<< b))))]
+  constructor
+  · rintro ⟨c, h1, h2, rfl⟩
+    rw [sel_eq, bit_eq, bit_eq] at h2
+    split_ifs at h2 with h3
+    exact ⟨List.mem_range.1 h1, by simpa using h3, h2⟩
+  · rintro ⟨h1, h2, h3⟩
+    exact ⟨b, List.mem_range.2 h1, by rw [sel_eq, bit_eq, bit_eq, h2]; exact h3, rfl⟩
 
 /-- The listed masks are the bases of a matroid. -/
 noncomputable def listOk (k : ℕ) (L : List ℕ) : Bool :=
   force (union L) fun T => sel (T.beq 0) false
-    (fold (fun A r => sel (A.blt (2 ^ k)) (fold (fun B r => sel (exchangeOk k T A B) r false) r L) false) true L)
-
-theorem exchangeOk_iff {k T A B : ℕ} (h : exchangeOk k T A B = true) {a : ℕ} (ha : a < k)
-    (hA : A.testBit a = true) (hB : B.testBit a = false) :
-    ∃ b < k, B.testBit b = true ∧ A.testBit b = false ∧ T.testBit ((A ^^^ (1 <<< a)) ||| (1 <<< b)) = true := by
-  have inner : ∀ (a : ℕ) (l : List ℕ), fold (fun b s => sel (sel (bit B b) (!bit A b) false)
-      (sel (bit T ((A ^^^ (1 <<< a)) ||| (1 <<< b))) true s) s) false l = true →
-      ∃ b ∈ l, B.testBit b = true ∧ A.testBit b = false ∧ T.testBit ((A ^^^ (1 <<< a)) ||| (1 <<< b)) = true := by
-    intro a l
-    induction l with
-    | nil => intro h; cases h
-    | cons b l ih =>
-      intro h
-      rw [Masks.fold_cons] at h
-      simp only [sel_eq, bit_eq] at h ih
-      have next : _ → ∃ b' ∈ b :: l, B.testBit b' = true ∧ A.testBit b' = false ∧
-          T.testBit ((A ^^^ (1 <<< a)) ||| (1 <<< b')) = true := fun h =>
-        have ⟨b', h3, h4⟩ := ih h
-        ⟨b', List.mem_cons_of_mem _ h3, h4⟩
-      split_ifs at h with h1 h2 h3
-      · exact ⟨b, List.mem_cons_self, h1, by simpa using h2, h3⟩
-      all_goals first | exact next h | exact absurd ‹False› not_false
-  have outer : ∀ l : List ℕ, fold (fun a r => sel (sel (bit A a) (!bit B a) false)
-      (sel (fold (fun b s => sel (sel (bit B b) (!bit A b) false)
-        (sel (bit T ((A ^^^ (1 <<< a)) ||| (1 <<< b))) true s) s) false (List.range k)) r false) r) true l = true →
-      ∀ a ∈ l, A.testBit a = true → B.testBit a = false → ∃ b ∈ List.range k, B.testBit b = true ∧
-        A.testBit b = false ∧ T.testBit ((A ^^^ (1 <<< a)) ||| (1 <<< b)) = true := by
-    intro l
-    induction l with
-    | nil => intro _ a ha; exact absurd ha List.not_mem_nil
-    | cons c l ih =>
-      intro h a ha hA hB
-      rw [Masks.fold_cons] at h
-      by_cases h1 : sel (bit A c) (!bit B c) false = true
-      · rw [sel_eq _ (sel _ _ _), ite_eq_left h1, sel_eq] at h
-        split_ifs at h with h2
-        rcases List.mem_cons.1 ha with rfl | ha
-        · exact inner _ _ h2
-        · exact ih h a ha hA hB
-      · rw [sel_eq _ (sel _ _ _), ite_eq_right h1] at h
-        rcases List.mem_cons.1 ha with rfl | ha
-        · exact absurd (by rw [sel_eq, bit_eq, bit_eq, hA, hB]; rfl) h1
-        · exact ih h a ha hA hB
-  obtain ⟨b, hb, h1⟩ := outer _ h a (List.mem_range.2 ha) hA hB
-  exact ⟨b, List.mem_range.1 hb, h1⟩
+    (Masks.fold (fun A r => sel (A.blt (2 ^ k)) (Masks.fold (fun a r => sel (bit A a) (force (replacements k T A a) fun N =>
+      Masks.fold (fun B r => sel ((N &&& B).beq 0) false r) r L) r) r (List.range k)) false) true L)
 
 theorem listOk_iff {k : ℕ} {L : List ℕ} (h : listOk k L = true) :
     L ≠ [] ∧ (∀ X ∈ L, X < 2 ^ k) ∧ Exchange k (· ∈ L) := by
   unfold listOk at h
   rw [force_eq, sel_eq] at h
   split_ifs at h with h1
-  have h2 : ∀ (l : List ℕ), fold (fun A r => sel (A.blt (2 ^ k))
-      (fold (fun B r => sel (exchangeOk k (union L) A B) r false) r L) false) true l = true →
-      ∀ A ∈ l, A < 2 ^ k ∧ ∀ B ∈ L, exchangeOk k (union L) A B = true := by
+  -- the innermost loop
+  have in1 : ∀ (N : ℕ) (r : Bool) (l : List ℕ), Masks.fold (fun B r => sel ((N &&& B).beq 0) false r) r l = true →
+      r = true ∧ ∀ B ∈ l, N &&& B ≠ 0 := by
+    intro N r l
+    induction l with
+    | nil => intro h; exact ⟨h, fun B hB => absurd hB List.not_mem_nil⟩
+    | cons B l ih =>
+      intro h
+      rw [Masks.fold_cons, sel_eq] at h
+      split_ifs at h with h2
+      obtain ⟨h3, h4⟩ := ih h
+      refine ⟨h3, fun B' hB' => ?_⟩
+      rcases List.mem_cons.1 hB' with rfl | hB'
+      · intro h5; exact h2 (by rw [h5]; rfl)
+      · exact h4 B' hB'
+  -- the loop over the elements of a basis
+  have in2 : ∀ (A : ℕ) (r : Bool) (l : List ℕ), Masks.fold (fun a r => sel (bit A a)
+      (force (replacements k (union L) A a) fun N => Masks.fold (fun B r => sel ((N &&& B).beq 0) false r) r L) r) r l = true →
+      r = true ∧ ∀ a ∈ l, A.testBit a = true → ∀ B ∈ L, replacements k (union L) A a &&& B ≠ 0 := by
+    intro A r l
+    induction l with
+    | nil => intro h; exact ⟨h, fun a ha => absurd ha List.not_mem_nil⟩
+    | cons a l ih =>
+      intro h
+      rw [Masks.fold_cons, sel_eq, force_eq, bit_eq] at h
+      split_ifs at h with h2
+      · obtain ⟨h3, h4⟩ := in1 _ _ _ h
+        obtain ⟨h5, h6⟩ := ih h3
+        refine ⟨h5, fun a' ha' => ?_⟩
+        rcases List.mem_cons.1 ha' with rfl | ha'
+        · exact fun _ => h4
+        · exact h6 a' ha'
+      · obtain ⟨h5, h6⟩ := ih h
+        refine ⟨h5, fun a' ha' => ?_⟩
+        rcases List.mem_cons.1 ha' with rfl | ha'
+        · exact fun h => absurd h h2
+        · exact h6 a' ha'
+  have in3 : ∀ (l : List ℕ), Masks.fold (fun A r => sel (A.blt (2 ^ k)) (Masks.fold (fun a r => sel (bit A a)
+      (force (replacements k (union L) A a) fun N => Masks.fold (fun B r => sel ((N &&& B).beq 0) false r) r L) r) r
+        (List.range k)) false) true l = true →
+      ∀ A ∈ l, A < 2 ^ k ∧ ∀ a < k, A.testBit a = true → ∀ B ∈ L, replacements k (union L) A a &&& B ≠ 0 := by
     intro l
     induction l with
     | nil => intro _ A hA; exact absurd hA List.not_mem_nil
     | cons A l ih =>
       intro h
       rw [Masks.fold_cons, sel_eq] at h
-      split_ifs at h with h3
-      obtain ⟨h4, h5⟩ := (fold_and _ _ _).1 h
+      split_ifs at h with h2
+      obtain ⟨h3, h4⟩ := in2 _ _ _ h
       intro A' hA'
       rcases List.mem_cons.1 hA' with rfl | hA'
-      · exact ⟨lt_of_blt h3, h5⟩
-      · exact ih h4 A' hA'
-  have h3 := h2 L h
-  refine ⟨?_, fun X hX => (h3 X hX).1, fun A B a ha hAa hBa hA hB => ?_⟩
+      · exact ⟨lt_of_blt h2, fun a ha => h4 a (List.mem_range.2 ha)⟩
+      · exact ih h3 A' hA'
+  have h2 := in3 L h
+  refine ⟨?_, fun X hX => (h2 X hX).1, fun A B a ha hAa hBa hA hB => ?_⟩
   · rintro rfl; exact h1 rfl
-  · obtain ⟨b, hb, h4, h5, h6⟩ := exchangeOk_iff ((h3 A hA).2 B hB) ha hAa hBa
-    exact ⟨b, hb, h4, h5, (testBit_union _ _).1 h6⟩
+  · obtain ⟨b, hb⟩ := Nat.exists_testBit_of_ne_zero ((h2 A hA).2 a ha hAa B hB)
+    rw [Nat.testBit_and, Bool.and_eq_true] at hb
+    obtain ⟨h3, h4, h5⟩ := testBit_replacements.1 hb.1
+    have hab : a ≠ b := by rintro rfl; rw [hBa] at hb; exact absurd hb.2 (by simp)
+    rw [Nat.testBit_xor, testBit_shiftLeft_one, decide_eq_false hab, Bool.xor_false] at h4
+    exact ⟨b, h3, hb.2, h4, (testBit_union _ _).1 h5⟩
 
 /-- The matroid on `Fin k` with the listed bases. -/
 noncomputable def listMatroid (k : ℕ) [NeZero k] (L : List ℕ) (h : listOk k L = true) : Matroid (Fin k) :=

@@ -215,6 +215,69 @@ theorem fam_comp {M : Matroid T} {Z : Finset T} (h : Labels e m S) {g : List ℕ
       exact ⟨i, hi, h2, by rw [hget i hi, h4]⟩
   rw [this]
 
+/-- The partner map of a list of pairs is an involution without fixed points. -/
+theorem partner_involution (l : List ℕ) : l.Nodup → l.length % 2 = 0 →
+    ∀ i ∈ l, partner l (partner l i) = i ∧ partner l i ≠ i := by
+  induction l using List.twoStepInduction with
+  | nil => intro _ _ i hi; exact absurd hi List.not_mem_nil
+  | singleton a => intro _ h _ _; simp at h
+  | cons_cons a b l ih _ =>
+    intro hnd hlen i hi
+    obtain ⟨h1, h2⟩ := List.nodup_cons.1 hnd
+    obtain ⟨h3, h4⟩ := List.nodup_cons.1 h2
+    have hab : a ≠ b := fun h => h1 (h ▸ List.mem_cons_self)
+    by_cases hia : i = a
+    · subst hia; simp [partner, hab.symm]
+    · by_cases hib : i = b
+      · subst hib; simp [partner, hab, hab.symm]
+      · have hil : i ∈ l := by simpa [hia, hib] using hi
+        have h5 := partner_mem l i hil
+        have h6 : partner l i ≠ a := fun h => h1 (h ▸ List.mem_cons_of_mem _ h5)
+        have h7 : partner l i ≠ b := fun h => h3 (h ▸ h5)
+        have := ih h4 (by simp only [List.length_cons] at hlen; omega) i hil
+        simpa [partner, hia, hib, h6, h7] using this
+
+/-- A list of pairs of labels whose transversals satisfy `P` gives a pairing whose transversals and their
+complements satisfy `P`. -/
+theorem exists_pairing {l : List ℕ} (hnd : l.Nodup) (hlen : l.length % 2 = 0) (hinj : Set.InjOn e {i | i ∈ l})
+    (hS : ∀ t, t ∈ S ↔ ∃ i ∈ l, e i = t) {P : Finset T → Prop}
+    (hP : ∀ X ∈ transversals l, P ((l.toFinset.filter fun i => X.testBit i = true).image e)) :
+    ∃ σ : T → T, (∀ p ∈ S, σ p ∈ S) ∧ (∀ p ∈ S, σ (σ p) = p) ∧ (∀ p ∈ S, σ p ≠ p) ∧
+      ∀ Y ⊆ S, (∀ p ∈ S, (p ∈ Y ↔ σ p ∉ Y)) → P Y ∧ P (S \ Y) := by
+  choose! u hu hu' using fun t (ht : t ∈ S) => (hS t).1 ht
+  have mem : ∀ i ∈ l, e i ∈ S := fun i hi => (hS _).2 ⟨i, hi, rfl⟩
+  have huk : ∀ i ∈ l, u (e i) = i := fun i hi => hinj (hu _ (mem i hi)) hi (hu' _ (mem i hi))
+  have hpl := partner_mem l
+  have hp2 := partner_involution l hnd hlen
+  have trans : ∀ Y ⊆ S, (∀ p ∈ S, (p ∈ Y ↔ e (partner l (u p)) ∉ Y)) → P Y := by
+    intro Y hY hYσ
+    let X : ℕ := union (l.filter fun i => decide (e i ∈ Y))
+    have hX : ∀ i, X.testBit i = true ↔ i ∈ l ∧ e i ∈ Y := fun i => by rw [testBit_union]; simp
+    have hXY : (l.toFinset.filter fun i => X.testBit i = true).image e = Y := by
+      ext t
+      simp only [mem_image, mem_filter, List.mem_toFinset, hX]
+      constructor
+      · rintro ⟨i, ⟨_, _, h1⟩, rfl⟩; exact h1
+      · intro ht; exact ⟨u t, ⟨hu t (hY ht), hu t (hY ht), by rw [hu' t (hY ht)]; exact ht⟩, hu' t (hY ht)⟩
+    rw [← hXY]
+    refine hP X (mem_transversals l X hnd hlen (fun i hi => ((hX i).1 hi).1) fun i hi => ?_)
+    have h1 := hYσ (e i) (mem i hi)
+    rw [huk i hi] at h1
+    have h2 := hX i
+    have h3 := hX (partner l i)
+    have h4 := hpl i hi
+    rw [h2, ← Bool.not_eq_true, h3]; tauto
+  refine ⟨fun t => e (partner l (u t)), fun t ht => mem _ (hpl _ (hu t ht)), fun t ht => ?_, fun t ht => ?_,
+    fun Y hY hYσ => ⟨trans Y hY hYσ, trans _ sdiff_subset fun p hp => ?_⟩⟩
+  · simp only
+    rw [huk _ (hpl _ (hu t ht)), (hp2 _ (hu t ht)).1, hu' t ht]
+  · intro h'
+    exact (hp2 _ (hu t ht)).2 (hinj (hpl _ (hu t ht)) (hu t ht) (h'.trans (hu' t ht).symm))
+  · have h1 := hYσ p hp
+    have h2 : e (partner l (u p)) ∈ S := mem _ (hpl _ (hu p hp))
+    simp only [mem_sdiff, hp, h2, true_and, not_not]
+    rw [h1, not_not]
+
 /-- If the block minor has no universally valid pairing, the family is irreducible. -/
 theorem fam_irreducible {M : Matroid T} {B B' : Finset T} (h : Labels e m (symmDiff B B'))
     (hR : ¬ ∃ σ, UniversallyValid (symmDiff B B') (splits M B B') σ) :
@@ -222,59 +285,17 @@ theorem fam_irreducible {M : Matroid T} {B B' : Finset T} (h : Labels e m (symmD
   intro l hl hm
   by_contra hc
   push Not at hc
-  apply hR
   obtain ⟨hlen, hnd, hmem⟩ := permOk_iff hl
-  -- the partner map of a list of pairs
-  have hpart : ∀ (l : List ℕ), l.Nodup → l.length % 2 = 0 → ∀ i ∈ l, partner l (partner l i) = i ∧ partner l i ≠ i := by
-    intro l
-    induction l using List.twoStepInduction with
-    | nil => intro _ _ i hi; exact absurd hi List.not_mem_nil
-    | singleton a => intro _ h _ _; simp at h
-    | cons_cons a b l ih _ =>
-      intro hnd hlen i hi
-      obtain ⟨h1, h2⟩ := List.nodup_cons.1 hnd
-      obtain ⟨h3, h4⟩ := List.nodup_cons.1 h2
-      have hab : a ≠ b := fun h => h1 (h ▸ List.mem_cons_self)
-      by_cases hia : i = a
-      · subst hia; simp [partner, hab.symm]
-      · by_cases hib : i = b
-        · subst hib; simp [partner, hab, hab.symm]
-        · have hil : i ∈ l := by simpa [hia, hib] using hi
-          have h5 := partner_mem l i hil
-          have h6 : partner l i ≠ a := fun h => h1 (h ▸ List.mem_cons_of_mem _ h5)
-          have h7 : partner l i ≠ b := fun h => h3 (h ▸ h5)
-          have := ih h4 (by simp only [List.length_cons] at hlen; omega) i hil
-          simpa [partner, hia, hib, h6, h7] using this
-  choose! u hu hu' using fun t (ht : t ∈ symmDiff B B') => h.exists_lt ht
-  have huk : ∀ i < m, u (e i) = i := fun i hi => h.inj (hu _ (h.mem hi)) hi (hu' _ (h.mem hi))
-  have hpl : ∀ i < m, partner l i < m := fun i hi => (hmem _).1 (partner_mem l i ((hmem i).2 hi))
-  have hp2 : ∀ i < m, partner l (partner l i) = i ∧ partner l i ≠ i := fun i hi =>
-    hpart l hnd (by rw [hlen]; exact hm) i ((hmem i).2 hi)
-  refine ⟨fun t => e (partner l (u t)), fun t ht => h.mem (hpl _ (hu t ht)), fun t ht => ?_, fun t ht => ?_, ?_⟩
-  · simp only
-    rw [huk _ (hpl _ (hu t ht)), (hp2 _ (hu t ht)).1, hu' t ht]
-  · intro h'
-    have h1 : e (partner l (u t)) = e (u t) := h'.trans (hu' t ht).symm
-    exact (hp2 _ (hu t ht)).2 (h.inj (hpl _ (hu t ht)) (hu t ht) h1)
-  · -- transversals are in the family, with their complements
-    have trans : ∀ Y ⊆ symmDiff B B', (∀ p ∈ symmDiff B B', (p ∈ Y ↔ e (partner l (u p)) ∉ Y)) →
-        M.IsBase ((B ∩ B' ∪ Y : Finset T) : Set T) := by
-      intro Y hY hYσ
-      obtain ⟨X, hX, rfl⟩ := h.exists_mask Y hY
-      refine hc X (mem_transversals l X hnd (by rw [hlen]; exact hm) (fun i hi => (hmem i).2 ?_) fun i hi => ?_)
-      · by_contra h1
-        rw [Nat.testBit_lt_two_pow (hX.trans_le (Nat.pow_le_pow_right (by norm_num) (not_lt.1 h1)))] at hi
-        cases hi
-      · have hi := (hmem i).1 hi
-        have h1 := hYσ (e i) (h.mem hi)
-        rw [huk i hi, h.mem_mset_apply hi, h.mem_mset_apply (hpl i hi)] at h1
-        rw [h1]; simp
-    intro Y hY hYσ
-    refine ⟨hY, trans Y hY hYσ, trans _ sdiff_subset fun p hp => ?_⟩
-    have h1 := hYσ p hp
-    have h2 : e (partner l (u p)) ∈ symmDiff B B' := h.mem (hpl _ (hu p hp))
-    simp only [mem_sdiff, hp, h2, true_and, not_not]
-    rw [h1, not_not]
+  obtain ⟨σ, h1, h2, h3, h4⟩ := exists_pairing (S := symmDiff B B') (e := e) hnd (by rw [hlen]; exact hm)
+    (fun i hi j hj h' => h.inj ((hmem i).1 hi) ((hmem j).1 hj) h')
+    (fun t => ⟨fun ht => by obtain ⟨i, hi, h'⟩ := h.exists_lt ht; exact ⟨i, (hmem i).2 hi, h'⟩,
+      by rintro ⟨i, hi, rfl⟩; exact h.mem ((hmem i).1 hi)⟩)
+    (P := fun Y => M.IsBase ((B ∩ B' ∪ Y : Finset T) : Set T)) (fun X hX => by
+      have := hc X hX
+      unfold fam mset at this
+      have e1 : l.toFinset = range m := by ext i; rw [List.mem_toFinset, hmem, mem_range]
+      rw [e1]; exact this)
+  exact hR ⟨σ, h1, h2, h3, fun Y hY hYσ => ⟨hY, h4 Y hY hYσ⟩⟩
 
 /-- The pattern lists the bases of `N` in terms of the labelling `e'`, and all other sets with the same
 number `r` of elements. -/
