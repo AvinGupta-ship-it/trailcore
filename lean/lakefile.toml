@@ -1,0 +1,13 @@
+name = "Trailcore"
+version = "0.2.0"
+description = "Formal proofs for Kőnig's edge-colouring theorem under matroidal local constraints"
+license = "MIT"
+defaultTargets = ["Trailcore"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Trailcore"

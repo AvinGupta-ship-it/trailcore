@@ -17,3 +17,6 @@ paper/*.toc
 paper/*.fls
 paper/*.fdb_latexmk
 experiments/work/
+
+# Lean build products
+lean/.lake/
