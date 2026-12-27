@@ -7,3 +7,5 @@ import Trailcore.Konig
 import Trailcore.Criteria
 import Trailcore.Slots
 import Trailcore.Necessity
+import Trailcore.Closure
+import Trailcore.Obstruction
