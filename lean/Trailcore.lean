@@ -10,3 +10,6 @@ import Trailcore.Necessity
 import Trailcore.Closure
 import Trailcore.Obstruction
 import Trailcore.Separated
+import Trailcore.Hitting
+import Trailcore.Minors
+import Trailcore.Infinite
