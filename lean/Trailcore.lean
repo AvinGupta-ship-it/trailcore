@@ -20,3 +20,6 @@ import Trailcore.Gaps
 import Trailcore.Improve
 import Trailcore.Consecutive
 import Trailcore.Polymatroid
+import Trailcore.TwoTypes
+import Trailcore.Weights
+import Trailcore.Lift
