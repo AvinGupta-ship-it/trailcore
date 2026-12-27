@@ -33,3 +33,11 @@ import Trailcore.SmallRank
 import Trailcore.ListBlock
 import Trailcore.Proper
 import Trailcore.Excluded
+import Trailcore.Reroute
+import Trailcore.Tests
+import Trailcore.XTen
+import Trailcore.Cores
+import Trailcore.BOneToFour
+import Trailcore.BFiveToNine
+import Trailcore.BTen
+import Trailcore.BEleven

@@ -9,6 +9,7 @@ the kernel of Lean checks the axioms against their descriptions and every step b
 from __future__ import annotations
 
 import argparse
+import json
 import subprocess
 import tempfile
 from collections.abc import Iterable, Iterator
@@ -239,6 +240,65 @@ def write(name: str, items: list[Item], cadical: str, tries: int = 6) -> None:
     print(name, "axioms", len(axioms), "steps", len(steps), "hints", sum(len(h) for _, h in steps), flush=True)
 
 
+# trail cores -------------------------------------------------------------------------------------------------------------------
+
+
+def key(m: int, x: int) -> int:
+    """The member of a complementary pair that contains the element 0."""
+    return x if x & 1 else (1 << m) - 1 ^ x
+
+
+def core_conditions(family: list[int], m: int) -> Iterator[Item]:
+    """Conditions (H) and (S), the latter for words with two passes, for a complement-closed subfamily of the given family.
+    The variable of a set is that of the member of its complementary pair that contains 0."""
+    r, full, inside = m // 2, (1 << m) - 1, set(family)
+    for x in family:
+        ps, qs = members(x), members(full ^ x)
+        for k in range(1, r + 1):
+            for a in combinations(ps, k):
+                for b in combinations(qs, r + 1 - k):
+                    pos = {key(m, y) for p in a for q in b if (y := x ^ 1 << p ^ 1 << q) in inside}
+                    if key(m, x) not in pos:
+                        yield (mask(pos), 1 << key(m, x)), [0, x, mask(a), mask(b)]
+        for p1, p2 in permutations(ps, 2):
+            for q1, q2 in permutations(qs, 2):
+                first, second = x ^ 1 << p1 ^ 1 << q1, x ^ 1 << p2 ^ 1 << q2
+                if first in inside and second in inside:
+                    neg = {key(m, y) for y in (x, first, second)}
+                    pos = {key(m, y) for y in (x ^ 1 << p1 ^ 1 << q2, first ^ 1 << p2 ^ 1 << q2) if y in inside}
+                    if not pos & neg:
+                        yield (mask(pos), mask(neg)), [1, x, p1, q1, p2, q2]
+
+
+def no_core(name: str) -> list[Item]:
+    """A trail core inside the valid splits of a matroid of rank five."""
+    bases = named(name)
+    splits = [x for x in bases if 1023 ^ x in bases]
+    return [*core_conditions(splits, 10), ((mask({key(10, x) for x in splits}), 0), [2])]
+
+
+def core_exchange(r: int, d: int) -> list[Item]:
+    """A trail core of r-sets that violates exchange at A = {0, ..., r-1}, B = {d, ..., d+r-1}: the element 0 of A cannot be
+    replaced by an element of B - A."""
+    m = 2 * r
+    a, b = mask(range(r)), mask(range(d, d + r))
+    items = list(core_conditions(subsets(m, r), m))
+    items += [((1 << key(m, x), 0), [3, x]) for x in (a, b)]
+    return items + [((0, 1 << key(m, a ^ 1 | 1 << q)), [4, a ^ 1 | 1 << q]) for q in range(r, r + d)]
+
+
+NAMED = Path(__file__).resolve().parent.parent.parent / "src" / "trailcore" / "data" / "named.json"
+
+
+def named(name: str) -> set[int]:
+    """Bases of a matroid of the data file of the package."""
+    entry = json.loads(NAMED.read_text(encoding="utf-8"))[name]
+    if "bases" in entry:
+        return {mask(b) for b in entry["bases"]}
+    missing = {mask(b) for b in entry.get("nonbases", entry.get("circuit_hyperplanes", []))}
+    return {x for x in subsets(entry["ground_set"], entry["rank"]) if x not in missing}
+
+
 # statements --------------------------------------------------------------------------------------------------------------------
 
 
@@ -269,16 +329,18 @@ STATEMENTS = {
     "rank2": lambda: small_rank(2),
     "rank3": lambda: small_rank(3),
     "rank4": lambda: small_rank(4),
+    **{f"core{r}_{d}": (lambda r=r, d=d: core_exchange(r, d)) for r in (3, 4, 5, 6) for d in range(2, r)},
+    **{f"nocoreB{i}": (lambda i=i: no_core(f"B{i}")) for i in range(1, 12)},
 }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cadical", default="cadical")
-    parser.add_argument("names", nargs="*", default=list(STATEMENTS))
+    parser.add_argument("names", nargs="*")
     args = parser.parse_args()
-    for name in args.names:
-        write(name, STATEMENTS[name](), args.cadical)
+    for name in args.names or STATEMENTS:
+        write(name, STATEMENTS[name](), args.cadical, 1 if name.startswith("core6") else 6)
 
 
 if __name__ == "__main__":

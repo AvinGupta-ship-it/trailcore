@@ -82,20 +82,26 @@ theorem excludedMinor_rank_le_four {T : Type} [Finite T] [DecidableEq T] {Q : Ma
     ⟨fun h => hc.1 (key (fun h => MK4_not_konigN (h 2)) h), fun h => hc.2 (key (fun h => MJ_not_konigN (h 2)) h)⟩
   exact hQ.1 (((classification (.inl hr)).out 2 3).2 h3)
 
+/-- A matroid given by a list that is not strongly base reorderable and all of whose proper block minors are
+reducible is an excluded minor. -/
+theorem excluded_sbro_of_ok {k r : ℕ} [NeZero k] {L : List ℕ} (h : listOk k L = true) (hk : k = 2 * r)
+    (hr : allB (fun X => (pop k X).beq r) L = true) (hm : minorsOk k r L = true)
+    (hN : ¬ SBRO (listMatroid k L h)) : IsExcludedMinorSBRO (listMatroid k L h) := by
+  have hr' : ∀ X ∈ L, pop k X = r := fun X hX => Nat.eq_of_beq_eq_true (allB_iff.1 hr X hX)
+  exact ⟨hN, fun N hN => sbro_of_proper (r := r) (by rw [Fintype.card_fin, hk]) (fun B hB => by
+      obtain ⟨X, hX, rfl⟩ := exists_mask' B
+      rw [card_mset_lab]; exact hr' X ((listMatroid_isBase h hX).1 hB))
+    (fun B B' hB hB' hne => proper_of_ok h hr' hm hB hB' hne) hN.isMinor hN.ne⟩
+
 /-- A matroid given by a list that fails the Kőnig property and all of whose proper block minors are
 reducible is an excluded minor for both classes. -/
 theorem excluded_of_ok {k r : ℕ} [NeZero k] {L : List ℕ} (h : listOk k L = true) (hk : k = 2 * r)
     (hr : allB (fun X => (pop k X).beq r) L = true) (hm : minorsOk k r L = true)
     (hN : ¬ KonigN (indepSys (listMatroid k L h)) 2) :
     IsExcludedMinorSBRO (listMatroid k L h) ∧ IsExcludedMinorKonig (listMatroid k L h) := by
-  have hr' : ∀ X ∈ L, pop k X = r := fun X hX => Nat.eq_of_beq_eq_true (allB_iff.1 hr X hX)
   have hN' : ¬ Konig (listMatroid k L h) := fun h => hN (h 2)
-  have proper : ∀ N, N <m listMatroid k L h → SBRO N := fun N hN =>
-    sbro_of_proper (r := r) (by rw [Fintype.card_fin, hk]) (fun B hB => by
-      obtain ⟨X, hX, rfl⟩ := exists_mask' B
-      rw [card_mset_lab]; exact hr' X ((listMatroid_isBase h hX).1 hB))
-      (fun B B' hB hB' hne => proper_of_ok h hr' hm hB hB' hne) hN.isMinor hN.ne
-  exact ⟨⟨fun h => hN' h.konig, proper⟩, hN', fun N hN => (proper N hN).konig⟩
+  have hS := excluded_sbro_of_ok h hk hr hm fun h => hN' h.konig
+  exact ⟨hS, hN', fun N hN => (hS.2 N hN).konig⟩
 
 /-- **Corollary 6.2, second part**, and Theorem 5 for `M(K₄)`: it is an excluded minor for both classes. -/
 theorem MK4_excluded : IsExcludedMinorSBRO MK4 ∧ IsExcludedMinorKonig MK4 :=
