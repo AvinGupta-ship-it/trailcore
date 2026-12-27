@@ -1,0 +1,14 @@
+{
+ "2 types, entries at most 5": {
+  "polymatroid": 50,
+  "refuted": 437,
+  "systems": 487,
+  "unresolved": []
+ },
+ "3 types, entries at most 2": {
+  "polymatroid": 30,
+  "refuted": 182,
+  "systems": 212,
+  "unresolved": []
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "koenig": 12,
+ "not_koenig": 133,
+ "profiles": 145,
+ "refuted_by_sat": {
+  "2": 133,
+  "3": 121
+ }
+}

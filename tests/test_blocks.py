@@ -1,4 +1,4 @@
-from itertools import combinations
+from itertools import combinations, permutations
 
 import pytest
 
@@ -14,7 +14,7 @@ from trailcore import (
     reducing_pairing,
     valid_splits,
 )
-from trailcore.bits import members, transversals
+from trailcore.bits import mask, members, subsets_of_size, transversals
 from trailcore.blocks import contract_link, cube_pairing
 from trailcore.catalogue import matroids
 from trailcore.named import CRITICAL, FAILURES
@@ -90,3 +90,26 @@ def test_contract_link():
     cube = frozenset(transversals(((0, 1), (2, 3), (4, 5))))
     assert cube_pairing(contract_link(cube, 6, 1, 2), 4) is not None
     assert members(min(contract_link(cube, 6, 0, 1))) == [0, 2]
+
+
+def test_b11_is_the_k5_matroid():
+    edges = list(combinations(range(5), 2))
+    index = {e: i for i, e in enumerate(edges)}
+    stars = [mask(i for i, e in enumerate(edges) if v in e) for v in range(5)]
+
+    def cycle(p):
+        return mask(index[min(p[i], p[(i + 1) % 5]), max(p[i], p[(i + 1) % 5])] for i in range(5))
+
+    def even(p):
+        return sum(p[i] > p[j] for i, j in combinations(range(5), 2)) % 2 == 0
+
+    orbit = {cycle(p) for p in permutations(range(5)) if even(p)}
+    cycles = {cycle(p) for p in permutations(range(5))}
+    assert len(orbit) == 6 and len(cycles) == 12 and all((1023 ^ x in cycles) and (1023 ^ x not in orbit) for x in orbit)
+    free = [x for x in subsets_of_size(10, 5) if not any(x & s == s for s in stars)]
+    bonds = Matroid.graphic(edges).dual()
+    assert set(free) == {x for x in subsets_of_size(10, 5) if bonds.is_independent(x)}
+    m = Matroid(10, [x for x in free if x not in orbit])
+    assert m.is_isomorphic(named("B11"))
+    expected = {x for x in free if 1023 ^ x in set(free) and x not in cycles}
+    assert valid_splits(m) == expected and len(expected) == 180

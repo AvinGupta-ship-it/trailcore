@@ -1,13 +1,13 @@
 """E06.  Rank-5 blocks on ten elements without M(K4) and J minors that have a universally invalid pairing.
 
 Up to isomorphism the pairing is {0,1}, {2,3}, {4,5}, {6,7}, {8,9}.  A matroid is encoded by one variable for each 5-subset with
-basis exchange; for each of the 16 complementary pairs of transversals at least one is not a basis; some 5-subset and its complement
-are bases; and no minor (two elements contracted or, for M(K4), one more deleted) equals a labelled copy of M(K4) or J.  Every
-solution is excluded together with its images under the 3840 symmetries of the pairing.  If the formula becomes unsatisfiable
-the list of isomorphism classes is complete.
+basis exchange; for each of the 16 complementary pairs of transversals at least one is not a basis; some 5-subset and its
+complement are bases; and no minor (two elements contracted and two deleted, or one contracted and one deleted) equals a
+labelled copy of M(K4) or J.  The classes F1-F4 and all solutions found are excluded together with their images under the 3840
+symmetries of the pairing.  If the formula becomes unsatisfiable, the list of isomorphism classes is complete.
 
-Such a matroid that is connected is an excluded minor for the Koenig property: it fails by Theorem 5, and its proper block minors
-have rank at most four and no minor M(K4) or J, so they are reducible by Theorem 6.
+Such a matroid that is connected is an excluded minor for the Koenig property: it fails by Theorem 5, and its proper block
+minors have rank at most four and no minor M(K4) or J, so they are reducible by Theorem 6.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import time
 from itertools import combinations, permutations, product
 
 from common import save
-from pysat.solvers import Cadical153
+from pysat.solvers import Solver
 
 from trailcore import Matroid, named
 from trailcore.bits import Pairing, mask, members, pairings, transversals
@@ -80,6 +80,7 @@ def invalid_pairings(m: Matroid) -> list[Pairing]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seconds", type=float, default=600)
+    parser.add_argument("--solver", default="cadical153", help="solver name known to python-sat")
     args = parser.parse_args()
     start = time.time()
     clauses = base_formula()
@@ -101,7 +102,7 @@ def main() -> None:
     found: dict[bytes, Matroid] = {}
     solutions, complete = 0, False
 
-    def exclude(solver: Cadical153, m: Matroid) -> None:
+    def exclude(solver: Solver, m: Matroid) -> None:
         images = set()
         for p in group:
             image = {sum(1 << p[e] for e in members(x)) for x in m.bases}
@@ -109,7 +110,7 @@ def main() -> None:
         for clause in images:
             solver.add_clause(list(clause))
 
-    with Cadical153(bootstrap_with=clauses) as solver:
+    with Solver(name=args.solver, bootstrap_with=clauses) as solver:
         for i in range(1, 5):  # the classes known before, for every invalid pairing moved to the standard position
             m = named(f"F{i}")
             found[m.canonical_form()] = m
@@ -152,7 +153,17 @@ def main() -> None:
         "base-orderable:",
         sum(r["base_orderable"] for r in rows),
     )
-    save("rank5_failures", {"complete": complete, "solutions": solutions, "classes": rows, "scope": __doc__.split("\n\n")[1]})
+    save(
+        f"rank5_failures_{args.solver}",
+        {
+            "solver": args.solver,
+            "seconds": round(time.time() - start),
+            "complete": complete,
+            "solutions": solutions,
+            "classes": rows,
+            "scope": __doc__.split("\n\n")[1],
+        },
+    )
 
 
 if __name__ == "__main__":

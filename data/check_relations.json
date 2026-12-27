@@ -1,0 +1,12 @@
+{
+ "classes": 1,
+ "splits": 5,
+ "two_copies_without_colouring": [
+  0,
+  4,
+  5,
+  3,
+  2,
+  1
+ ]
+}

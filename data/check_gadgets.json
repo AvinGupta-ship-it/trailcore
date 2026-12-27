@@ -1,0 +1,70 @@
+{
+ "J": {
+  "affine": false,
+  "bijunctive": false,
+  "bit_gadget": {
+   "colourings": [
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     1
+    ]
+   ],
+   "free": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "links": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     6
+    ]
+   ]
+  }
+ },
+ "M(K4)": {
+  "affine": false,
+  "bijunctive": false,
+  "bit_gadget": {
+   "colourings": [
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     1
+    ]
+   ],
+   "free": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "links": [
+    [
+     0,
+     5
+    ]
+   ]
+  }
+ }
+}
