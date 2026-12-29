@@ -232,6 +232,7 @@ For $W\subset(0,1]$ consider bipartite multigraphs with edge weights in $W$. Let
 2. For some $n\ge2$, $\chi'_w(G)\le n$ for every such $G$ with $\mathrm{bp}(G)\le n$.
 3. There is an integer $k\ge1$ such that $W\subset(\frac1{k+1},\frac1k]$, or $k\geq 2$, $W\subset(\frac1{k+1},\frac1{k-1}]$ and
 $$(k-1)\,\sup\bigl(W\cap(\tfrac1k,1]\bigr)+\sup\bigl(W\cap(\tfrac1{k+1},\tfrac1k]\bigr)\le1.$$
+Here $\sup\emptyset=0$.
 
 *Proof.* (3)⇒(1). Call weights above $1/k$ heavy. If (3) holds, a multiset of weights fits in a bin if and only if it has at most $k$ members and at most $k-1$ heavy ones: $k+1$ members weigh more than 1, $k$ heavy members weigh more than 1, and $k$ members of which at most $k-1$ are heavy weigh at most the left side of the inequality; in the first case of (3) nothing is heavy. Let $\mathrm{bp}(G)\le n$. Each vertex has at most $kn$ edges and at most $(k-1)n$ heavy ones. Partition its edges into $k$ groups of size at most $n$ with all heavy edges in the first $k-1$ groups and split the vertex accordingly. The new graph has maximum degree at most $n$, and by Kőnig's theorem it has a proper $n$-edge-colouring. Each colour has at most $k$ edges at an original vertex, at most $k-1$ of them heavy.
 

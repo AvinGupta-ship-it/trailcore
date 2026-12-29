@@ -7,7 +7,7 @@
 \hypersetup{pdftitle={Which matroids satisfy K\H{o}nig's edge-colouring theorem?},pdfauthor={Avin Gupta},pdfkeywords={matroid, edge colouring, matroid intersection, base orderability, augmenting trail}}
 \usepackage[capitalise,noabbrev]{cleveref}
 \usetikzlibrary{arrows.meta,calc}
-\setlist[enumerate]{label=(\alph*),leftmargin=2em}
+\setlist[enumerate]{label=\textup{(\alph*)},leftmargin=2em}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -33,17 +33,17 @@
 
 \title[Matroids satisfying K\H{o}nig's edge-colouring theorem]{Which matroids satisfy K\H{o}nig's edge-colouring theorem?}
 \author{Avin Gupta}
-\renewcommand{\urladdrname}{\itshape ORCID iD}
-\urladdr{\href{https://orcid.org/0009-0009-4133-2275}{0009-0009-4133-2275}}
+\thanks{ORCID iD: \href{https://orcid.org/0009-0009-4133-2275}{0009-0009-4133-2275}.}
 \date{}
 \subjclass[2020]{Primary 05B35; Secondary 05C15, 05C70, 68Q17}
 \keywords{matroid, edge colouring, matroid intersection, base orderability, augmenting trail}
 
+\raggedbottom
 \begin{document}
 \begin{abstract}
 Let the edges of a bipartite multigraph carry elements of a matroid $M$ as types, and call a colouring proper if at every vertex the edges of each colour have distinct types that form an independent set. The number of colours is at least the largest number of independent sets needed at a single vertex. We say that $M$ has the K\H{o}nig property if this local bound is always attained. For matroids of rank one this is K\H{o}nig's theorem, and results of Davies and McDiarmid and of B\'erczi and Schwarcz give the property for strongly base orderable and strongly base reorderable matroids.
 
-We study the converse. Two colours decide the property, and a set system with the property is a matroid. We prove a dichotomy: for a fixed matroid $M$ the problem whether two colours suffice for a graph that satisfies the local condition is trivial if $M$ has the K\H{o}nig property, and NP-complete otherwise. We give a sufficient condition for the property in terms of augmenting trails that may be rerouted at the vertices they visit repeatedly. It contains the known cases and applies whenever every block minor of $M$ dominates an identically self-dual matroid. For matroids of rank or corank at most four, with at most nine elements, binary, or ternary, the property is equivalent to strong base reorderability and to the absence of $M(K_4)$ and one ternary matroid on eight elements as minors. In rank five it separates from strong base reorderability; one example is a base-orderable matroid obtained from the bond matroid of $K_5$, to which neither known sufficient condition nor domination by a self-dual matroid applies. We also show that strongly base reorderable matroids have infinitely many excluded minors, which answers a question of B\'erczi and Schwarcz, and we determine the rank-five excluded minors for the K\H{o}nig property that are visible at a single vertex. For matroids of rank at most five the property is decided except in the presence of one of $19$ listed minors. The proofs have been verified in Lean, apart from facts quoted from the literature and the completeness of one computer-generated list in rank five.
+We study the converse. Two colours decide the property, and a set system with the property is a matroid. We prove a dichotomy: for a fixed matroid $M$ the problem whether two colours suffice for a graph that satisfies the local condition is trivial if $M$ has the K\H{o}nig property, and NP-complete otherwise. We give a sufficient condition for the property in terms of augmenting trails that may be rerouted at the vertices they visit repeatedly. It contains the known cases. It also applies whenever every minor of $M$ whose ground set is a disjoint union of two bases lies above an identically self-dual matroid in the weak order. For matroids of rank or corank at most four, with at most nine elements, binary, or ternary, the property is equivalent to strong base reorderability and to the absence of $M(K_4)$ and one ternary matroid on eight elements as minors. In rank five it separates from strong base reorderability; one example is a base-orderable matroid obtained from the bond matroid of $K_5$, to which neither of the two known conditions applies and which lies above no identically self-dual matroid. We also show that strongly base reorderable matroids have infinitely many excluded minors, which answers a question of B\'erczi and Schwarcz, and we determine the rank-five excluded minors for the K\H{o}nig property that are visible at a single vertex. For matroids of rank at most five the property is decided except in the presence of one of $19$ listed minors. The proofs have been verified in Lean, apart from facts quoted from the literature and the completeness of one computer-generated list in rank five.
 \end{abstract}
 \maketitle
 
@@ -57,7 +57,7 @@ Let $T$ be a finite set and $\I$ a nonempty down-closed family of subsets of $T$
 $\I$ has property $K_n$ if every $\I$-typed graph with $\cov(G)\le n$ has a proper colouring with $n$ colours, and the \emph{K\H{o}nig property} if it has $K_n$ for all $n$. A matroid has the property if the family of its independent sets has it, after deletion of loops.
 \end{definition}
 
-If $\I$ consists of the empty set and the singletons, this is K\H{o}nig's theorem. Davies and McDiarmid \cite{DaviesMcDiarmid} proved that if two strongly base orderable matroids on the same ground set can each be covered by $n$ independent sets, then $n$ common independent sets suffice. B\'erczi and Schwarcz \cite{BercziSchwarcz} weakened the assumption to \emph{strong base reorderability} (SBRO). Applied to a direct sum of copies of $M$ and a partition-type matroid, these theorems show that SBRO matroids have the K\H{o}nig property. In general one more colour than the local bound is conjectured to suffice for two matroids, see \cite{AharoniBerger}; for two matroids that are covered by two independent sets each this is known \cite{AharoniBergerZiv}. Deciding whether two common independent sets suffice is hard for matroids given by oracles \cite{BercziSchwarczComplexity}, and also for a graphic matroid together with a partition matroid with classes of size two \cite{BercziCsajiKiraly,HoerschKaiserKriesell}.
+If $\I$ consists of the empty set and the singletons, this is K\H{o}nig's theorem. Davies and McDiarmid \cite{DaviesMcDiarmid} proved that if two strongly base orderable matroids on the same ground set can each be covered by $n$ independent sets, then $n$ common independent sets suffice. B\'erczi and Schwarcz \cite{BercziSchwarcz} weakened the assumption to \emph{strong base reorderability} (SBRO). Applied to a direct sum of copies of $M$ and a partition-type matroid, these theorems show that SBRO matroids have the K\H{o}nig property. In general one more colour than the local bound is conjectured to suffice for two matroids, see \cite{AharoniBerger}; for two matroids that are covered by two independent sets each this is known \cite{AharoniBergerZiv}. Kotlar and Ziv \cite{KotlarZiv} gave sufficient conditions of a different kind, in which no element is spanned by more than $n$ disjoint sets; see also \cite{TakazawaYokoi}. Deciding whether two common independent sets suffice is hard for matroids given by oracles \cite{BercziSchwarczComplexity}, and also for a graphic matroid together with a partition matroid with classes of size two \cite{BercziCsajiKiraly,HoerschKaiserKriesell}.
 
 The term is used here for the relation between a local and a global number of colours. It is not related to the ``K\H{o}nig systems'' of Woodall \cite{Woodall}, set systems in which the largest number of disjoint members equals the smallest number of elements that meet all members.
 
@@ -70,19 +70,19 @@ We show first that the property has a finite character in the number of colours 
 {\rm (a)} Property $K_2$ implies $K_n$ for all $n$. {\rm (b)} If a set system $\I$ has $K_2$, then $\I$ is the family of independent sets of a matroid. {\rm (c)} The K\H{o}nig property of matroids is closed under minors, duality and direct sums.
 \end{theorem}
 
-For every single $n\ge2$, property $K_n$ already implies that $\I$ is a matroid; this and a version for integer vectors are proved in \cite{companion}. With two colours, all information at a vertex is contained in the \emph{block minors} of $M$. A \emph{block} is a matroid $N$ whose ground set is the disjoint union of two bases, and its \emph{valid splits} are the bases whose complement is a basis. For bases $B,B'$ of $M$ the block minor given by $B,B'$ is $(M/(B\cap B'))|(B\triangle B')$. The next result reduces the K\H{o}nig property to a condition on each block minor. \emph{Rerouting systems} are defined in \cref{sec:trails}; whether a family of sets contains one can be decided by a simple deletion procedure. An \emph{identically self-dual} matroid is one whose bases are closed under complement.
+For every single $n\ge2$, property $K_n$ already implies that $\I$ is a matroid; this and a version for integer vectors are proved in \cite{companion}. With two colours, all information at a vertex is contained in the \emph{block minors} of $M$. A \emph{block} is a matroid $N$ whose ground set is the disjoint union of two bases, and its \emph{valid splits} are the bases whose complement is a basis. For bases $B,B'$ of $M$ the block minor given by $B,B'$ is $(M/(B\cap B'))|(B\triangle B')$. The next result gives a sufficient condition that can be tested on each block minor separately. \emph{Rerouting systems} are defined in \cref{sec:trails}; whether a family of sets contains one can be decided by a simple deletion procedure. An \emph{identically self-dual} matroid is one whose bases are closed under complement. A matroid $N'$ is \emph{below} a matroid $N$ of the same rank on the same ground set if every basis of $N'$ is a basis of $N$.
 
 \begin{theorem}\label{thm:main}
-If the valid splits of every block minor of $M$ contain a rerouting system, then $M$ has the K\H{o}nig property. In particular this holds if for every block minor $N$ there is an identically self-dual matroid $N'$ on the same ground set all of whose bases are bases of $N$.
+If the valid splits of every block minor of $M$ contain a rerouting system, then $M$ has the K\H{o}nig property. In particular this holds if for every block minor $N$ there is an identically self-dual matroid below $N$.
 \end{theorem}
 
-SBRO is the case in which $N'$ can always be chosen as a direct sum of two-element circuits. The converse of \cref{thm:main} is open. For many matroids the three conditions coincide.
+SBRO is the case in which the matroid below $N$ can always be chosen as a direct sum of two-element circuits. The converse of the first statement of \cref{thm:main} is open. For many matroids SBRO is also necessary.
 
 \begin{theorem}\label{thm:class}
 Let $M$ be a matroid of rank at most four, or of corank at most four, or with at most nine elements, or binary, or ternary. The following are equivalent: $M$ has the K\H{o}nig property; $M$ is strongly base reorderable; $M$ has no minor isomorphic to $M(K_4)$ or $J$.
 \end{theorem}
 
-Here $J$ is a ternary self-dual matroid of rank four \cite{OxleyMK4}. In rank five the conditions separate, in two steps.
+Here $J$ is a ternary self-dual matroid of rank four on eight elements \cite{OxleyMK4}, see \cref{prop:mk4}. In rank five the K\H{o}nig property and SBRO separate, in two steps.
 
 \begin{theorem}\label{thm:sep}
 {\rm (a)} The matroid $X_{10}$ of \cite[Remark~9]{BercziSchwarcz} has the K\H{o}nig property and is not strongly base reorderable. No matroid with fewer elements has this combination.
@@ -96,7 +96,7 @@ For every $d$ there is an excluded minor of rank at least $d$ for the class of s
 This answers the second part of \cite[Question~2]{BercziSchwarcz}. Obstructions to the K\H{o}nig property arise from a block $N$ and a perfect matching of its ground set such that no valid split separates all pairs. We call such a matching a \emph{universally invalid pairing}. It gives an uncolourable graph with a single central vertex.
 
 \begin{theorem}\label{thm:rank5}
-Up to isomorphism there are exactly four connected blocks of rank five without $M(K_4)$ and $J$ minors that have a universally invalid pairing. They are excluded minors for the K\H{o}nig property, and none of them is base-orderable.
+Up to isomorphism there are exactly four blocks of rank five without $M(K_4)$ and $J$ minors that have a universally invalid pairing. They are connected, they are excluded minors for the K\H{o}nig property, and none of them is base-orderable.
 \end{theorem}
 
 With the help of a computer we also list all blocks of rank five without $M(K_4)$ and $J$ minors to which the second statement of \cref{thm:main} does not apply (\cref{comp:list}). It follows that a matroid of rank at most five has the K\H{o}nig property if it has no minor among $M(K_4)$, $J$, the four matroids of \cref{thm:rank5} and $19$ further matroids, for which the question is open (\cref{cor:rank5}).
@@ -187,43 +187,48 @@ We use induction on the number of links. Without links any choice of members wor
 
 \emph{Building a trail.} The trail starts at the port $a$. Whenever it enters a node $w$ at a red port $p$, let $s_w$ be the word formed by its earlier passes at $w$. This word is extendable, initially because it is empty, and we show below that $p$ does not occur in it. Leave $w$ at a blue port $q$ outside $s_w$ for which $s_w(p,q)$ is extendable. If $q$ is unlinked, stop. Otherwise continue at the partner of $q$, which is red because the link is properly coloured. Each blue port is left at most once, so each partner is entered at most once, and $a$ is not entered again because it is unlinked at present. Hence no red port is entered twice, and since there are finitely many ports the trail stops at an unlinked blue port $g$. The port $b$ is red and unlinked, so it is not on the trail.
 
-\emph{Rerouting.} At each node the word $s_w$ of all passes is tame. As long as $X_w\cdot s_w\notin\C_w$ for some $w$, take a tame shortcut \eqref{eq:shortcut} of $s_w$ and change the trail as follows. On its first arrival at $w$, at $p_1$, it leaves by $q_{i_1}$ and follows the old trail from there up to its next arrival at $w$, at $p_{i_1+1}$. Then it leaves by $q_{i_2}$, and so on. Finally it leaves by $q_m$ and follows the old trail to $g$. The result is a trail from $a$ to $g$ with fewer passes at $w$. At every other node its word arises from the previous one by deleting pairs, so it is still tame. The total number of passes decreases, and the process ends with $X_w\cdot s_w\in\C_w$ for all $w$.
+\emph{Rerouting.} At each node the word $s_w$ of all passes is tame. As long as $X_w\cdot s_w\notin\C_w$ for some $w$, take a tame shortcut \eqref{eq:shortcut} of $s_w$ and change the trail as follows. On its first arrival at $w$, at $p_1$, it leaves by $q_{i_1}$ and follows the old trail from there up to its next arrival at $w$, at $p_{i_1+1}$. Then it leaves by $q_{i_2}$, and so on. Finally it leaves by $q_m$ and follows the old trail to $g$; see \cref{fig:trail}. The result is a trail from $a$ to $g$ with fewer passes at $w$. At every other node its word arises from the previous one by deleting pairs, so it is still tame. The total number of passes decreases, and the process ends with $X_w\cdot s_w\in\C_w$ for all $w$.
 
 \emph{Exchange.} Exchange the colours of all ports on the trail. The red set at $w$ becomes $X_w\cdot s_w\in\C_w$, and linked ports on the trail change together. Now $a$ is blue and $b$ is red, so the link $(a,b)$ is properly coloured too.
 \end{proof}
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[>=Stealth, scale=0.92, every node/.style={font=\small}]
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small},
+    red port/.style={circle,draw=red!70!black,fill=red!70!black,inner sep=0pt,minimum size=4.6pt},
+    blue port/.style={circle,draw=blue!70!black,fill=white,line width=0.9pt,inner sep=0pt,minimum size=4.6pt}]
+  \newcommand{\trailnode}{%
+    \draw (0,0) circle (1.2);
+    \node[red port] (p1) at (155:1.2) {}; \node[red port] (p2) at (210:1.2) {};
+    \node[blue port] (q1) at (80:1.2) {}; \node[blue port] (q2) at (-25:1.2) {};
+    \node at (-1.40,0.24) {$p_1$}; \node at (-1.20,-0.98) {$p_2$};
+    \node at (0.58,1.38) {$q_1$}; \node at (1.43,-0.24) {$q_2$};
+    \node (a) at (-2.55,0.95) {$a$}; \node (g) at (2.6,-0.95) {$g$};}
   \begin{scope}
-    \draw[thick] (0,0) circle (1.15);
-    \node at (0,0) {$w$};
-    \foreach \ang/\lab/\c in {150/$p_1$/red!75!black, 210/$p_2$/red!75!black, 90/$q_1$/blue!70!black, -30/$q_2$/blue!70!black}
-      {\fill[\c] (\ang:1.15) circle (2.2pt); \node at (\ang:0.78) {\lab};}
-    \draw[->,thick] (-2.6,0.95) node[left]{$a$} -- (150:1.2);
-    \draw[->,thick] (90:1.2) .. controls (0.6,2.6) and (-3.6,2.6) .. (-3.1,0.2) .. controls (-2.9,-0.9) and (-2.0,-1.0) .. (210:1.2);
-    \draw[->,thick] (-30:1.2) -- (2.6,-0.95) node[right]{$g$};
-    \draw[dashed] (150:1.05) .. controls (-0.4,0.75) .. (90:1.05);
-    \draw[dashed] (210:1.05) .. controls (0,-0.75) .. (-30:1.05);
-    \node at (0,-1.7) {word $(p_1,q_1)(p_2,q_2)$};
+    \trailnode
+    \draw[->,thick] (a) -- (p1);
+    \draw[->,thick] (q1) .. controls +(80:1.45) and +(90:1.75) .. (-3.05,0.55) .. controls +(-90:1.15) and +(195:1.05) .. (p2);
+    \draw[->,thick] (q2) -- (g);
+    \draw[thick,dashed] (p1) to[bend right=22] (q1);
+    \draw[thick,dashed] (p2) to[bend right=14] (q2);
+    \node at (0.62,0.1) {$w$};
+    \node at (0,-1.85) {word $(p_1,q_1)(p_2,q_2)$};
   \end{scope}
-  \begin{scope}[xshift=7.6cm]
-    \draw[thick] (0,0) circle (1.15);
-    \node at (0,-0.35) {$w$};
-    \foreach \ang/\lab/\c in {150/$p_1$/red!75!black, 210/$p_2$/red!75!black, 90/$q_1$/blue!70!black, -30/$q_2$/blue!70!black}
-      {\fill[\c] (\ang:1.15) circle (2.2pt); \node at (\ang:0.78) {\lab};}
-    \draw[->,thick] (-2.6,0.95) node[left]{$a$} -- (150:1.2);
-    \draw[->,thick] (-30:1.2) -- (2.6,-0.95) node[right]{$g$};
-    \draw[dashed] (150:1.05) .. controls (0.1,0.35) .. (-30:1.05);
-    \draw[gray,densely dotted] (90:1.2) .. controls (0.6,2.6) and (-3.6,2.6) .. (-3.1,0.2) .. controls (-2.9,-0.9) and (-2.0,-1.0) .. (210:1.2);
-    \node at (0,-1.7) {shortcut $(p_1,q_2)$};
+  \begin{scope}[xshift=7.3cm]
+    \trailnode
+    \draw[->,thick] (a) -- (p1);
+    \draw[black!55,thick,dotted] (q1) .. controls +(80:1.45) and +(90:1.75) .. (-3.05,0.55) .. controls +(-90:1.15) and +(195:1.05) .. (p2);
+    \draw[->,thick] (q2) -- (g);
+    \draw[thick,dashed] (p1) to[bend left=10] (q2);
+    \node at (0.35,0.55) {$w$};
+    \node at (0,-1.85) {shortcut $(p_1,q_2)$};
   \end{scope}
 \end{tikzpicture}
-\caption{A trail that passes a node twice, and its shortcut. The dotted closed piece is dropped.}
+\caption{Rerouting at a node $w$ with red ports $p_1,p_2$ and blue ports $q_1,q_2$. Left: the trail from $a$ to $g$ passes $w$ twice, from $p_1$ to $q_1$ and from $p_2$ to $q_2$. Right: with the shortcut it passes $w$ once, and the dotted piece is dropped. Dashed lines mark the passes.}
 \label{fig:trail}
 \end{figure}
 
-The proof is an algorithm: with bounded port sets, a gluing with $\ell$ links is coloured in time $O(\ell^2)$ once the systems are known, since each of the at most $\ell$ trails has $O(\ell)$ passes, and each rerouting is found in constant time and removes at least one pass.
+The proof is an algorithm: a gluing with $\ell$ links and port sets of bounded size, in which every node has a linked port, is coloured in time $O(\ell^2)$ once the systems are known, since each of the at most $\ell$ trails has $O(\ell)$ passes, and each rerouting is found in constant time and removes at least one pass.
 
 \begin{proposition}\label{prop:largest}
 The union of two rerouting systems on $T$ is a rerouting system. Every family of $r$-subsets that contains a rerouting system therefore contains a largest one. It is obtained from the set of all members whose complement is a member by repeatedly deleting, with their complements, the members at which the empty word is not extendable.
@@ -246,17 +251,17 @@ For $X\in\C$, $p\in X$ and $q\in T\setminus X$ write $p\to_Xq$ if $X-p+q\in\C$. 
 \begin{proof}
 (a) All words with $p_i\to_Xq_i$ for every $i$ are tame. This follows by induction on the length: deletions are of the same kind, and if $X\cdot s\notin\C$, then by (S) there are $i<j$ with $p_i\to_Xq_j$, and $(p_1,q_1)\cdots(p_{i-1},q_{i-1})(p_i,q_j)(p_{j+1},q_{j+1})\cdots(p_m,q_m)$ is a shortcut of the same kind. By (H) and Hall's theorem there is a bijection $\varphi\colon X\to T\setminus X$ with $p\to_X\varphi(p)$ for all $p$. By downward induction, all words whose pairs have the form $(p,\varphi(p))$ are extendable, in particular the empty word.
 
-(b) Let $X$ be a basis and $Y$ its complement, also a basis. Then $p\to_Xq$ if and only if $X-p+q$ is a basis. For (H), let $I\subseteq X$ and let $Q$ be the set of all $q$ with $p\to_Xq$ for some $p\in I$. The fundamental circuit of an element $q\in Y\setminus Q$ avoids $I$, so $q\in\cl(X\setminus I)$. As $Y$ is independent, $|Y|-|Q|\le|X|-|I|$, which gives $|Q|\ge|I|$. For (S), suppose that $X\cdot s$ contains a circuit $C$, and let $i$ be the least index with $q_i\in C$. For $j>i$ with $q_j\in C$, $p_i\not\to_Xq_j$ gives $q_j\in\cl(X-p_i)$. The other elements of $C-q_i$ lie in $X-p_i$ as well. So $q_i\in\cl(C-q_i)\subseteq\cl(X-p_i)$, which contradicts $p_i\to_Xq_i$.
+(b) Let $X$ be a basis and $Y$ its complement, also a basis. Then $p\to_Xq$ if and only if $X-p+q$ is a basis. For (H), let $I\subseteq X$ and let $Q$ be the set of all $q$ with $p\to_Xq$ for some $p\in I$. The fundamental circuit of an element $q\in Y\setminus Q$ avoids $I$, so $q\in\cl(X\setminus I)$. As $Y$ is independent, $|Y|-|Q|\le|X|-|I|$, which gives $|Q|\ge|I|$. For (S), suppose that $X\cdot s$ contains a circuit $C$, and let $i$ be the least index with $q_i\in C$. For $j>i$ with $q_j\in C$, $p_i\not\to_Xq_j$ gives $q_j\in\cl(X-p_i)$. All other elements of $C-q_i$ lie in $X-p_i$. So $q_i\in\cl(C-q_i)\subseteq\cl(X-p_i)$, which contradicts $p_i\to_Xq_i$.
 \end{proof}
 
-Part (b) of the proposition uses only standard facts about exchange graphs, compare \cite[Section~39.8]{Schrijver}. Augmenting trails that respect the order of passes occur in a similar form in algorithms for edge constraint satisfaction problems over even delta-matroids \cite{EdgeCSP}. Blocks and valid splits are called block matroids and base-cobases in \cite{BaseCobase}, where weak maps from a block matroid to identically self-dual matroids are studied.
+Part (b) of the proposition uses only standard facts about exchange graphs, compare \cite[Section~39.9]{Schrijver}. Augmenting trails that respect the order of passes occur in a similar form in algorithms for edge constraint satisfaction problems over even delta-matroids \cite{EdgeCSP}. Blocks and valid splits are called block matroids and base-cobases in \cite{BaseCobase}, where weak maps from a block matroid to identically self-dual matroids are studied.
 
 \begin{proof}[Proof of \cref{thm:main}]
 Let $\cov(G)\le2$. The relation of a two-port node is a trail core. By \cref{lem:translate}(a) and \cref{thm:trail}, $G$ has a proper $2$-colouring, and \cref{thm:basic}(a) gives the K\H{o}nig property. If $N'$ is identically self-dual with $\B(N')\subseteq\B(N)$, then $\B(N')\subseteq\R_N$, and \cref{prop:cores} applies.
 \end{proof}
 
 \begin{remark}
-For identically self-dual matroids the second statement of \cref{thm:main} also follows from the matroid intersection theorem. Let a gluing be given in which all ports are linked and the relation of each node consists of the bases of an identically self-dual matroid. Let $N'$ be the direct sum of these matroids, $T$ the set of all ports, and $P$ the partition matroid whose classes are the links. Since $N'$ is its own dual, $r(A)=|A|-r(T)+r(T\setminus A)\ge|A|-r(A)$, hence $r(A)\ge|A|/2$, and the same holds for $P$. So $r_{N'}(A)+r_P(T\setminus A)\ge|T|/2$ for all $A\subseteq T$, and by Edmonds' theorem \cite[Theorem~41.1]{Schrijver} there is a common basis. It is the red set of a proper colouring. The trail argument gives more, since it applies to families that contain no self-dual matroid (\cref{thm:sep}(b)).
+For identically self-dual matroids the second statement of \cref{thm:main} also follows from the matroid intersection theorem. Let a gluing be given in which all ports are linked and the relation of each node consists of the bases of an identically self-dual matroid. Let $N'$ be the direct sum of these matroids, $T$ the set of all ports, and $P$ the partition matroid whose classes are the links. Since $N'$ is its own dual, $r(A)=|A|-r(T)+r(T\setminus A)\ge|A|-r(A)$, hence $r(A)\ge|A|/2$, and the same holds for $P$. So $r_{N'}(A)+r_P(T\setminus A)\ge|T|/2$ for all $A\subseteq T$, and by Edmonds' theorem \cite[Theorem~41.1]{Schrijver} there is a common basis. It is the red set of a proper colouring. The trail argument gives more, since it applies to blocks that have no identically self-dual matroid below them (\cref{thm:sep}(b)).
 \end{remark}
 
 \begin{corollary}\label{cor:two}
@@ -288,35 +293,41 @@ $M(K_4)$ does not have the K\H{o}nig property. Neither does the ternary matroid 
 Let $a,b,c,d$ be a $4$-cycle of $K_4$ in cyclic order and $x,y$ its chords, and let $\Pi=\{\{a,c\},\{b,d\}\}$. If a valid split separates both pairs, each class contains one of $a,c$ and one of $b,d$, so the classes contain complementary paths of length two with the same two ends. The chord that joins these ends closes a triangle in the class that contains it. For $J$ a direct check of the $18$ complementary pairs of valid splits finds two universally invalid pairings.
 \end{proof}
 
-\begin{figure}[t]
+In \cref{fig:mk4} the vertex $w_1$ has two edges of each type $x,y$ besides $a$ and $c$. Since $x,y,a,c$ form a $4$-cycle of $K_4$, the edges $a$ and $c$ get different colours at $w_1$; the same holds for $b$ and $d$ at $w_2$.
+
+\begin{figure}[ht]
 \centering
-\begin{tikzpicture}[scale=0.9, every node/.style={font=\small}, v/.style={circle,draw,fill=black,inner sep=1.6pt}]
+\begin{tikzpicture}[every node/.style={font=\small}, v/.style={circle,draw,fill=black,inner sep=0pt,minimum size=4.6pt}]
   \begin{scope}
-    \node[v] (1) at (0,0) {}; \node[v] (2) at (2.2,0) {}; \node[v] (3) at (2.2,2.2) {}; \node[v] (4) at (0,2.2) {};
+    \node[v] (1) at (0,0) {}; \node[v] (2) at (2.3,0) {}; \node[v] (3) at (2.3,2.3) {}; \node[v] (4) at (0,2.3) {};
     \draw[thick] (1) -- node[below]{$a$} (2) -- node[right]{$b$} (3) -- node[above]{$c$} (4) -- node[left]{$d$} (1);
-    \draw (1) -- node[pos=0.28,above left=-2pt]{$x$} (3); \draw (2) -- node[pos=0.28,above right=-2pt]{$y$} (4);
+    \draw (1) -- (3); \draw (2) -- (4);
+    \node at (0.50,0.88) {$x$}; \node at (1.80,0.88) {$y$};
   \end{scope}
-  \begin{scope}[xshift=6.3cm,yshift=1.1cm]
-    \node[v,label=left:{$u$}] (u) at (0,0) {};
-    \node[v,label=right:{$w_1$}] (w1) at (3,1) {}; \node[v,label=right:{$w_2$}] (w2) at (3,-1) {};
-    \draw[thick] (u) to[bend left=16] node[above]{$a$} (w1); \draw[thick] (u) to[bend right=10] node[below right=-3pt]{$c$} (w1);
-    \draw[thick] (u) to[bend left=10] node[above right=-3pt]{$b$} (w2); \draw[thick] (u) to[bend right=16] node[below]{$d$} (w2);
-    \draw (u) -- +(-1.1,0.75) node[left]{$x$}; \draw (u) -- +(-1.1,-0.75) node[left]{$y$};
-    \draw (w1) -- +(0.7,0.65) node[right]{$x,x,y,y$}; \draw (w2) -- +(0.7,-0.65) node[right]{$x,x,y,y$};
+  \begin{scope}[xshift=5.6cm,yshift=1.15cm]
+    \node[v,label={[label distance=1pt]above:{$u$}}] (u) at (0,0) {};
+    \node[v] (w1) at (3.4,1.15) {}; \node[v] (w2) at (3.4,-1.15) {};
+    \node at (3.4,0.80) {$w_1$}; \node at (3.4,-0.78) {$w_2$};
+    \draw[thick] (u) to[bend left=20] node[above,pos=0.55]{$a$} (w1);
+    \draw[thick] (u) to[bend right=8] node[below,pos=0.62]{$c$} (w1);
+    \draw[thick] (u) to[bend left=8] node[above,pos=0.62]{$b$} (w2);
+    \draw[thick] (u) to[bend right=20] node[below,pos=0.55]{$d$} (w2);
+    \draw (u) -- +(150:1.15) node[left]{$x$}; \draw (u) -- +(210:1.15) node[left]{$y$};
+    \foreach \w/\s in {w1/1,w2/-1}
+      \foreach \h/\t in {0.75/x,0.25/x,-0.25/y,-0.75/y}
+        \draw (\w) -- +(1.15,\h) node[right]{$\t$};
   \end{scope}
 \end{tikzpicture}
 \caption{$K_4$ and an $M(K_4)$-typed graph with covering number two and no proper $2$-colouring. Edges with one drawn end lead to private vertices.}
 \label{fig:mk4}
 \end{figure}
 
-In \cref{fig:mk4} the vertex $w_1$ has two edges of each type $x,y$ besides $a$ and $c$. Since $x,y,a,c$ form a $4$-cycle of $K_4$, the edges $a$ and $c$ get different colours at $w_1$; the same holds for $b$ and $d$ at $w_2$.
-
 \begin{computation}\label{comp:rank4}
 Every block of rank at most four without a universally valid pairing has a minor isomorphic to $M(K_4)$ or $J$. More precisely, there are $1$, $3$, $17$ and $730$ blocks of rank $1$, $2$, $3$ and $4$ up to isomorphism. The ones without a universally valid pairing are $M(K_4)$ in rank three and $57$ in rank four. Of the latter, $56$ have an $M(K_4)$ minor and the remaining one is $J$.
 \end{computation}
 
 \begin{proof}[Proof of \cref{thm:class}]
-SBRO implies the K\H{o}nig property by \cref{thm:main}, for all matroids. The K\H{o}nig property excludes $M(K_4)$ and $J$ as minors by \cref{thm:basic}(c) and \cref{prop:mk4}, for all matroids. Suppose that $M$ has no such minor. A block minor of rank $\rho$ has corank $\rho$ and $2\rho$ elements. So if $M$ has rank or corank at most four, or at most nine elements, every block minor of $M$ has rank at most four and a universally valid pairing by \cref{comp:rank4}. For binary and ternary matroids the implication is \cite[Theorem~7]{BercziSchwarcz}. That $M(K_4)$ and $J$ violate the covering equality is also noted there \cite[Remark~2]{BercziSchwarcz}.
+SBRO implies the K\H{o}nig property by \cref{thm:main}, for all matroids. The K\H{o}nig property excludes $M(K_4)$ and $J$ as minors by \cref{thm:basic}(c) and \cref{prop:mk4}, for all matroids. Suppose that $M$ has no such minor. A block minor of rank $\rho$ has corank $\rho$ and $2\rho$ elements. So if $M$ has rank or corank at most four, or at most nine elements, every block minor of $M$ has rank at most four and a universally valid pairing by \cref{comp:rank4}. For binary and ternary matroids the implication is \cite[Theorem~7]{BercziSchwarcz}. That $M(K_4)$ and $J$ violate the covering equality is also noted in \cite[Remark~2]{BercziSchwarcz}.
 \end{proof}
 
 \begin{corollary}
@@ -328,7 +339,7 @@ Base-orderability is a different condition already in rank four: two of the $482
 \section{Separation in rank five}\label{sec:rank5}
 
 \begin{proof}[Proof of \cref{thm:sep}{\rm (a)}]
-$X_{10}$ is the sparse paving matroid of rank five whose ground set consists of the points of $AG(3,2)$ and two further elements $a,b$, with circuit-hyperplanes $F+a$ for the six planes $F$ parallel to a coordinate plane and $F+b$ for the other eight planes $F$. The package contains an explicit identically self-dual matroid with $168$ bases, all of them bases of $X_{10}$. All block minors of rank at most four have a universally valid pairing, so \cref{thm:main} gives the K\H{o}nig property. That $X_{10}$ has no universally valid pairing is stated in \cite{BercziSchwarcz} and follows from the fact that each of the $945$ pairings has a transversal that is a circuit-hyperplane. The last claim is \cref{thm:class}. In \cite[Section~4]{BercziSchwarcz} it is noted that $X_{10}$ is an excluded minor for strong base reorderability; this also follows from the reducibility of its proper block minors.
+$X_{10}$ is the sparse paving matroid of rank five whose ground set consists of the points of $AG(3,2)$ and two further elements $a,b$, with circuit-hyperplanes $F+a$ for the six planes $F$ parallel to a coordinate plane and $F+b$ for the other eight planes $F$. The package contains an explicit identically self-dual matroid with $168$ bases, all of them bases of $X_{10}$. All block minors of rank at most four have a universally valid pairing, so \cref{thm:main} gives the K\H{o}nig property. That $X_{10}$ has no universally valid pairing is stated in \cite{BercziSchwarcz} and follows from the fact that each of the $945$ pairings has a transversal that is a circuit-hyperplane. The last claim is \cref{thm:class}. In \cite[Section~4]{BercziSchwarcz} it is noted that $X_{10}$ is an excluded minor for strong base reorderability; this also follows, because its proper block minors have rank at most four and universally valid pairings.
 \end{proof}
 
 An exhaustive search shows that, up to isomorphism, $X_{10}$ is the only sparse paving matroid of rank five on ten elements that has no $M(K_4)$ minor and is not strongly base reorderable (\cref{sec:comp}). This is not used below.
@@ -339,7 +350,7 @@ We turn to the second example. Let $T=E(K_5)$, and let $\delta(v)$ be the star o
 $\Kfive$ is the matroid on $E(K_5)$ whose bases are the sets of five edges that contain no star $\delta(v)$ and are not in $\mathcal O$.
 \end{definition}
 
-This is a matroid. The bonds of $K_5$ are the five stars and the ten cuts with six edges, so the $5$-sets without a star are the bases of the truncation of the bond matroid $M^*(K_5)$ to rank five. If $C\in\mathcal O$, $x\in C$ and $y\notin C$, then $C-x+y$ has maximum degree at most three and is not a cycle, so it is a basis and is not in $\mathcal O$. A basis with this property can be turned into a circuit-hyperplane, and the operations for different members of $\mathcal O$ do not interfere.
+We verify that this is a matroid. The bonds of $K_5$ are the five stars and the ten cuts with six edges, so the $5$-sets without a star are the bases of the truncation of the bond matroid $M^*(K_5)$ to rank five. If $C\in\mathcal O$, $x\in C$ and $y\notin C$, then $C-x+y$ has maximum degree at most three and is not a cycle, so it is a basis of the truncation and is not in $\mathcal O$. If all sets that arise from a basis $C$ by the exchange of one element are bases, the other bases are again the bases of a matroid, in which $C$ is a circuit-hyperplane. So the members of $\mathcal O$ can be removed one after the other.
 
 A $5$-set contains a star if and only if its complement misses a vertex. Hence a set $X$ of five edges is a valid split of $\Kfive$ if and only if
 \begin{equation}\label{eq:k5}
@@ -352,12 +363,12 @@ There are $90$ complementary pairs of such sets.
 
 \emph{K\H{o}nig property.} The family of all valid splits is a rerouting system: the empty word is extendable at each of the $180$ members. This is a finite check of \cref{def:rerouting}, for which a choice of exits at every member is stored. All proper block minors have universally valid pairings. Now apply \cref{thm:main}.
 
-\emph{Remaining claims.} Base-orderability is a finite check for all pairs of bases. By \cref{prop:cores}(b) the bases of an identically self-dual matroid below $\Kfive$ would form a trail core inside the family of valid splits. The conditions for such a core form an unsatisfiable propositional formula, whose refutation is stored and checked (\cref{sec:comp}).
+\emph{Remaining claims.} Base-orderability is a finite check for all pairs of bases. By \cref{prop:cores}(b) the bases of an identically self-dual matroid below $\Kfive$ would form a trail core inside the family of valid splits. There is no such core, because its defining conditions form an unsatisfiable propositional formula, whose refutation is stored and checked (\cref{sec:comp}).
 \end{proof}
 
 \cref{thm:sep}(b) has a formulation without matroids. Take any number of copies of $K_5$ and any perfect matching on the set of all their edges. Then the edges can be coloured red and blue such that matched edges have different colours, each $K_5$ has five edges of each colour, no vertex is incident with edges of one colour only, and no $K_5$ is decomposed into a red and a blue $5$-cycle.
 
-So the valid splits of $\Kfive$ contain no trail core either. For small rank this is the same statement.
+The proof shows that the valid splits of $\Kfive$ do not even contain a trail core. In small rank this is equivalent to the statement about self-dual matroids.
 
 \begin{proposition}\label{prop:smallcores}
 For $r\le6$ the trail cores that consist of $r$-subsets of a set with $2r$ elements are exactly the families of bases of identically self-dual matroids of rank $r$.
@@ -371,7 +382,7 @@ One direction is \cref{prop:cores}(b). Let $\C$ be a trail core, $A,B\in\C$ and 
 Is every trail core the family of bases of an identically self-dual matroid?
 \end{problem}
 
-By \cref{thm:main} a matroid has the K\H{o}nig property if the valid splits of each block minor contain all bases of an identically self-dual matroid $N'$. If each $N'$ has a universally valid pairing, this is strong base reorderability. In small rank there are few other possibilities for $N'$.
+By \cref{thm:main} a matroid has the K\H{o}nig property if each of its block minors $N$ has an identically self-dual matroid $N'$ below it. If each $N'$ has a universally valid pairing, this is strong base reorderability. In small rank there are few other possibilities for $N'$.
 
 \begin{proposition}\label{prop:selfdual}
 Up to isomorphism there are exactly four identically self-dual matroids of rank at most five without a universally valid pairing:
@@ -416,14 +427,14 @@ A connected matroid fails to have the K\H{o}nig property if and only if some blo
 
 By \cref{prop:obstruct} the condition is sufficient for failure. The conjecture holds for the matroids of \cref{thm:class}. It would imply that the property is decidable. Together with \cref{thm:rank5} it would imply that all base-orderable matroids of rank at most five have the K\H{o}nig property, because base-orderability is inherited by minors and neither $M(K_4)$, $J$ nor any of F1 to F4 is base-orderable.
 
-The blocks of rank five that dominate no identically self-dual matroid can be listed.
+The blocks of rank five with no identically self-dual matroid below them can be listed.
 
 \begin{computation}\label{comp:list}
-Up to isomorphism there are exactly $41$ blocks $N$ of rank five without $M(K_4)$ and $J$ minors for which no identically self-dual matroid $N'$ satisfies $\B(N')\subseteq\B(N)$. They are F1 to F4 and $37$ matroids without universally invalid pairing. The valid splits of the latter form twelve relations up to isomorphism, B1 to B12, which belong to $3,2,2,2,4,1,1,2,2,14,2,2$ of the matroids. The matroids with the relations B5 to B12 are base-orderable, and those with the relations B1 to B4 are not. The relations B10, B11 and B12 are rerouting systems, and B1 to B9 contain no rerouting system. None of the twelve contains a trail core.
+Up to isomorphism there are exactly $41$ blocks $N$ of rank five without $M(K_4)$ and $J$ minors that have no identically self-dual matroid below them. They are F1 to F4 and $37$ matroids without universally invalid pairing. The valid splits of the latter form twelve relations up to isomorphism, B1 to B12, which belong to $3$, $2$, $2$, $2$, $4$, $1$, $1$, $2$, $2$, $14$, $2$ and $2$ of the matroids, respectively. The matroids with the relations B5 to B12 are base-orderable, and those with the relations B1 to B4 are not. The relations B10, B11 and B12 are rerouting systems, and B1 to B9 contain no rerouting system. None of the twelve contains a trail core.
 \end{computation}
 
 \begin{proof}[Method]
-By \cref{prop:selfdual} the assumption on $N'$ says that $N$ has no universally valid pairing and that $\B(N)$ contains no copy of the set of bases of the matroids (b), (c), (d) in that proposition. By \cref{thm:rank5} we may assume that there is no universally invalid pairing. All assumptions are invariant under duality. For a valid split $X$ with complement $Y$ let $G(X)$ be the bipartite graph of the pairs $(p,q)\in X\times Y$ for which $X-p+q$ is a basis, and let $k$ be the least value of $\max(|G(X)|,|G(Y)|)$ over all valid splits, attained at $X$ with $|G(X)|\ge|G(Y)|$. Passing to $N^*$ and exchanging $X$ and $Y$ transposes $G(X)$. So there is one case for each bipartite graph on $5+5$ vertices with a perfect matching, up to isomorphism and transposition, and in this case one may require that $\max(|G(X')|,|G(Y')|)\ge k$ for all valid splits $X'$ with complement $Y'$, where $k$ is the number of edges. The graphs with at most $16$ edges are treated by one propositional formula and the others by $265$ formulas. Solutions are collected and their labelled copies are excluded until the formulas are unsatisfiable. The statements on rerouting systems follow by the procedure in \cref{prop:largest}.
+By \cref{prop:selfdual} the assumption on self-dual matroids says that $N$ has no universally valid pairing and that $\B(N)$ contains no copy of the set of bases of the matroids (b), (c), (d) in that proposition. By \cref{thm:rank5} we may assume that there is no universally invalid pairing. All assumptions are invariant under duality. For a valid split $X$ with complement $Y$ let $G(X)$ be the bipartite graph of the pairs $(p,q)\in X\times Y$ for which $X-p+q$ is a basis, and let $k$ be the least value of $\max(|G(X)|,|G(Y)|)$ over all valid splits, attained at $X$ with $|G(X)|\ge|G(Y)|$. Passing to $N^*$ and exchanging $X$ and $Y$ transposes $G(X)$. So there is one case for each bipartite graph on $5+5$ vertices with a perfect matching, up to isomorphism and transposition, and in this case one may require that $\max(|G(X')|,|G(Y')|)\ge k$ for all valid splits $X'$ with complement $Y'$, where $k$ is the number of edges. The graphs with at most $16$ edges are treated by one propositional formula and the others by $265$ formulas. Solutions are collected and their labelled copies are excluded until the formulas are unsatisfiable. The statements on rerouting systems follow by the procedure in \cref{prop:largest}.
 \end{proof}
 
 \begin{corollary}\label{cor:rank5}
@@ -443,7 +454,7 @@ Suppose that a gluing without a proper colouring contains a reducible configurat
 \end{proposition}
 
 \begin{proof}
-Replace the configuration by one two-port node for each class of the pairing. The new gluing has no proper colouring, because the colourings of the unlinked ports of the configuration that its two-port nodes allow belong to the composite relation. Now eliminate the two-port nodes by \cref{lem:twoport}.
+Replace the configuration by one two-port node for each class of the pairing. The new gluing has no proper colouring, because every colouring of the unlinked ports of the configuration that the two-port nodes allow belongs to the composite relation. Now eliminate the two-port nodes by \cref{lem:twoport}.
 \end{proof}
 
 \begin{computation}\label{comp:reducible}
@@ -455,7 +466,7 @@ For each of B1 to B11, two nodes joined by at least five links form a reducible 
 This section contains the proof of \cref{thm:hard}. We first describe two gadgets.
 
 \begin{lemma}\label{lem:relay}
-Let $\Gamma_0$ be a gluing without a proper colouring in which every node $w$ has $2r_w$ ports and every member of $\R_w$ has $r_w$ elements. Then the nodes of $\Gamma_0$ have a gluing with exactly four unlinked ports $p,q,p',q'$ that has a proper colouring and in which every proper colouring $c$ satisfies $c(p)=c(q)\ne c(p')=c(q')$.
+Let $\Gamma_0$ be a gluing without a proper colouring. Then the nodes of $\Gamma_0$ have a gluing with exactly four unlinked ports $p,q,p',q'$ that has a proper colouring and in which every proper colouring $c$ satisfies $c(p)=c(q)\ne c(p')=c(q')$.
 \end{lemma}
 
 \begin{proof}
@@ -466,7 +477,7 @@ We call this gluing a \emph{relay}. Take $m$ copies and link the port $q$ of eac
 
 \begin{lemma}\label{lem:clause}
 Let $|T|=2r$, and let $\R$ be a nonempty family of $r$-subsets of $T$ that is closed under complement. Suppose that for all $X\in\R$ and $p\in X$ there is $q\in T\setminus X$ with $p\to_Xq$, that is, $X-p+q\in\R$. Then $\R$ contains all transversals of a pairing of $T$, or there is a map $\kappa$ from a subset of $T$ to the literals $z_1,\bar z_1,\dots,z_4,\bar z_4$ such that for all truth values of $z_1,z_2,z_3$ the following are equivalent:
-\begin{enumerate}[label=(\roman*)]
+\begin{enumerate}[label=\textup{(\roman*)}]
 \item $z_1,z_2,z_3$ are not all equal;
 \item there are a truth value of $z_4$ and a set $X\in\R$ that contains an element $t$ in the domain of $\kappa$ if and only if the literal $\kappa(t)$ is true.
 \end{enumerate}
@@ -504,11 +515,11 @@ In terms of two matroids: a typed graph describes two matroids on the set $E$ of
 \item That the list in \cref{comp:list} is complete was not verified in Lean, because the proofs of unsatisfiability are too large. It is a hypothesis in the formal version of \cref{cor:rank5}. The properties of F1 to F4 and of one matroid for each of B1 to B12 are verified.
 \end{itemize}
 
-\emph{Refutations.} Five statements rest on the unsatisfiability of propositional formulas: the existence of universally valid pairings for blocks of rank at most four without $M(K_4)$ and $J$ minors, which is the finite part of \cref{thm:class}; the completeness in \cref{thm:rank5}; the absence of trail cores inside B1 to B12; \cref{prop:smallcores}; and \cref{prop:selfdual}. The refutations were found by the solver CaDiCaL \cite{Cadical}, reduced to the clauses they use, and stored. For the check in Lean each clause of a formula is given by a short description, for example two bases and an element for an instance of basis exchange. The soundness of the descriptions is a theorem, and the kernel evaluates a verified function that recomputes the clauses and checks every step by unit propagation. Symmetry is reduced by the requirement that the family of bases is the lexicographically largest one among its images under permutations that preserve the assumptions. The second, third and fourth statement were also checked with other proofs by a short independent program. For the first and the fifth the matroids were enumerated by other programs.
+\emph{Refutations.} Five statements rest on the unsatisfiability of propositional formulas: the existence of universally valid pairings for blocks of rank at most four without $M(K_4)$ and $J$ minors, which is the finite part of \cref{thm:class}; the completeness in \cref{thm:rank5}; the absence of trail cores inside B1 to B12; \cref{prop:smallcores}; and \cref{prop:selfdual}. The refutations were found by the solver CaDiCaL \cite{Cadical}, reduced to the clauses they use, and stored. For the check in Lean each clause of a formula is given by a short description, for example two bases and an element for an instance of basis exchange. The soundness of the descriptions is a theorem, and the kernel evaluates a verified function that recomputes the clauses and checks every step by unit propagation. Symmetry is reduced by the requirement that the family of bases is the lexicographically largest one among its images under permutations that preserve the assumptions. The second, third and fourth statements were also checked with other proofs by a short independent program. For the first and the fifth the matroids were enumerated by other programs.
 
-\emph{Certificates and enumerations.} Positive and negative statements about single matroids have certificates that are also checked by programs that use only the standard library of the programming language and share no code with the package. The matroids on at most eight elements were enumerated by single-element extensions. The list agrees, by canonical forms, with the published database \cite{Matsumoto}, and the numbers agree with \cite{MayhewRoyle}. This gives the numbers in \cref{comp:rank4}, which are not needed for \cref{thm:class}, and the number $482$ in the remark on base-orderability; the two exceptional matroids themselves are verified in Lean. As a test on data that the proof of \cref{thm:class} does not use, strong base reorderability and the absence of $M(K_4)$ and $J$ minors were compared for all $191585$ matroids of rank one to four on nine elements, without disagreement.
+\emph{Certificates and enumerations.} The matroids $J$, $X_{10}$, F1 to F4, one matroid for each of B1 to B12, and the matroids in \cref{prop:selfdual} are given explicitly in the file \path{src/trailcore/data/named.json} of the package, and all $37$ matroids of \cref{comp:list} without universally invalid pairing in \path{data/critical_blocks.json}. Positive and negative statements about single matroids have certificates that are also checked by programs that use only the standard library of the programming language and share no code with the package. The matroids on at most eight elements were enumerated by single-element extensions. The list agrees, by canonical forms, with the published database \cite{Matsumoto}, and the numbers agree with \cite{MayhewRoyle}. This gives the numbers in \cref{comp:rank4}, which are not needed for \cref{thm:class}, and the number $482$ at the end of \cref{sec:class}; the two exceptional matroids themselves are verified in Lean. As a test on data that the proof of \cref{thm:class} does not use, strong base reorderability and the absence of $M(K_4)$ and $J$ minors were compared for all $191585$ matroids of rank one to four on nine elements, without disagreement.
 
-The uniqueness of $X_{10}$ was obtained in two ways: by a backtracking search over families of circuit-hyperplanes that branches over the transversals of a pairing that is not yet blocked, and by a refutation of the formula that describes a second matroid. The refutation has several gigabytes and was verified by the external checker \texttt{lrat-check}. The configurations of \cref{comp:reducible} were enumerated exhaustively; the runs for two nodes were repeated without use of symmetry by an independent program that computes the composite relations explicitly. For \cref{comp:list} the final proofs of unsatisfiability, 10\,GB in total, were verified by \texttt{lrat-check}. The test of principal extensions in \cref{sec:open} provides evidence only.
+The uniqueness of $X_{10}$ was obtained in two ways: by a backtracking search over families of circuit-hyperplanes that branches over the transversals of a pairing that is not yet blocked, and by a refutation of the formula that describes a second matroid. The refutation has $2.6$\,GB and was verified by the external checker \texttt{lrat-check}. The configurations of \cref{comp:reducible} were enumerated exhaustively; the runs for two nodes were repeated without use of symmetry by an independent program that computes the composite relations explicitly. For \cref{comp:list} the final proofs of unsatisfiability, 10\,GB in total, were verified by \texttt{lrat-check}. The test of principal extensions in \cref{sec:open} provides evidence only.
 
 \section{Open problems}\label{sec:open}
 

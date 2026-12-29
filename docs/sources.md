@@ -33,7 +33,8 @@
 | BCK23, HKK24 | K. Bérczi, G. Csáji, T. Király, Discrete Math. 346 (2023) 113297; F. Hörsch, T. Kaiser, M. Kriesell, SIAM J. Discrete Math. 38 (2024) 1472–1491 | partition into two rainbow spanning trees is NP-complete: a graphic matroid and a partition matroid with classes of size two |
 | BSc21 | K. Bérczi, T. Schwarcz, Math. Program. 188 (2021) 1–18 | hardness of the partition problem for two matroids |
 | AB06, ABZ12 | R. Aharoni, E. Berger, Trans. Amer. Math. Soc. 358 (2006) 4895–4917; R. Aharoni, E. Berger, R. Ziv, Discrete Math. 312 (2012) 81–85 | bounds for the intersection of two matroids; three sets suffice if two suffice for each matroid |
-| MSK25 | L. Martínez-Sandoval, K. Knauer, Hamiltonian connectivity of some base-cobase graphs, arXiv:2506.15049 | block matroids, base-cobases, weak maps to identically self-dual matroids |
+| KZ05, TY19 | D. Kotlar, R. Ziv, Discrete Math. 300 (2005) 239–244; K. Takazawa, Y. Yokoi, Discrete Math. 342 (2019) 2002–2011, arXiv:1805.05528 | sufficient conditions of a different kind for a partition into common independent sets: no element is spanned by more than k disjoint sets |
+| MSK25 | K. Knauer, L. Martínez-Sandoval, Hamiltonian connectivity of some base-cobase graphs, Electron. J. Combin. 33 (3) (2026) P3.30, arXiv:2506.15049 | block matroids, base-cobases, weak maps to identically self-dual matroids |
 | BS16 | J. E. Bonin, T. J. Savitsky, Linear Algebra Appl. 488 (2016) 396–429 | infinitely many excluded minors for strong base-orderability |
 | FKPP14 | A. Frank, T. Király, J. Pap, D. Pritchard, Characterizing and recognizing generalized polymatroids, Math. Program. 146 (2014) 245–273 | generalised polymatroids characterised by tangent cones and by integrality of intersections |
 | McD83 | C. McDiarmid, Integral decomposition in polyhedra, Math. Program. 25 (1983) 183–198 | common integral decompositions for pairs of polyhedra |
