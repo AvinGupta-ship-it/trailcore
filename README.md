@@ -2,6 +2,8 @@
 
 Formal proofs, certificates and colouring algorithms for Kőnig's edge-colouring theorem under general local constraints.
 
+Website with both papers: <https://avingupta-ship-it.github.io/trailcore/>
+
 The edges of a bipartite multigraph carry types. In a proper colouring, the types of the edges of one colour at a vertex must form an independent set of a matroid (or a vector of a given integer system). The number of colours is at least the number of independent sets needed at a single vertex. A matroid has the **Kőnig property** if this local bound is always attained. For rank one this is Kőnig's theorem of 1916.
 
 The repository contains the theory with proofs, a verification of the theorems in Lean 4, two manuscripts, and a Python package that decides the property where the theory allows it, produces certificates for both answers, and colours graphs.
