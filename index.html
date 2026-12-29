@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kőnig's edge-colouring theorem under local constraints, by Avin Gupta</title>
+<meta name="description" content="Two papers by Avin Gupta on when the number of colours needed at a single vertex is enough for a whole bipartite graph, with formal proofs in Lean and programs.">
+<link rel="canonical" href="https://avingupta-ship-it.github.io/trailcore/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+<h1>Kőnig's edge-colouring theorem under local constraints</h1>
+<p>Kőnig's theorem of 1916 says that the edges of a bipartite multigraph can be coloured with as many colours as there are edges at its busiest vertex, so that no two edges of one colour meet. In these papers the edges carry types, and a vertex accepts several edges of one colour if their types form an independent set of a matroid or fit into one bin.</p>
+<p>The number of colours that a single vertex needs is then a lower bound for the whole graph. The papers ask when that bound is always enough.</p>
+<figure>
+<div class="graphs">
+<svg viewBox="16 18 226 240" role="img" aria-label="The complete graph on four vertices, with edges a, b, c, d around the square and diagonals x and y. The edges a, c, y form one spanning tree and b, d, x the other.">
+<path class="one" d="M50 220H210"/><path class="one" d="M50 60H210"/><path class="one" d="M210 220L50 60"/>
+<path class="two" d="M210 220V60"/><path class="two" d="M50 60V220"/><path class="two" d="M50 220L210 60"/>
+<g class="dot"><circle cx="50" cy="220" r="5.5"/><circle cx="210" cy="220" r="5.5"/><circle cx="210" cy="60" r="5.5"/><circle cx="50" cy="60" r="5.5"/></g>
+<text x="126" y="244">a</text><text x="222" y="145">b</text><text x="126" y="48">c</text><text x="28" y="145">d</text><text x="78" y="172">x</text><text x="172" y="172">y</text>
+</svg>
+<svg viewBox="304 4 340 272" role="img" aria-label="A graph with a central vertex joined to one vertex by edges of types a and c and to another by edges of types b and d. The central vertex has two more edges of types x and y, and each of the other two has four more edges of types x, x, y, y.">
+<path class="edge" d="M390 140Q458 68 560 62"/><path class="edge" d="M390 140Q490 122 560 62"/><path class="edge" d="M390 140Q490 158 560 218"/><path class="edge" d="M390 140Q458 212 560 218"/>
+<path class="edge" d="M390 140L328 104"/><path class="edge" d="M390 140L328 176"/>
+<text x="460" y="77">a</text><text x="497" y="126">c</text><text x="497" y="167">b</text><text x="460" y="215">d</text><text x="312" y="105">x</text><text x="312" y="183">y</text>
+<path class="edge" d="M560 62L622 20"/><text x="630" y="25">x</text><path class="edge" d="M560 62L622 48"/><text x="630" y="53">x</text><path class="edge" d="M560 62L622 76"/><text x="630" y="81">y</text><path class="edge" d="M560 62L622 104"/><text x="630" y="109">y</text><path class="edge" d="M560 218L622 176"/><text x="630" y="181">x</text><path class="edge" d="M560 218L622 204"/><text x="630" y="209">x</text><path class="edge" d="M560 218L622 232"/><text x="630" y="237">y</text><path class="edge" d="M560 218L622 260"/><text x="630" y="265">y</text>
+<g class="dot"><circle cx="390" cy="140" r="5.5"/><circle cx="560" cy="62" r="5.5"/><circle cx="560" cy="218" r="5.5"/></g>
+</svg>
+</div>
+<figcaption>The six edges of <i>K</i><sub>4</sub> split into two spanning trees, one solid and one dashed. In the second graph every edge has an edge of <i>K</i><sub>4</sub> as its type, and the edges of one colour at a vertex must not contain a cycle of <i>K</i><sub>4</sub> or the same type twice. Two colours are enough at each vertex alone, but no colouring with two colours works at all vertices together.</figcaption>
+</figure>
+<h2>Papers</h2>
+<div class="paper">
+<h3><a href="papers/koenig-matroids.html">Which matroids satisfy Kőnig's edge-colouring theorem?</a></h3>
+<p>For each fixed matroid, deciding whether two colours suffice is either trivial or <span class="keep">NP-complete</span>. The paper determines which case occurs for every matroid of rank at most four, and in rank five unless one of 19 listed minors is present.</p>
+<ul class="links">
+<li><a href="papers/koenig_matroids.pdf">PDF</a> (17 pages)</li>
+<li>DOI <a href="https://doi.org/10.5281/zenodo.25744361">10.5281/zenodo.25744361</a></li>
+</ul>
+</div>
+<div class="paper">
+<h3><a href="papers/integer-systems.html">When do local bin packings suffice? Kőnig's theorem for integer systems</a></h3>
+<p>The same question for bin packing constraints at the vertices, with a complete list of the sets of edge weights for which the local bound is always attained.</p>
+<ul class="links">
+<li><a href="papers/integer_systems.pdf">PDF</a> (7 pages)</li>
+<li>DOI <a href="https://doi.org/10.5281/zenodo.25744719">10.5281/zenodo.25744719</a></li>
+</ul>
+</div>
+<p>Both papers are preprints of 29 December 2026 and have not been peer reviewed.</p>
+<h2>Formal proofs and software</h2>
+<p>The package <a href="https://github.com/AvinGupta-ship-it/trailcore">trailcore</a> contains the formal proofs in Lean 4, a list of what is not formalised, certificates with independent checkers, and a Python package that tests matroids for the Kőnig property and colours graphs. Version 0.2.0 is archived as <a href="https://doi.org/10.5281/zenodo.25745471">10.5281/zenodo.25745471</a>.</p>
+<footer>
+<p>Avin Gupta, ORCID <a href="https://orcid.org/0009-0009-4133-2275">0009-0009-4133-2275</a></p>
+<p>Text and figures are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</footer>
+</main>
+</body>
+</html>

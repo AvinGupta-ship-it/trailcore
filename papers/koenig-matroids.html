@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which matroids satisfy Kőnig's edge-colouring theorem?</title>
+<meta name="description" content="For each fixed matroid, deciding whether two colours suffice is either trivial or NP-complete. The paper determines which case occurs for every matroid of rank at most four, and in rank five unless one of 19 listed minors is present.">
+<link rel="canonical" href="https://avingupta-ship-it.github.io/trailcore/papers/koenig-matroids.html">
+<meta name="citation_title" content="Which matroids satisfy Kőnig&#x27;s edge-colouring theorem?">
+<meta name="citation_author" content="Gupta, Avin">
+<meta name="citation_author_orcid" content="https://orcid.org/0009-0009-4133-2275">
+<meta name="citation_publication_date" content="2026/12/29">
+<meta name="citation_publisher" content="Zenodo">
+<meta name="citation_doi" content="10.5281/zenodo.25744361">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="matroid">
+<meta name="citation_keywords" content="edge colouring">
+<meta name="citation_keywords" content="matroid intersection">
+<meta name="citation_keywords" content="base orderability">
+<meta name="citation_keywords" content="augmenting trail">
+<meta name="citation_abstract_html_url" content="https://avingupta-ship-it.github.io/trailcore/papers/koenig-matroids.html">
+<meta name="citation_pdf_url" content="https://avingupta-ship-it.github.io/trailcore/papers/koenig_matroids.pdf">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="page">
+<h1>Which matroids satisfy Kőnig's edge-colouring theorem?</h1>
+<p class="byline">Avin Gupta<br>Preprint, version 1, 29 December 2026. Not peer reviewed.</p>
+<ul class="links">
+<li><a href="koenig_matroids.pdf">PDF</a> (17 pages, 494 kB)</li>
+<li>DOI <a href="https://doi.org/10.5281/zenodo.25744361">10.5281/zenodo.25744361</a></li>
+</ul>
+<h2>Abstract</h2>
+<p>Let the edges of a bipartite multigraph carry elements of a matroid <i>M</i> as types, and call a colouring proper if at every vertex the edges of each colour have distinct types that form an independent set. The number of colours is at least the largest number of independent sets needed at a single vertex. We say that <i>M</i> has the Kőnig property if this local bound is always attained. For matroids of rank one this is Kőnig's theorem, and results of Davies and McDiarmid and of Bérczi and Schwarcz give the property for strongly base orderable and strongly base reorderable matroids.</p>
+<p>We study the converse. Two colours decide the property, and a set system with the property is a matroid. We prove a dichotomy: for a fixed matroid <i>M</i> the problem whether two colours suffice for a graph that satisfies the local condition is trivial if <i>M</i> has the Kőnig property, and NP-complete otherwise. We give a sufficient condition for the property in terms of augmenting trails that may be rerouted at the vertices they visit repeatedly. It contains the known cases. It also applies whenever every minor of <i>M</i> whose ground set is a disjoint union of two bases lies above an identically self-dual matroid in the weak order. For matroids of rank or corank at most four, with at most nine elements, binary, or ternary, the property is equivalent to strong base reorderability and to the absence of <i>M</i>(<i>K</i><sub>4</sub>) and one ternary matroid on eight elements as minors. In rank five it separates from strong base reorderability; one example is a base-orderable matroid obtained from the bond matroid of <i>K</i><sub>5</sub>, to which neither of the two known conditions applies and which lies above no identically self-dual matroid. We also show that strongly base reorderable matroids have infinitely many excluded minors, which answers a question of Bérczi and Schwarcz, and we determine the rank-five excluded minors for the Kőnig property that are visible at a single vertex. For matroids of rank at most five the property is decided except in the presence of one of 19 listed minors. The proofs have been verified in Lean, apart from facts quoted from the literature and the completeness of one computer-generated list in rank five.</p>
+<p>Mathematics Subject Classification 2020: 05B35 (primary); 05C15, 05C70, 68Q17 (secondary).</p>
+<h2>Proofs and programs</h2>
+<p>The formal proofs, programs and data are in the package <a href="https://github.com/AvinGupta-ship-it/trailcore">trailcore</a>, archived as <a href="https://doi.org/10.5281/zenodo.25745471">10.5281/zenodo.25745471</a>.</p>
+<h2>Cite this paper</h2>
+<pre>@misc{Gupta2026matroids,
+  author    = {Gupta, Avin},
+  title     = {Which matroids satisfy {K}{\H{o}}nig's edge-colouring theorem?},
+  year      = {2026},
+  publisher = {Zenodo},
+  note      = {Preprint, version 1},
+  doi       = {10.5281/zenodo.25744361}
+}</pre>
+<h2>Related</h2>
+<p><a href="integer-systems.html">When do local bin packings suffice? Kőnig's theorem for integer systems</a></p>
+<p><a href="../">All papers and software</a></p>
+<footer>
+<p>Avin Gupta, ORCID <a href="https://orcid.org/0009-0009-4133-2275">0009-0009-4133-2275</a></p>
+<p>Text and figures are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</footer>
+</main>
+</body>
+</html>
