@@ -78,6 +78,16 @@ The checkers in `check/` share no code with the package. Each states in its head
 
 Block minors are handled up to ten elements in practice, because pairings and local words are enumerated. The answer `undecided` is returned when neither a certificate nor an obstruction exists; it is never replaced by a guess. The colouring algorithm needs a certificate for every block minor it meets.
 
+## Citation
+
+| Item | DOI |
+|---|---|
+| Which matroids satisfy Kőnig's edge-colouring theorem? | [10.5281/zenodo.25744361](https://doi.org/10.5281/zenodo.25744361) |
+| When do local bin packings suffice? Kőnig's theorem for integer systems | [10.5281/zenodo.25744719](https://doi.org/10.5281/zenodo.25744719) |
+| trailcore 0.2.0 | [10.5281/zenodo.25745471](https://doi.org/10.5281/zenodo.25745471) |
+
+`CITATION.cff` contains the citation data of the package.
+
 ## Licence
 
 Code: MIT. Documentation, data and manuscripts: CC BY 4.0.

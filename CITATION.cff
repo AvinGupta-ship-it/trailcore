@@ -7,6 +7,7 @@ authors:
     given-names: Avin
     orcid: https://orcid.org/0009-0009-4133-2275
 version: 0.2.0
+doi: 10.5281/zenodo.25745471
 repository-code: https://github.com/AvinGupta-ship-it/trailcore
 license: MIT
 keywords:
